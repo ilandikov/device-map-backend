@@ -1,0 +1,7 @@
+*.js
+!jest.config.js
+*.d.ts
+coverage
+node_modules
+settings.ts
+.vscode
