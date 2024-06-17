@@ -9,5 +9,5 @@ import { DeleteDeviceInput } from './devices-types';
 validateEnvironmentVariables(['DEVICES_TABLE_NAME']);
 
 export default async function deleteDevice(input: DeleteDeviceInput) {
-  throw new Error('Not implemented');
+    throw new Error('Not implemented');
 }

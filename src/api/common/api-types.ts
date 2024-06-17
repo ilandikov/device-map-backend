@@ -1,10 +1,10 @@
 export interface Batch {
-  [key: string]: any;
+    [key: string]: any;
 }
 
 export type Batches = Batch[];
 
 export interface NameValueType {
-  name: string;
-  value: string;
+    name: string;
+    value: string;
 }

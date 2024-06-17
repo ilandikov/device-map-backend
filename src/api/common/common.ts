@@ -2,5 +2,5 @@
 import moment from 'moment';
 
 export function getCurrentTimeStamp(): number {
-  return moment().utc().valueOf();
+    return moment().utc().valueOf();
 }
