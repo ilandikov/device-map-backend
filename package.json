@@ -1,7 +1,7 @@
 {
-  "name": "t11-team-api",
+  "name": "t22-team-api",
   "version": "1.0.0",
-  "description": "Team 11 API",
+  "description": "Team 22 API",
   "scripts": {
     "build": "tsc",
     "clean": "rm -rf coverage node_modules package-lock.json && find ./src -name '*.d.ts' -delete -or -name '*.js' -delete",
