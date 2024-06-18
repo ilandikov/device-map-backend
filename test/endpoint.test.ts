@@ -31,12 +31,18 @@ describe('endpoint tests', () => {
         password: 'QWEasd123$',
     };
 
-    it('should reject GraphQL query without Cognito authentication', async () => {
-        const response = await fetch(endpoint, helloRequest);
+    it('should reject an empty query without authentication', async () => {
+        const emptyRequest = new HttpRequest({
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ query: 'query' }),
+        });
 
-        const data = await response.json();
+        const response = await fetch(endpoint, emptyRequest);
 
-        expect(data).toEqual({
+        expect(await response.json()).toEqual({
             errors: [{ errorType: 'UnauthorizedException', message: 'Valid authorization header not provided.' }],
         });
     });
