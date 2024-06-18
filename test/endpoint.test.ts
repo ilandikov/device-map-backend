@@ -58,13 +58,15 @@ describe('endpoint tests', () => {
     });
 
     it('should reject a GraphQL query with non existent API', async () => {
-        const signedHelloRequest = await signHttpRequestByUser(helloRequest, user);
+        const helloWorldQuery = `
+    query {
+      hello
+    }
+    `;
 
-        const response = await fetch(endpoint, signedHelloRequest);
+        const response = await sendGraphQLRequestAsUser(helloWorldQuery, user);
 
-        const data = await response.json();
-
-        expect(data).toEqual({
+        expect(response).toEqual({
             errors: [{ errorType: 'UnauthorizedException', message: 'Permission denied' }],
         });
     }, 10000);
