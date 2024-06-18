@@ -53,12 +53,7 @@ describe('endpoint tests', () => {
     });
 
     it('should sign an http request and keep its fields', async () => {
-        const signedHelloRequest = await signHttpRequestByUser(
-            helloRequest,
-            '8qzli5ph46@mailcurity.com',
-            'QWEasd123$',
-            user,
-        );
+        const signedHelloRequest = await signHttpRequestByUser(helloRequest, user);
 
         expect(signedHelloRequest.method).toEqual('POST');
         expect(signedHelloRequest.path).toEqual('/graphql');
@@ -74,7 +69,7 @@ describe('endpoint tests', () => {
     });
 
     it('should reject a GraphQL query with non existent API', async () => {
-        const signedHelloRequest = await signHttpRequestByUser(helloRequest, user.username, user.password, user);
+        const signedHelloRequest = await signHttpRequestByUser(helloRequest, user);
 
         const response = await fetch(endpoint, signedHelloRequest);
 
@@ -86,7 +81,7 @@ describe('endpoint tests', () => {
     }, 10000);
 
     it('should reject a bad GraphQL query', async () => {
-        const signedBadRequest = await signHttpRequestByUser(badRequest, user.username, user.password, user);
+        const signedBadRequest = await signHttpRequestByUser(badRequest, user);
 
         const response = await fetch(endpoint, signedBadRequest);
 
