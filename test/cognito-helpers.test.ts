@@ -1,6 +1,5 @@
 import { HttpRequest } from '@smithy/protocol-http';
-import { signHttpRequestByUser } from './cognito-helpers';
-import { User } from './endpoint.test';
+import { User, signHttpRequestByUser } from './cognito-helpers';
 
 const user: User = {
     username: '8qzli5ph46@mailcurity.com',

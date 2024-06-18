@@ -3,7 +3,11 @@ import { CognitoIdentityCredentials } from 'aws-sdk';
 import { Sha256 } from '@aws-crypto/sha256-js';
 import { SignatureV4 } from '@smithy/signature-v4';
 import { HttpRequest } from '@smithy/protocol-http';
-import { User } from './endpoint.test';
+
+export interface User {
+    username: string;
+    password: string;
+}
 
 const endpoint = 'https://dqelwp6fsbhxhip2nizdaiy4ne.appsync-api.us-west-2.amazonaws.com/graphql';
 

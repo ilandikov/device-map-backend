@@ -1,12 +1,7 @@
 import { HttpRequest } from '@smithy/protocol-http';
-import { sendGraphQLRequestAsUser, signHttpRequestByUser } from './cognito-helpers';
+import { User, sendGraphQLRequestAsUser } from './cognito-helpers';
 
 const endpoint = 'https://dqelwp6fsbhxhip2nizdaiy4ne.appsync-api.us-west-2.amazonaws.com/graphql';
-
-export interface User {
-    username: string;
-    password: string;
-}
 
 describe('endpoint tests', () => {
     const user: User = {
