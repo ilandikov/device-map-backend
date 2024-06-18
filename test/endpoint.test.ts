@@ -10,6 +10,8 @@ describe('endpoint tests', () => {
     }
     `;
 
+    const badQuery = 'thisIsNotAQuery!!!';
+
     const url = new URL(endpoint);
     const helloRequest = new HttpRequest({
         path: url.pathname,
@@ -19,6 +21,15 @@ describe('endpoint tests', () => {
             host: url.host,
         },
         body: JSON.stringify({ query: helloWorldQuery }),
+    });
+    const badRequest = new HttpRequest({
+        path: url.pathname,
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            host: url.host,
+        },
+        body: JSON.stringify({ query: badQuery }),
     });
 
     it('should reject GraphQL query without Cognito authentication', async () => {
@@ -46,4 +57,28 @@ describe('endpoint tests', () => {
         expect(signedHelloRequest.headers['x-amz-date']).not.toBeUndefined();
         expect(signedHelloRequest.headers['x-amz-security-token']).not.toBeUndefined();
     });
+
+    it('should reject a GraphQL query with non existent API', async () => {
+        const signedHelloRequest = await signHttpRequestByUser(helloRequest, '8qzli5ph46@mailcurity.com', 'QWEasd123$');
+
+        const response = await fetch(endpoint, signedHelloRequest);
+
+        const data = await response.json();
+
+        expect(data).toEqual({
+            errors: [{ errorType: 'UnauthorizedException', message: 'Permission denied' }],
+        });
+    }, 10000);
+
+    it('should reject a bad GraphQL query', async () => {
+        const signedBadRequest = await signHttpRequestByUser(badRequest, '8qzli5ph46@mailcurity.com', 'QWEasd123$');
+
+        const response = await fetch(endpoint, signedBadRequest);
+
+        const data = await response.json();
+
+        expect(data).toEqual({
+            errors: [{ errorType: 'MalformedHttpRequestException', message: 'Unable to parse GraphQL query.' }],
+        });
+    }, 10000);
 });
