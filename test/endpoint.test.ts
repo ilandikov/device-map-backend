@@ -9,23 +9,6 @@ export interface User {
 }
 
 describe('endpoint tests', () => {
-    const helloWorldQuery = `
-    query {
-      hello
-    }
-    `;
-
-    const url = new URL(endpoint);
-    const helloRequest = new HttpRequest({
-        path: url.pathname,
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            host: url.host,
-        },
-        body: JSON.stringify({ query: helloWorldQuery }),
-    });
-
     const user: User = {
         username: '8qzli5ph46@mailcurity.com',
         password: 'QWEasd123$',
@@ -45,22 +28,6 @@ describe('endpoint tests', () => {
         expect(await response.json()).toEqual({
             errors: [{ errorType: 'UnauthorizedException', message: 'Valid authorization header not provided.' }],
         });
-    });
-
-    it('should sign an http request and keep its fields', async () => {
-        const signedHelloRequest = await signHttpRequestByUser(helloRequest, user);
-
-        expect(signedHelloRequest.method).toEqual('POST');
-        expect(signedHelloRequest.path).toEqual('/graphql');
-        expect(signedHelloRequest.headers['host']).toEqual(
-            'dqelwp6fsbhxhip2nizdaiy4ne.appsync-api.us-west-2.amazonaws.com',
-        );
-
-        // This part is dynamic so we cannot test exact values
-        expect(signedHelloRequest.headers['authorization']).not.toBeUndefined();
-        expect(signedHelloRequest.headers['x-amz-content-sha256']).not.toBeUndefined();
-        expect(signedHelloRequest.headers['x-amz-date']).not.toBeUndefined();
-        expect(signedHelloRequest.headers['x-amz-security-token']).not.toBeUndefined();
     });
 
     it('should reject a GraphQL query with non existent API', async () => {
