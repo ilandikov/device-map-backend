@@ -1,14 +1,10 @@
 import { HttpRequest } from '@smithy/protocol-http';
 import { User, sendGraphQLRequestAsUser } from './cognito-helpers';
+import { testUser } from './cognito-helpers.test';
 
 const endpoint = 'https://dqelwp6fsbhxhip2nizdaiy4ne.appsync-api.us-west-2.amazonaws.com/graphql';
 
 describe('endpoint tests', () => {
-    const user: User = {
-        username: '8qzli5ph46@mailcurity.com',
-        password: 'QWEasd123$',
-    };
-
     it('should reject an empty query without authentication', async () => {
         const emptyRequest = new HttpRequest({
             method: 'POST',
@@ -32,7 +28,7 @@ describe('endpoint tests', () => {
     }
     `;
 
-        const response = await sendGraphQLRequestAsUser(helloWorldQuery, user);
+        const response = await sendGraphQLRequestAsUser(helloWorldQuery, testUser);
 
         expect(response).toEqual({
             errors: [{ errorType: 'UnauthorizedException', message: 'Permission denied' }],
@@ -42,7 +38,7 @@ describe('endpoint tests', () => {
     it('should reject a bad GraphQL query', async () => {
         const badQuery = 'thisIsNotAQuery!!!';
 
-        const response = await sendGraphQLRequestAsUser(badQuery, user);
+        const response = await sendGraphQLRequestAsUser(badQuery, testUser);
 
         expect(response).toEqual({
             errors: [{ errorType: 'MalformedHttpRequestException', message: 'Unable to parse GraphQL query.' }],

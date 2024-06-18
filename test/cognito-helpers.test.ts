@@ -1,7 +1,7 @@
 import { HttpRequest } from '@smithy/protocol-http';
 import { User, signHttpRequestByUser } from './cognito-helpers';
 
-const user: User = {
+export const testUser: User = {
     username: '8qzli5ph46@mailcurity.com',
     password: 'QWEasd123$',
 };
@@ -24,7 +24,7 @@ describe('signHttpRequestByUser() tests', () => {
             body: 'bodyData',
         });
 
-        const signedHelloRequest = await signHttpRequestByUser(helloRequest, user);
+        const signedHelloRequest = await signHttpRequestByUser(helloRequest, testUser);
 
         expect(signedHelloRequest.method).toEqual('POST');
         expect(signedHelloRequest.path).toEqual('/somePath');
