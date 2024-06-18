@@ -15,8 +15,6 @@ describe('endpoint tests', () => {
     }
     `;
 
-    const badQuery = 'thisIsNotAQuery!!!';
-
     const url = new URL(endpoint);
     const helloRequest = new HttpRequest({
         path: url.pathname,
@@ -26,15 +24,6 @@ describe('endpoint tests', () => {
             host: url.host,
         },
         body: JSON.stringify({ query: helloWorldQuery }),
-    });
-    const badRequest = new HttpRequest({
-        path: url.pathname,
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            host: url.host,
-        },
-        body: JSON.stringify({ query: badQuery }),
     });
 
     const user: User = {
@@ -81,6 +70,19 @@ describe('endpoint tests', () => {
     }, 10000);
 
     it('should reject a bad GraphQL query', async () => {
+        const badQuery = 'thisIsNotAQuery!!!';
+
+        const url = new URL(endpoint);
+        const badRequest = new HttpRequest({
+            path: url.pathname,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                host: url.host,
+            },
+            body: JSON.stringify({ query: badQuery }),
+        });
+
         const signedBadRequest = await signHttpRequestByUser(badRequest, user);
 
         const response = await fetch(endpoint, signedBadRequest);
