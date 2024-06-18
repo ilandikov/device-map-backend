@@ -1,5 +1,5 @@
 import { HttpRequest } from '@smithy/protocol-http';
-import { signHttpRequestByUser } from './cognito-helpers';
+import { sendGraphQLRequestAsUser, signHttpRequestByUser } from './cognito-helpers';
 
 const endpoint = 'https://dqelwp6fsbhxhip2nizdaiy4ne.appsync-api.us-west-2.amazonaws.com/graphql';
 
@@ -72,24 +72,9 @@ describe('endpoint tests', () => {
     it('should reject a bad GraphQL query', async () => {
         const badQuery = 'thisIsNotAQuery!!!';
 
-        const url = new URL(endpoint);
-        const badRequest = new HttpRequest({
-            path: url.pathname,
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                host: url.host,
-            },
-            body: JSON.stringify({ query: badQuery }),
-        });
+        const response = await sendGraphQLRequestAsUser(badQuery, user);
 
-        const signedBadRequest = await signHttpRequestByUser(badRequest, user);
-
-        const response = await fetch(endpoint, signedBadRequest);
-
-        const data = await response.json();
-
-        expect(data).toEqual({
+        expect(response).toEqual({
             errors: [{ errorType: 'MalformedHttpRequestException', message: 'Unable to parse GraphQL query.' }],
         });
     }, 10000);

@@ -5,6 +5,8 @@ import { SignatureV4 } from '@smithy/signature-v4';
 import { HttpRequest } from '@smithy/protocol-http';
 import { User } from './endpoint.test';
 
+const endpoint = 'https://dqelwp6fsbhxhip2nizdaiy4ne.appsync-api.us-west-2.amazonaws.com/graphql';
+
 function getCognitoUser(username: string) {
     const cognitoUserPool = new CognitoUserPool({
         UserPoolId: 'us-west-2_Vks7GkhlO',
@@ -60,4 +62,24 @@ export async function signHttpRequestByUser(request: HttpRequest, user: User) {
     });
 
     return await signer.sign(request);
+}
+
+export async function sendGraphQLRequestAsUser(badQuery: string, user: User) {
+    const url = new URL(endpoint);
+
+    const request = new HttpRequest({
+        path: url.pathname,
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            host: url.host,
+        },
+        body: JSON.stringify({ query: badQuery }),
+    });
+
+    const signedRequest = await signHttpRequestByUser(request, user);
+
+    const response = await fetch(endpoint, signedRequest);
+
+    return await response.json();
 }
