@@ -7,18 +7,18 @@ process.env.USER_POOL_ID = 'us-west-2_fPaf6PYpK';
 process.env.USERS_TABLE_NAME = 'Users';
 
 module.exports = {
-  reporters: [
-    'default',
-    [
-      'jest-junit',
-      {
-        outputDirectory: 'coverage',
-        outputName: 'jest-report.xml',
-      },
+    reporters: [
+        'default',
+        [
+            'jest-junit',
+            {
+                outputDirectory: 'coverage',
+                outputName: 'jest-report.xml',
+            },
+        ],
     ],
-  ],
-  testMatch: ['**/*.test.ts'],
-  transform: {
-    '^.+\\.ts$': 'ts-jest',
-  },
+    testMatch: ['**/*.test.ts'],
+    transform: {
+        '^.+\\.ts$': 'ts-jest',
+    },
 };
