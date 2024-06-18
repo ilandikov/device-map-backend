@@ -1,8 +1,6 @@
 import { HttpRequest } from '@smithy/protocol-http';
-import { User, sendGraphQLRequestAsUser } from './cognito-helpers';
+import { sendGraphQLRequestAsUser } from './cognito-helpers';
 import { testUser } from './cognito-helpers.test';
-
-const endpoint = 'https://dqelwp6fsbhxhip2nizdaiy4ne.appsync-api.us-west-2.amazonaws.com/graphql';
 
 describe('endpoint tests', () => {
     it('should reject an empty query without authentication', async () => {
@@ -14,7 +12,7 @@ describe('endpoint tests', () => {
             body: JSON.stringify({ query: 'query' }),
         });
 
-        const response = await fetch(endpoint, emptyRequest);
+        const response = await fetch(process.env.APPSYNC_ENDPOINT!, emptyRequest);
 
         expect(await response.json()).toEqual({
             errors: [{ errorType: 'UnauthorizedException', message: 'Valid authorization header not provided.' }],

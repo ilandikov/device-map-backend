@@ -9,12 +9,10 @@ export interface User {
     password: string;
 }
 
-const endpoint = 'https://dqelwp6fsbhxhip2nizdaiy4ne.appsync-api.us-west-2.amazonaws.com/graphql';
-
 function getCognitoUser(username: string) {
     const cognitoUserPool = new CognitoUserPool({
-        UserPoolId: 'us-west-2_Vks7GkhlO',
-        ClientId: '7nm1627efll9vkbn9dnqhimp4g',
+        UserPoolId: process.env.USER_POOL_ID!,
+        ClientId: process.env.COGNITO_CLIENT_ID!,
     });
 
     return new CognitoUser({ Username: username, Pool: cognitoUserPool });
@@ -41,9 +39,9 @@ async function getCognitoIdentityCredentials(username: string, password: string)
     const jwtToken = session.getIdToken().getJwtToken();
 
     const cognitoIdentityCredentials = new CognitoIdentityCredentials({
-        IdentityPoolId: 'us-west-2:bef27d80-b3fd-4bb5-b586-97238d37f96e',
+        IdentityPoolId: process.env.COGNITO_IDENTITY_POOL_ID!,
         Logins: {
-            ['cognito-idp.us-west-2.amazonaws.com/us-west-2_Vks7GkhlO']: jwtToken,
+            [`cognito-idp.${process.env.AWS_REGION}.amazonaws.com/${process.env.USER_POOL_ID}`]: jwtToken,
         },
     });
 
@@ -61,7 +59,7 @@ export async function signHttpRequestByUser(request: HttpRequest, user: User) {
     const signer = new SignatureV4({
         credentials: cognitoIdentityCredentials,
         service: 'appsync',
-        region: 'us-west-2',
+        region: process.env.AWS_REGION!,
         sha256: Sha256,
     });
 
@@ -69,7 +67,7 @@ export async function signHttpRequestByUser(request: HttpRequest, user: User) {
 }
 
 export async function sendGraphQLRequestAsUser(badQuery: string, user: User) {
-    const url = new URL(endpoint);
+    const url = new URL(process.env.APPSYNC_ENDPOINT!);
 
     const request = new HttpRequest({
         path: url.pathname,
@@ -83,7 +81,7 @@ export async function sendGraphQLRequestAsUser(badQuery: string, user: User) {
 
     const signedRequest = await signHttpRequestByUser(request, user);
 
-    const response = await fetch(endpoint, signedRequest);
+    const response = await fetch(process.env.APPSYNC_ENDPOINT!, signedRequest);
 
     return await response.json();
 }
