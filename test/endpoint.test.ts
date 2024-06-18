@@ -3,6 +3,11 @@ import { signHttpRequestByUser } from './cognito-helpers';
 
 const endpoint = 'https://dqelwp6fsbhxhip2nizdaiy4ne.appsync-api.us-west-2.amazonaws.com/graphql';
 
+interface User {
+    username: string;
+    password: string;
+}
+
 describe('endpoint tests', () => {
     const helloWorldQuery = `
     query {
@@ -32,7 +37,7 @@ describe('endpoint tests', () => {
         body: JSON.stringify({ query: badQuery }),
     });
 
-    const user = {
+    const user: User = {
         username: '8qzli5ph46@mailcurity.com',
         password: 'QWEasd123$',
     };
