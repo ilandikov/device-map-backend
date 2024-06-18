@@ -3,6 +3,7 @@ import { CognitoIdentityCredentials } from 'aws-sdk';
 import { Sha256 } from '@aws-crypto/sha256-js';
 import { SignatureV4 } from '@smithy/signature-v4';
 import { HttpRequest } from '@smithy/protocol-http';
+import { User } from './endpoint.test';
 
 function getCognitoUser(username: string) {
     const cognitoUserPool = new CognitoUserPool({
@@ -48,7 +49,7 @@ async function getCognitoIdentityCredentials(username: string, password: string)
     return cognitoIdentityCredentials;
 }
 
-export async function signHttpRequestByUser(request: HttpRequest, username: string, password: string) {
+export async function signHttpRequestByUser(request: HttpRequest, username: string, password: string, _user: User) {
     const cognitoIdentityCredentials = await getCognitoIdentityCredentials(username, password);
 
     const signer = new SignatureV4({
