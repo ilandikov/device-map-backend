@@ -24,13 +24,7 @@ describe('endpoint tests', () => {
     });
 
     it('should sign a request and keep its fields', async () => {
-        const helloWorldQuery = `
-    query {
-      hello
-    }
-    `;
-
-        const helloRequest = new HttpRequest({
+        const request = new HttpRequest({
             path: '/somePath',
             method: 'POST',
             headers: {
@@ -40,18 +34,18 @@ describe('endpoint tests', () => {
             body: 'bodyData',
         });
 
-        const signedHelloRequest = await signHttpRequestByUser(helloRequest, testUser);
+        const signedRequest = await signHttpRequestByUser(request, testUser);
 
-        expect(signedHelloRequest.method).toEqual('POST');
-        expect(signedHelloRequest.path).toEqual('/somePath');
-        expect(signedHelloRequest.body).toEqual('bodyData');
-        expect(signedHelloRequest.headers['host']).toEqual('www.myHost.com');
+        expect(signedRequest.method).toEqual('POST');
+        expect(signedRequest.path).toEqual('/somePath');
+        expect(signedRequest.body).toEqual('bodyData');
+        expect(signedRequest.headers['host']).toEqual('www.myHost.com');
 
         // This part is dynamic so we cannot test exact values
-        expect(signedHelloRequest.headers['authorization']).not.toBeUndefined();
-        expect(signedHelloRequest.headers['x-amz-content-sha256']).not.toBeUndefined();
-        expect(signedHelloRequest.headers['x-amz-date']).not.toBeUndefined();
-        expect(signedHelloRequest.headers['x-amz-security-token']).not.toBeUndefined();
+        expect(signedRequest.headers['authorization']).not.toBeUndefined();
+        expect(signedRequest.headers['x-amz-content-sha256']).not.toBeUndefined();
+        expect(signedRequest.headers['x-amz-date']).not.toBeUndefined();
+        expect(signedRequest.headers['x-amz-security-token']).not.toBeUndefined();
     });
 
     it('should reject a query with non existent API', async () => {
