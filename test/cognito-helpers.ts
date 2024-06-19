@@ -63,7 +63,7 @@ export async function signHttpRequestByUser(request: HttpRequest, user: User) {
         sha256: Sha256,
     });
 
-    // sign() returns an interface and not the HttpRequest class so we need this dirty trick
+    // sign() returns an interface and not the HttpRequest class, so we need this dirty trick
     const httpRequestAsInterface = await signer.sign(request);
     return new HttpRequest({ ...httpRequestAsInterface });
 }
