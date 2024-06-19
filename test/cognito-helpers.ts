@@ -66,7 +66,7 @@ export async function signHttpRequestByUser(request: HttpRequest, user: User) {
     return await signer.sign(request);
 }
 
-export async function sendGraphQLRequestAsUser(badQuery: string, user: User) {
+export async function sendGraphQLRequestAsUser(query: string, user: User) {
     const url = new URL(process.env.APPSYNC_ENDPOINT!);
 
     const request = new HttpRequest({
@@ -76,7 +76,7 @@ export async function sendGraphQLRequestAsUser(badQuery: string, user: User) {
             'Content-Type': 'application/json',
             host: url.host,
         },
-        body: JSON.stringify({ query: badQuery }),
+        body: JSON.stringify({ query }),
     });
 
     const signedRequest = await signHttpRequestByUser(request, user);
