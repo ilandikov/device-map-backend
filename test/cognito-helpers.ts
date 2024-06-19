@@ -63,7 +63,15 @@ export async function signHttpRequestByUser(request: HttpRequest, user: User) {
         sha256: Sha256,
     });
 
-    return await signer.sign(request);
+    // sign() returns an interface and not the HttpRequest class so we need this dirty trick
+    const httpRequestAsInterface = await signer.sign(request);
+    return new HttpRequest({ ...httpRequestAsInterface });
+}
+
+async function sendRequestAndGetResponse(request: HttpRequest) {
+    const response = await fetch(process.env.APPSYNC_ENDPOINT!, request);
+
+    return await response.json();
 }
 
 export async function sendGraphQLRequestAsUser(query: string, user: User) {
@@ -81,7 +89,5 @@ export async function sendGraphQLRequestAsUser(query: string, user: User) {
 
     const signedRequest = await signHttpRequestByUser(request, user);
 
-    const response = await fetch(process.env.APPSYNC_ENDPOINT!, signedRequest);
-
-    return await response.json();
+    return await sendRequestAndGetResponse(signedRequest);
 }
