@@ -1,9 +1,9 @@
 import { HttpRequest } from '@smithy/protocol-http';
-import { sendGraphQLRequestAsUser } from './cognito-helpers';
+import { sendAppSyncRequest, sendGraphQLQueryAsUser } from './cognito-helpers';
 import { testUser } from './cognito-helpers.test';
 
 describe('endpoint tests', () => {
-    it('should reject an empty query without authentication', async () => {
+    it('should reject an empty request without authentication', async () => {
         const emptyRequest = new HttpRequest({
             method: 'POST',
             headers: {
@@ -12,9 +12,9 @@ describe('endpoint tests', () => {
             body: JSON.stringify({ query: 'query' }),
         });
 
-        const response = await fetch(process.env.APPSYNC_ENDPOINT!, emptyRequest);
+        const response = await sendAppSyncRequest(emptyRequest);
 
-        expect(await response.json()).toEqual({
+        expect(response).toEqual({
             errors: [{ errorType: 'UnauthorizedException', message: 'Valid authorization header not provided.' }],
         });
     });
@@ -26,7 +26,7 @@ describe('endpoint tests', () => {
     }
     `;
 
-        const response = await sendGraphQLRequestAsUser(helloWorldQuery, testUser);
+        const response = await sendGraphQLQueryAsUser(helloWorldQuery, testUser);
 
         expect(response).toEqual({
             errors: [{ errorType: 'UnauthorizedException', message: 'Permission denied' }],
@@ -36,7 +36,7 @@ describe('endpoint tests', () => {
     it('should reject a bad query', async () => {
         const badQuery = 'thisIsNotAQuery!!!';
 
-        const response = await sendGraphQLRequestAsUser(badQuery, testUser);
+        const response = await sendGraphQLQueryAsUser(badQuery, testUser);
 
         expect(response).toEqual({
             errors: [{ errorType: 'MalformedHttpRequestException', message: 'Unable to parse GraphQL query.' }],

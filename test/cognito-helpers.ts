@@ -68,13 +68,13 @@ export async function signHttpRequestByUser(request: HttpRequest, user: User) {
     return new HttpRequest({ ...httpRequestAsInterface });
 }
 
-async function sendRequestAndGetResponse(request: HttpRequest) {
+export async function sendAppSyncRequest(request: HttpRequest) {
     const response = await fetch(process.env.APPSYNC_ENDPOINT!, request);
 
     return await response.json();
 }
 
-export async function sendGraphQLRequestAsUser(query: string, user: User) {
+export async function sendGraphQLQueryAsUser(query: string, user: User) {
     const url = new URL(process.env.APPSYNC_ENDPOINT!);
 
     const request = new HttpRequest({
@@ -89,5 +89,5 @@ export async function sendGraphQLRequestAsUser(query: string, user: User) {
 
     const signedRequest = await signHttpRequestByUser(request, user);
 
-    return await sendRequestAndGetResponse(signedRequest);
+    return await sendAppSyncRequest(signedRequest);
 }
