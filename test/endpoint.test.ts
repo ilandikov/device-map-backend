@@ -19,7 +19,7 @@ describe('endpoint tests', () => {
         });
     });
 
-    it('should reject a GraphQL query with non existent API', async () => {
+    it('should reject a query with non existent API', async () => {
         const helloWorldQuery = `
     query {
       hello
@@ -33,7 +33,7 @@ describe('endpoint tests', () => {
         });
     }, 10000);
 
-    it('should reject a bad GraphQL query', async () => {
+    it('should reject a bad query', async () => {
         const badQuery = 'thisIsNotAQuery!!!';
 
         const response = await sendGraphQLRequestAsUser(badQuery, testUser);
