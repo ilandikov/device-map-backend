@@ -74,20 +74,20 @@ export async function sendAppSyncRequest(request: HttpRequest) {
     return await response.json();
 }
 
-export async function sendGraphQLQueryAsUser(query: string, user: User) {
+export async function sendGraphQLRequestAsUser(request: any, user: User) {
     const url = new URL(process.env.APPSYNC_ENDPOINT!);
 
-    const request = new HttpRequest({
+    const httpRequest = new HttpRequest({
         path: url.pathname,
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
             host: url.host,
         },
-        body: JSON.stringify({ query }),
+        body: JSON.stringify(request),
     });
 
-    const signedRequest = await signHttpRequestByUser(request, user);
+    const signedHttpRequest = await signHttpRequestByUser(httpRequest, user);
 
-    return await sendAppSyncRequest(signedRequest);
+    return await sendAppSyncRequest(signedHttpRequest);
 }
