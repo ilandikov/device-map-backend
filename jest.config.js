@@ -24,4 +24,5 @@ module.exports = {
     transform: {
         '^.+\\.ts$': 'ts-jest',
     },
+    testTimeout: 15000,
 };

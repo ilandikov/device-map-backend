@@ -60,7 +60,7 @@ describe('endpoint tests', () => {
         expect(response).toEqual({
             errors: [{ errorType: 'UnauthorizedException', message: 'Permission denied' }],
         });
-    }, 10000);
+    });
 
     it('should reject a bad query', async () => {
         const badQuery = 'thisIsNotAQuery!!!';
@@ -70,7 +70,7 @@ describe('endpoint tests', () => {
         expect(response).toEqual({
             errors: [{ errorType: 'MalformedHttpRequestException', message: 'Unable to parse GraphQL query.' }],
         });
-    }, 10000);
+    });
 
     it('should answer to a create device query', async () => {
         const locationFields = '{lat lon}';
@@ -142,5 +142,5 @@ describe('endpoint tests', () => {
                 },
             ],
         });
-    }, 10000);
+    });
 });
