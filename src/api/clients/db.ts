@@ -44,6 +44,7 @@ async function fetchAll(
         exclusiveStartKey && (params.ExclusiveStartKey = exclusiveStartKey);
 
         const { Items, LastEvaluatedKey, Count }: DocumentClient.ScanOutput = await (ddbClient as any)
+            // eslint-disable-next-line no-unexpected-multiline
             [operationName](params)
             .promise();
 
