@@ -143,4 +143,44 @@ describe('endpoint tests', () => {
             ],
         });
     });
+
+    it('should answer to a get device query', async () => {
+        const getDeviceQuery = `query GetDevice($input: GetDeviceInput!) {
+            getDevice(input: $input) {
+                ... on Terminal {
+                    id
+                }
+            }
+        }`;
+
+        const getDeviceRequest = {
+            query: getDeviceQuery,
+            variables: {
+                input: {
+                    id: 0,
+                },
+            },
+        };
+        const response = await sendGraphQLRequestAsUser(getDeviceRequest, testUser);
+
+        expect(response).toEqual({
+            data: null,
+            errors: [
+                {
+                    data: null,
+                    errorInfo: null,
+                    errorType: 'Error',
+                    locations: [
+                        {
+                            column: 13,
+                            line: 2,
+                            sourceName: null,
+                        },
+                    ],
+                    message: 'DEVICES_TABLE_NAME environment variable must be provided.',
+                    path: ['getDevice'],
+                },
+            ],
+        });
+    });
 });
