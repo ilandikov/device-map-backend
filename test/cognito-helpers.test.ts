@@ -1,5 +1,5 @@
 import { HttpRequest } from '@smithy/protocol-http';
-import { User, sendAppSyncRequest, sendGraphQLQueryAsUser, signHttpRequestByUser } from './cognito-helpers';
+import { User, sendAppSyncRequest, sendGraphQLRequestAsUser, signHttpRequestByUser } from './cognito-helpers';
 
 const testUser: User = {
     username: '8qzli5ph46@mailcurity.com',
@@ -55,20 +55,132 @@ describe('endpoint tests', () => {
     }
     `;
 
-        const response = await sendGraphQLQueryAsUser(helloWorldQuery, testUser);
+        const response = await sendGraphQLRequestAsUser({ query: helloWorldQuery }, testUser);
 
         expect(response).toEqual({
             errors: [{ errorType: 'UnauthorizedException', message: 'Permission denied' }],
         });
-    }, 10000);
+    });
 
     it('should reject a bad query', async () => {
         const badQuery = 'thisIsNotAQuery!!!';
 
-        const response = await sendGraphQLQueryAsUser(badQuery, testUser);
+        const response = await sendGraphQLRequestAsUser({ query: badQuery }, testUser);
 
         expect(response).toEqual({
             errors: [{ errorType: 'MalformedHttpRequestException', message: 'Unable to parse GraphQL query.' }],
         });
-    }, 10000);
+    });
+
+    it('should answer to a create device query', async () => {
+        const locationFields = '{lat lon}';
+        const userFields = `{
+            id
+            groupName
+            joinDate
+            status
+            username
+            email
+            phoneNumber
+            avatar
+            point
+            __typename
+        }`;
+        const terminalFields = `{address
+            approvalsCount
+            id
+            location ${locationFields}
+            notes
+            organization
+            registrationDate
+            status
+            user ${userFields}
+            __typename
+            }`;
+        const createDeviceQuery = `mutation CreateDevice($input: CreateDeviceInput!) {
+        createDevice(input: $input) {
+            ... on Terminal ${terminalFields}
+    }
+        }`;
+
+        const response = await sendGraphQLRequestAsUser(
+            {
+                query: createDeviceQuery,
+                variables: {
+                    input: {
+                        deviceType: 'Terminal',
+                        location: {
+                            lat: 0,
+                            lon: 0,
+                        },
+                        userLocation: {
+                            lat: 0,
+                            lon: 0,
+                        },
+                    },
+                },
+            },
+            testUser,
+        );
+
+        expect(response).toEqual({
+            data: null,
+            errors: [
+                {
+                    data: null,
+                    errorInfo: null,
+                    errorType: 'Error',
+                    locations: [
+                        {
+                            column: 9,
+                            line: 2,
+                            sourceName: null,
+                        },
+                    ],
+                    message: 'DEVICES_TABLE_NAME environment variable must be provided.',
+                    path: ['createDevice'],
+                },
+            ],
+        });
+    });
+
+    it('should answer to a get device query', async () => {
+        const getDeviceQuery = `query GetDevice($input: GetDeviceInput!) {
+            getDevice(input: $input) {
+                ... on Terminal {
+                    id
+                }
+            }
+        }`;
+
+        const getDeviceRequest = {
+            query: getDeviceQuery,
+            variables: {
+                input: {
+                    id: 0,
+                },
+            },
+        };
+        const response = await sendGraphQLRequestAsUser(getDeviceRequest, testUser);
+
+        expect(response).toEqual({
+            data: null,
+            errors: [
+                {
+                    data: null,
+                    errorInfo: null,
+                    errorType: 'Error',
+                    locations: [
+                        {
+                            column: 13,
+                            line: 2,
+                            sourceName: null,
+                        },
+                    ],
+                    message: 'DEVICES_TABLE_NAME environment variable must be provided.',
+                    path: ['getDevice'],
+                },
+            ],
+        });
+    });
 });
