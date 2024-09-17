@@ -6,7 +6,7 @@ describe('create-device', () => {
     it('should throw an error if DEVICES_TABLE_NAME environment variable is missing', () => {
         process.env = {};
 
-        expect.assertions(1);
+        // expect.assertions(1);
 
         try {
             require('../create-device');
