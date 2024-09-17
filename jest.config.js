@@ -6,7 +6,7 @@ process.env.TEST_PHONES = '+996999222333';
 process.env.USER_POOL_ID = 'us-west-2_Vks7GkhlO';
 process.env.USERS_TABLE_NAME = 'Users';
 process.env.COGNITO_CLIENT_ID = '7nm1627efll9vkbn9dnqhimp4g';
-process.env.APPSYNC_ENDPOINT = 'https://dqelwp6fsbhxhip2nizdaiy4ne.appsync-api.us-west-2.amazonaws.com/graphql';
+process.env.APPSYNC_ENDPOINT = 'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql';
 process.env.COGNITO_IDENTITY_POOL_ID = 'us-west-2:bef27d80-b3fd-4bb5-b586-97238d37f96e';
 
 module.exports = {
