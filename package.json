@@ -6,8 +6,9 @@
     "build": "tsc",
     "clean": "rm -rf coverage node_modules package-lock.json && find ./src -name '*.d.ts' -delete -or -name '*.js' -delete",
     "watch": "tsc -w",
-    "test": "NODE_OPTIONS=--experimental-vm-modules npx jest --coverage",
-    "lint": "ESLINT_USE_FLAT_CONFIG=false eslint --fix --ext .js,.ts,.jsx,.tsx,.html ./src ./test"
+    "test": "NODE_OPTIONS=--experimental-vm-modules npx jest --coverage ./src",
+    "integration": "NODE_OPTIONS=--experimental-vm-modules npx jest --coverage ./integration-test",
+    "lint": "ESLINT_USE_FLAT_CONFIG=false eslint --fix --ext .js,.ts,.jsx,.tsx,.html ./src ./integration-test"
   },
   "devDependencies": {
     "@types/aws-lambda": "8.10.133",

@@ -103,21 +103,23 @@ describe('endpoint tests', () => {
     }
         }`;
 
+        const testTerminalData = {
+            deviceType: 'Terminal',
+            location: {
+                lat: 0,
+                lon: 0,
+            },
+            userLocation: {
+                lat: 0,
+                lon: 0,
+            },
+        };
+
         const response = await sendGraphQLRequestAsUser(
             {
                 query: createDeviceQuery,
                 variables: {
-                    input: {
-                        deviceType: 'Terminal',
-                        location: {
-                            lat: 0,
-                            lon: 0,
-                        },
-                        userLocation: {
-                            lat: 0,
-                            lon: 0,
-                        },
-                    },
+                    input: testTerminalData,
                 },
             },
             testUser,
@@ -137,7 +139,7 @@ describe('endpoint tests', () => {
                             sourceName: null,
                         },
                     ],
-                    message: 'DEVICES_TABLE_NAME environment variable must be provided.',
+                    message: `Not implemented. Received input: ${JSON.stringify(testTerminalData)}`,
                     path: ['createDevice'],
                 },
             ],
@@ -177,7 +179,7 @@ describe('endpoint tests', () => {
                             sourceName: null,
                         },
                     ],
-                    message: 'DEVICES_TABLE_NAME environment variable must be provided.',
+                    message: 'Unsupported action.',
                     path: ['getDevice'],
                 },
             ],

@@ -1,0 +1,58 @@
+import { handler } from '../devices-handler';
+import { AppSyncEvent } from '../../common/appsync-event-types';
+import { CreateDeviceInput, DeleteDeviceInput } from '../devices-types';
+import * as createDevice from '../create-device';
+import * as deleteDevice from '../delete-device';
+
+const mockCreateDevice = jest.spyOn(createDevice, 'default').mockImplementation();
+const mockDeleteDevice = jest.spyOn(deleteDevice, 'default').mockImplementation();
+
+describe('createDevice tests', () => {
+    it('should throw error for an unsupported field name', async () => {
+        const event: AppSyncEvent = {
+            arguments: {},
+            info: {
+                fieldName: 'notExistingFieldName',
+            },
+        };
+
+        // @ts-ignore
+        await expect(() => handler(event)).rejects.toThrow('Unsupported action.');
+    });
+
+    it('should call createDevice() with parameter from event', async () => {
+        const createDeviceInput: CreateDeviceInput = { createDevice: true };
+        const event: AppSyncEvent = {
+            arguments: {
+                input: createDeviceInput,
+            },
+            info: {
+                fieldName: 'createDevice',
+            },
+        };
+
+        // @ts-ignore
+        await handler(event);
+
+        expect(mockCreateDevice).toHaveBeenCalledTimes(1);
+        expect(mockCreateDevice).toHaveBeenCalledWith(createDeviceInput);
+    });
+
+    it('should call createDevice() with parameter from event', async () => {
+        const deleteDeviceInput: DeleteDeviceInput = { delete: true };
+        const event: AppSyncEvent = {
+            arguments: {
+                input: deleteDeviceInput,
+            },
+            info: {
+                fieldName: 'deleteDevice',
+            },
+        };
+
+        // @ts-ignore
+        await handler(event);
+
+        expect(mockDeleteDevice).toHaveBeenCalledTimes(1);
+        expect(mockDeleteDevice).toHaveBeenCalledWith(deleteDeviceInput);
+    });
+});

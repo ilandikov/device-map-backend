@@ -18,7 +18,7 @@ function getCognitoUser(username: string) {
     return new CognitoUser({ Username: username, Pool: cognitoUserPool });
 }
 
-export async function emailPasswordSignIn(username: string, password: string): Promise<CognitoUserSession> {
+async function emailPasswordSignIn(username: string, password: string): Promise<CognitoUserSession> {
     return new Promise((resolve, reject) => {
         const cognitoAuthDetails = new AuthenticationDetails({
             Username: username,
