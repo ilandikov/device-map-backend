@@ -6,7 +6,7 @@ validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'STAGE']);
 const { DEVICES_TABLE_NAME, STAGE } = process.env;
 
 export default async function createDevice(device: CreateDeviceInput) {
-    const params = {
+    const params: DynamoDB.DocumentClient.PutItemInput = {
         TableName: `${STAGE}${DEVICES_TABLE_NAME}`,
         Item: device,
     };
