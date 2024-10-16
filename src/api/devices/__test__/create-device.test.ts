@@ -13,7 +13,7 @@ describe('createDevice tests', () => {
         AWSMock.restore('DynamoDB.DocumentClient');
     });
 
-    it.failing('should throw error and report called object', async () => {
+    it('should throw error and report called object', async () => {
         const createDeviceInput: CreateDeviceInput = { createDevice: true };
 
         const result = await createDevice(createDeviceInput);
