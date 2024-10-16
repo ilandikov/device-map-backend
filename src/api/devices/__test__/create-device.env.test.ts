@@ -18,6 +18,7 @@ describe('create-device', () => {
     it('should succeed when all environment variables are present', () => {
         process.env = {
             DEVICES_TABLE_NAME: 'DEVICES_TABLE_NAME',
+            STAGE: 'STAGE',
         };
 
         require('../create-device');

@@ -1,6 +1,8 @@
 import { DynamoDB } from 'aws-sdk';
+import { validateEnvironmentVariables } from '@mancho.devs/validations';
 import { CreateDeviceInput } from './devices-types';
 
+validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'STAGE']);
 const { DEVICES_TABLE_NAME, STAGE } = process.env;
 
 export default async function createDevice(device: CreateDeviceInput) {
