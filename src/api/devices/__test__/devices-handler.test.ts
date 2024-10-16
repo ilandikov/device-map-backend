@@ -1,8 +1,9 @@
 import { handler } from '../devices-handler';
 import { AppSyncEvent } from '../../common/appsync-event-types';
-import { CreateDeviceInput, DeleteDeviceInput } from '../devices-types';
+import { DeleteDeviceInput } from '../devices-types';
 import * as createDevice from '../create-device';
 import * as deleteDevice from '../delete-device';
+import { DevicesGQL } from '../../../../integration-test/create-device.test';
 
 const mockCreateDevice = jest.spyOn(createDevice, 'default').mockImplementation();
 const mockDeleteDevice = jest.spyOn(deleteDevice, 'default').mockImplementation();
@@ -21,7 +22,17 @@ describe('createDevice tests', () => {
     });
 
     it('should call createDevice() with parameter from event', async () => {
-        const createDeviceInput: CreateDeviceInput = { createDevice: true };
+        const createDeviceInput: DevicesGQL.CreateDeviceInput = {
+            deviceType: 'Terminal',
+            location: {
+                lat: 1,
+                lon: 2,
+            },
+            userLocation: {
+                lat: 3,
+                lon: 4,
+            },
+        };
         const event: AppSyncEvent = {
             arguments: {
                 input: createDeviceInput,
@@ -35,7 +46,17 @@ describe('createDevice tests', () => {
         await handler(event);
 
         expect(mockCreateDevice).toHaveBeenCalledTimes(1);
-        expect(mockCreateDevice).toHaveBeenCalledWith(createDeviceInput);
+        expect(mockCreateDevice).toHaveBeenCalledWith({
+            deviceType: 'Terminal',
+            location: {
+                lat: 1,
+                lon: 2,
+            },
+            userLocation: {
+                lat: 3,
+                lon: 4,
+            },
+        });
     });
 
     it('should call createDevice() with parameter from event', async () => {

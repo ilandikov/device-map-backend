@@ -1,7 +1,7 @@
 import { sendGraphQLRequestAsUser } from './cognito-helpers';
 import { createDeviceQuery, testUser } from './query';
 
-namespace DevicesGQL {
+export namespace DevicesGQL {
     export interface Location {
         lat: number;
         lon: number;
