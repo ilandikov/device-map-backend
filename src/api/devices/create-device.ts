@@ -1,6 +1,6 @@
 import { DynamoDB } from 'aws-sdk';
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
-import { DevicesGQL } from '../../../integration-test/create-device.test';
+import { DevicesGQL } from '../../../graphql';
 
 validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'STAGE']);
 const { DEVICES_TABLE_NAME, STAGE } = process.env;

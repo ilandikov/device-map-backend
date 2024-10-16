@@ -1,6 +1,6 @@
 import AWSMock from 'aws-sdk-mock';
 import createDevice from '../create-device';
-import { DevicesGQL } from '../../../../integration-test/create-device.test';
+import { DevicesGQL } from '../../../../graphql';
 
 describe('createDevice tests', () => {
     beforeAll(() => {

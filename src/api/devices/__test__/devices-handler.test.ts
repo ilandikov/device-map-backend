@@ -3,7 +3,7 @@ import { AppSyncEvent } from '../../common/appsync-event-types';
 import { DeleteDeviceInput } from '../devices-types';
 import * as createDevice from '../create-device';
 import * as deleteDevice from '../delete-device';
-import { DevicesGQL } from '../../../../integration-test/create-device.test';
+import { DevicesGQL } from '../../../../graphql';
 
 const mockCreateDevice = jest.spyOn(createDevice, 'default').mockImplementation();
 const mockDeleteDevice = jest.spyOn(deleteDevice, 'default').mockImplementation();

@@ -1,21 +1,6 @@
+import { DevicesGQL } from '../graphql';
 import { sendGraphQLRequestAsUser } from './cognito-helpers';
 import { createDeviceQuery, testUser } from './query';
-
-export namespace DevicesGQL {
-    export interface Location {
-        lat: number;
-        lon: number;
-    }
-
-    export interface CreateDeviceInput {
-        deviceType: 'Terminal';
-        location: Location;
-        userLocation: Location;
-    }
-
-    // @ts-ignore
-    interface v20241016_1 {}
-}
 
 describe('create device - integration', () => {
     it('should answer to a create device query', async () => {
