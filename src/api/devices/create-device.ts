@@ -1,9 +1,11 @@
 import { DynamoDB } from 'aws-sdk';
 import { CreateDeviceInput } from './devices-types';
 
+const { DEVICES_TABLE_NAME, STAGE } = process.env;
+
 export default async function createDevice(device: CreateDeviceInput) {
     const params = {
-        TableName: `${process.env.STAGE}${process.env.DEVICES_TABLE_NAME}`,
+        TableName: `${STAGE}${DEVICES_TABLE_NAME}`,
         Item: device,
     };
 
