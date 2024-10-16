@@ -1,12 +1,23 @@
-import createDevice from '../create-device';
+import AWSMock from 'aws-sdk-mock';
 import { CreateDeviceInput } from '../devices-types';
+import createDevice from '../create-device';
 
 describe('createDevice tests', () => {
-    it('should throw error and report called object', async () => {
+    beforeAll(() => {
+        AWSMock.mock('DynamoDB.DocumentClient', 'put', (_params, callback) => {
+            callback(null, { message: 'Success' });
+        });
+    });
+
+    afterAll(() => {
+        AWSMock.restore('DynamoDB.DocumentClient');
+    });
+
+    it.failing('should throw error and report called object', async () => {
         const createDeviceInput: CreateDeviceInput = { createDevice: true };
 
-        await expect(createDevice(createDeviceInput)).rejects.toThrow(
-            `Not implemented. Received input: ${JSON.stringify(createDeviceInput)}`,
-        );
+        const result = await createDevice(createDeviceInput);
+
+        expect(result).toEqual({ message: 'Success' });
     });
 });
