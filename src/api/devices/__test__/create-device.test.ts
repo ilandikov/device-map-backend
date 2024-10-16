@@ -20,7 +20,7 @@ describe('createDevice tests', () => {
 
         expect(result).toEqual({
             message: 'put',
-            params: { TableName: 'betaT22FinikMapsDevicesTableName', Item: createDeviceInput },
+            params: { TableName: 'betaT22FinikMapsDevicesTableName', Item: { createDevice: true } },
         });
     });
 });
