@@ -3,7 +3,7 @@ import { CreateDeviceInput } from './devices-types';
 
 export default async function createDevice(device: CreateDeviceInput) {
     const params = {
-        TableName: 'YourTableName',
+        TableName: `${process.env.STAGE}${process.env.DEVICES_TABLE_NAME}`,
         Item: device,
     };
 

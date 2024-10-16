@@ -18,6 +18,9 @@ describe('createDevice tests', () => {
 
         const result = await createDevice(createDeviceInput);
 
-        expect(result).toEqual({ message: 'put', params: { TableName: 'YourTableName', Item: createDeviceInput } });
+        expect(result).toEqual({
+            message: 'put',
+            params: { TableName: 'betaT22FinikMapsDevicesTableName', Item: createDeviceInput },
+        });
     });
 });
