@@ -4,8 +4,8 @@ import createDevice from '../create-device';
 
 describe('createDevice tests', () => {
     beforeAll(() => {
-        AWSMock.mock('DynamoDB.DocumentClient', 'put', (_params, callback) => {
-            callback(null, { message: 'Success' });
+        AWSMock.mock('DynamoDB.DocumentClient', 'put', (params, callback) => {
+            callback(null, { message: 'put', params });
         });
     });
 
@@ -18,6 +18,6 @@ describe('createDevice tests', () => {
 
         const result = await createDevice(createDeviceInput);
 
-        expect(result).toEqual({ message: 'Success' });
+        expect(result).toEqual({ message: 'put', params: { TableName: 'YourTableName', Item: createDeviceInput } });
     });
 });
