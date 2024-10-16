@@ -1,12 +1,49 @@
+import AWSMock from 'aws-sdk-mock';
 import createDevice from '../create-device';
-import { CreateDeviceInput } from '../devices-types';
+import { DevicesGQL } from '../../../../graphql';
 
 describe('createDevice tests', () => {
-    it('should throw error and report called object', async () => {
-        const createDeviceInput: CreateDeviceInput = { createDevice: true };
+    beforeAll(() => {
+        AWSMock.mock('DynamoDB.DocumentClient', 'put', (params, callback) => {
+            callback(null, { message: 'put', params });
+        });
+    });
 
-        await expect(createDevice(createDeviceInput)).rejects.toThrow(
-            `Not implemented. Received input: ${JSON.stringify(createDeviceInput)}`,
-        );
+    afterAll(() => {
+        AWSMock.restore('DynamoDB.DocumentClient');
+    });
+
+    it('should call put with correct table name and item parameter', async () => {
+        const createDeviceInput: DevicesGQL.CreateDeviceInput = {
+            deviceType: 'Terminal',
+            location: {
+                lat: 1,
+                lon: 2,
+            },
+            userLocation: {
+                lat: 3,
+                lon: 4,
+            },
+        };
+
+        const result = await createDevice(createDeviceInput);
+
+        expect(result).toEqual({
+            message: 'put',
+            params: {
+                TableName: 'betaT22FinikMapsDevicesTableName',
+                Item: {
+                    deviceType: 'Terminal',
+                    location: {
+                        lat: 1,
+                        lon: 2,
+                    },
+                    userLocation: {
+                        lat: 3,
+                        lon: 4,
+                    },
+                },
+            },
+        });
     });
 });
