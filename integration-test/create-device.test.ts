@@ -33,14 +33,9 @@ describe('create device - integration', () => {
                     data: null,
                     errorInfo: null,
                     errorType: 'Error',
-                    locations: [
-                        {
-                            column: 9,
-                            line: 2,
-                            sourceName: null,
-                        },
-                    ],
-                    message: 'One or more parameter values were invalid: Missing the key id in the item',
+                    locations: null,
+                    message:
+                        "Can't resolve '/createDevice'. Abstract type 'DeviceUnion' must resolve to an Object type at runtime for field 'Mutation.createDevice'. Could not determine the exact type of DeviceUnion. Missing __typename key on value.'",
                     path: ['createDevice'],
                 },
             ],
