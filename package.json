@@ -5,8 +5,10 @@
   "scripts": {
     "build": "tsc",
     "clean": "rm -rf coverage node_modules package-lock.json && find ./src -name '*.d.ts' -delete -or -name '*.js' -delete",
+    "clean:test": "jest --clearCache",
+    "clean:soft": "npm run clean:test && rm -rf coverage package-lock.json && find ./src -name '*.d.ts' -delete -or -name '*.js' -delete",
     "watch": "tsc -w",
-    "test": "NODE_OPTIONS=--experimental-vm-modules npx jest --testPathPattern=./src/ --coverage",
+    "test": "npm run clean:test && NODE_OPTIONS=--experimental-vm-modules npx jest --testPathPattern=./src/ --coverage",
     "integration": "NODE_OPTIONS=--experimental-vm-modules npx jest --testPathPattern=./integration-test",
     "lint": "ESLINT_USE_FLAT_CONFIG=false eslint --fix --ext .js,.ts,.jsx,.tsx,.html ./src ./integration-test"
   },
