@@ -4,7 +4,7 @@
   "description": "Team 22 API",
   "scripts": {
     "build": "tsc",
-    "clean": "rm -rf coverage node_modules package-lock.json && find ./src -name '*.d.ts' -delete -or -name '*.js' -delete",
+    "clean": "npm run clean:soft && rm -rf node_modules",
     "clean:test": "jest --clearCache",
     "clean:soft": "npm run clean:test && rm -rf coverage package-lock.json && find ./src -name '*.d.ts' -delete -or -name '*.js' -delete",
     "watch": "tsc -w",
