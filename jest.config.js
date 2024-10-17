@@ -20,7 +20,7 @@ module.exports = {
             },
         ],
     ],
-    testMatch: ['**/*.test.ts'],
+    testMatch: ['<rootDir>/src/**/*.test.ts'],
     transform: {
         '^.+\\.ts$': 'ts-jest',
     },
