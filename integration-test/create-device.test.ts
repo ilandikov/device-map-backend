@@ -40,7 +40,7 @@ describe('create device - integration', () => {
                             sourceName: null,
                         },
                     ],
-                    message: `Not implemented. Received input: ${JSON.stringify(testTerminalData)}`,
+                    message: 'One or more parameter values were invalid: Missing the key id in the item',
                     path: ['createDevice'],
                 },
             ],
