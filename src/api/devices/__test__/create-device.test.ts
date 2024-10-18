@@ -1,4 +1,5 @@
 import AWSMock from 'aws-sdk-mock';
+import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 import createDevice from '../create-device';
 import { DevicesGQL } from '../../../../graphql';
 
@@ -11,9 +12,23 @@ jest.mock('uuid', () => {
 });
 
 describe('createDevice tests', () => {
+    let lastStoredItem: DocumentClient.AttributeMap | null = null;
     beforeAll(() => {
-        AWSMock.mock('DynamoDB.DocumentClient', 'put', (params, callback) => {
+        AWSMock.mock('DynamoDB.DocumentClient', 'put', (params: DocumentClient.PutItemInput, callback) => {
+            lastStoredItem = params.Item;
             callback(null, { message: 'put', params });
+        });
+
+        AWSMock.mock('DynamoDB.DocumentClient', 'get', (params: DocumentClient.GetItemInput, callback) => {
+            if (lastStoredItem === null) {
+                callback(new Error('item was not stored'));
+                return;
+            }
+
+            const output: DocumentClient.GetItemOutput = {
+                Item: lastStoredItem,
+            };
+            callback(null, { message: 'get', params, output });
         });
     });
 
@@ -37,9 +52,14 @@ describe('createDevice tests', () => {
         const result = await createDevice(createDeviceInput);
 
         expect(result).toEqual({
-            message: 'put',
+            message: 'get',
             params: {
                 TableName: 'betaT22FinikMapsDevicesTableName',
+                Key: {
+                    id: testUUID,
+                },
+            },
+            output: {
                 Item: {
                     id: testUUID,
                     deviceType: 'Terminal',

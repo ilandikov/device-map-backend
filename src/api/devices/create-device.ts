@@ -15,7 +15,13 @@ export default async function createDevice(device: DevicesGQL.CreateDeviceInput)
 
     try {
         const table = new DynamoDB.DocumentClient();
-        return await table.put(params).promise();
+        await table.put(params).promise();
+        return await table
+            .get({
+                TableName: `${DEVICES_TABLE_NAME}`,
+                Key: { id },
+            })
+            .promise();
     } catch (err: any) {
         throw new Error(err.message);
     }
