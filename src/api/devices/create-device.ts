@@ -7,9 +7,10 @@ validateEnvironmentVariables(['DEVICES_TABLE_NAME']);
 const { DEVICES_TABLE_NAME } = process.env;
 
 export default async function createDevice(device: DevicesGQL.CreateDeviceInput) {
+    const id = v4();
     const params: DynamoDB.DocumentClient.PutItemInput = {
         TableName: `${DEVICES_TABLE_NAME}`,
-        Item: { ...device, id: v4() },
+        Item: { ...device, id },
     };
 
     try {
