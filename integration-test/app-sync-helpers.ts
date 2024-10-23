@@ -1,7 +1,7 @@
 import { HttpRequest } from '@smithy/protocol-http';
 import { signHttpRequestByUser, testUser } from './cognito-helpers';
 
-interface GraphQLQuery {
+interface AppSyncQuery {
     query: string;
     variables: {
         input: any;
@@ -14,7 +14,7 @@ export async function sendAppSyncRequest(request: HttpRequest) {
     return await response.json();
 }
 
-export async function sendAppSyncRequestAsTestUser(request: GraphQLQuery) {
+export async function sendAppSyncRequestAsTestUser(request: AppSyncQuery) {
     const url = new URL(process.env.APPSYNC_ENDPOINT!);
 
     const httpRequest = new HttpRequest({
