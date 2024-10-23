@@ -1,6 +1,6 @@
 import { DevicesGQL } from '../graphql';
-import { sendGraphQLRequestAsUser } from './cognito-helpers';
-import { createDeviceQuery, testUser } from './query';
+import { createDeviceQuery } from './query';
+import { sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 
 describe('create device - integration', () => {
     it('should answer to a create device query', async () => {
@@ -16,26 +16,20 @@ describe('create device - integration', () => {
             },
         };
 
-        const response = await sendGraphQLRequestAsUser(
-            {
-                query: createDeviceQuery,
-                variables: {
-                    input: testTerminalData,
-                },
+        const response = await sendAppSyncRequestAsTestUser({
+            query: createDeviceQuery,
+            variables: {
+                input: testTerminalData,
             },
-            testUser,
-        );
+        });
 
         expect(response).toEqual({
             data: null,
             errors: [
                 {
-                    data: null,
-                    errorInfo: null,
-                    errorType: 'Error',
                     locations: null,
                     message:
-                        "Can't resolve '/createDevice'. Abstract type 'DeviceUnion' must resolve to an Object type at runtime for field 'Mutation.createDevice'. Could not determine the exact type of DeviceUnion. Missing __typename key on value.'",
+                        "Cannot return null for non-nullable type: 'DeviceUnion' within parent 'Mutation' (/createDevice)",
                     path: ['createDevice'],
                 },
             ],

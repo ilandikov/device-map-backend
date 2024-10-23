@@ -9,6 +9,11 @@ export interface User {
     password: string;
 }
 
+export const testUser: User = {
+    username: '8qzli5ph46@mailcurity.com',
+    password: 'QWEasd123$',
+};
+
 function getCognitoUser(username: string) {
     const cognitoUserPool = new CognitoUserPool({
         UserPoolId: process.env.USER_POOL_ID!,
@@ -66,28 +71,4 @@ export async function signHttpRequestByUser(request: HttpRequest, user: User) {
     // sign() returns an interface and not the HttpRequest class, so we need this dirty trick
     const httpRequestAsInterface = await signer.sign(request);
     return new HttpRequest({ ...httpRequestAsInterface });
-}
-
-export async function sendAppSyncRequest(request: HttpRequest) {
-    const response = await fetch(process.env.APPSYNC_ENDPOINT!, request);
-
-    return await response.json();
-}
-
-export async function sendGraphQLRequestAsUser(request: any, user: User) {
-    const url = new URL(process.env.APPSYNC_ENDPOINT!);
-
-    const httpRequest = new HttpRequest({
-        path: url.pathname,
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            host: url.host,
-        },
-        body: JSON.stringify(request),
-    });
-
-    const signedHttpRequest = await signHttpRequestByUser(httpRequest, user);
-
-    return await sendAppSyncRequest(signedHttpRequest);
 }
