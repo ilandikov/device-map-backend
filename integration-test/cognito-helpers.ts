@@ -58,7 +58,7 @@ async function getCognitoIdentityCredentials(username: string, password: string)
     return cognitoIdentityCredentials;
 }
 
-export async function signHttpRequestByUser(request: HttpRequest, user: User) {
+async function signHttpRequestByUser(request: HttpRequest, user: User) {
     const cognitoIdentityCredentials = await getCognitoIdentityCredentials(user.username, user.password);
 
     const signer = new SignatureV4({
