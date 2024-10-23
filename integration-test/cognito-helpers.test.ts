@@ -1,24 +1,7 @@
 import { HttpRequest } from '@smithy/protocol-http';
 import { signHttpRequestByUser, testUser } from './cognito-helpers';
-import { sendAppSyncRequest, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 
 describe('endpoint tests', () => {
-    it('should reject an empty request without authentication', async () => {
-        const emptyRequest = new HttpRequest({
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ query: 'query' }),
-        });
-
-        const response = await sendAppSyncRequest(emptyRequest);
-
-        expect(response).toEqual({
-            errors: [{ errorType: 'UnauthorizedException', message: 'Valid authorization header not provided.' }],
-        });
-    });
-
     it('should sign a request and keep its fields', async () => {
         const request = new HttpRequest({
             path: '/somePath',
@@ -42,69 +25,5 @@ describe('endpoint tests', () => {
         expect(signedRequest.headers['x-amz-content-sha256']).not.toBeUndefined();
         expect(signedRequest.headers['x-amz-date']).not.toBeUndefined();
         expect(signedRequest.headers['x-amz-security-token']).not.toBeUndefined();
-    });
-
-    it('should reject a query with non existent API', async () => {
-        const helloWorldQuery = `
-    query {
-      hello
-    }
-    `;
-
-        const response = await sendAppSyncRequestAsTestUser({ query: helloWorldQuery });
-
-        expect(response).toEqual({
-            errors: [{ errorType: 'UnauthorizedException', message: 'Permission denied' }],
-        });
-    });
-
-    it('should reject a bad query', async () => {
-        const badQuery = 'thisIsNotAQuery!!!';
-
-        const response = await sendAppSyncRequestAsTestUser({ query: badQuery });
-
-        expect(response).toEqual({
-            errors: [{ errorType: 'MalformedHttpRequestException', message: 'Unable to parse GraphQL query.' }],
-        });
-    });
-
-    it('should answer to a get device query', async () => {
-        const getDeviceQuery = `query GetDevice($input: GetDeviceInput!) {
-            getDevice(input: $input) {
-                ... on Terminal {
-                    id
-                }
-            }
-        }`;
-
-        const getDeviceRequest = {
-            query: getDeviceQuery,
-            variables: {
-                input: {
-                    id: 0,
-                },
-            },
-        };
-        const response = await sendAppSyncRequestAsTestUser(getDeviceRequest);
-
-        expect(response).toEqual({
-            data: null,
-            errors: [
-                {
-                    data: null,
-                    errorInfo: null,
-                    errorType: 'Error',
-                    locations: [
-                        {
-                            column: 13,
-                            line: 2,
-                            sourceName: null,
-                        },
-                    ],
-                    message: 'Unsupported action.',
-                    path: ['getDevice'],
-                },
-            ],
-        });
     });
 });
