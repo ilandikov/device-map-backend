@@ -14,7 +14,7 @@ export const handler = chainHandlers(defaultHandler, async (event: AppSyncEvent)
         case 'deleteDevice':
             return await deleteDevice(args.input);
         case 'T22ListDevices':
-            return listDevices();
+            return await listDevices();
         default:
             throw new Error('Unsupported action.');
     }
