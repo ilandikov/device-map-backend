@@ -75,7 +75,14 @@ export async function sendAppSyncRequest(request: HttpRequest) {
     return await response.json();
 }
 
-export async function sendGraphQLRequestAsTestUser(request: any) {
+interface GraphQLQuery {
+    query: string;
+    variables?: {
+        input: any;
+    };
+}
+
+export async function sendGraphQLRequestAsTestUser(request: GraphQLQuery) {
     const url = new URL(process.env.APPSYNC_ENDPOINT!);
 
     const httpRequest = new HttpRequest({
