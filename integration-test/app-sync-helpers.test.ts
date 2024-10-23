@@ -25,6 +25,7 @@ describe('AppSync helpers tests', () => {
     }
     `;
 
+        // @ts-expect-error
         const response = await sendAppSyncRequestAsTestUser({ query: helloWorldQuery });
 
         expect(response).toEqual({
@@ -35,6 +36,7 @@ describe('AppSync helpers tests', () => {
     it('should reject request without query field', async () => {
         const badQuery = 'thisIsNotAQuery!!!';
 
+        // @ts-expect-error
         const response = await sendAppSyncRequestAsTestUser({ query: badQuery });
 
         expect(response).toEqual({

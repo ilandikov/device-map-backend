@@ -3,7 +3,7 @@ import { signHttpRequestByUser, testUser } from './cognito-helpers';
 
 interface GraphQLQuery {
     query: string;
-    variables?: {
+    variables: {
         input: any;
     };
 }
