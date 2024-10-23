@@ -1,5 +1,5 @@
 import { HttpRequest } from '@smithy/protocol-http';
-import { signHttpRequestByUser, testUser } from './cognito-helpers';
+import { signHttpRequestByTestUser } from './cognito-helpers';
 
 interface AppSyncQuery {
     query: string;
@@ -27,7 +27,7 @@ export async function sendAppSyncRequestAsTestUser(request: AppSyncQuery) {
         body: JSON.stringify(request),
     });
 
-    const signedHttpRequest = await signHttpRequestByUser(httpRequest, testUser);
+    const signedHttpRequest = await signHttpRequestByTestUser(httpRequest);
 
     return await sendAppSyncRequest(signedHttpRequest);
 }

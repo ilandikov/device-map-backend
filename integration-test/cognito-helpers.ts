@@ -9,7 +9,7 @@ export interface User {
     password: string;
 }
 
-export const testUser: User = {
+const testUser: User = {
     username: '8qzli5ph46@mailcurity.com',
     password: 'QWEasd123$',
 };
@@ -71,4 +71,8 @@ export async function signHttpRequestByUser(request: HttpRequest, user: User) {
     // sign() returns an interface and not the HttpRequest class, so we need this dirty trick
     const httpRequestAsInterface = await signer.sign(request);
     return new HttpRequest({ ...httpRequestAsInterface });
+}
+
+export async function signHttpRequestByTestUser(request: HttpRequest) {
+    return await signHttpRequestByUser(request, testUser);
 }
