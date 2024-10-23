@@ -13,23 +13,52 @@ describe('list devices - integration', () => {
         const response = await sendAppSyncRequestAsTestUser(listDevicesRequest);
 
         expect(response).toEqual({
-            data: null,
-            errors: [
-                {
-                    data: null,
-                    errorInfo: null,
-                    errorType: 'Error',
-                    locations: [
-                        {
-                            column: 1,
-                            line: 3,
-                            sourceName: null,
+            data: {
+                T22ListDevices: [
+                    {
+                        id: 'dev1',
+                        location: {
+                            lat: 42.85862508449081,
+                            lon: 74.6085298061371,
                         },
-                    ],
-                    message: 'Unsupported action.',
-                    path: ['T22ListDevices'],
-                },
-            ],
+                    },
+                    {
+                        id: 'dev2a',
+                        location: {
+                            lat: 42.85883742844907,
+                            lon: 74.6039915084839,
+                        },
+                    },
+                    {
+                        id: 'dev2b',
+                        location: {
+                            lat: 42.85883742844907,
+                            lon: 74.6039915084839,
+                        },
+                    },
+                    {
+                        id: 'dev2c',
+                        location: {
+                            lat: 42.85883742844907,
+                            lon: 74.6039915084839,
+                        },
+                    },
+                    {
+                        id: 'dev2d',
+                        location: {
+                            lat: 42.85883742844907,
+                            lon: 74.6039915084839,
+                        },
+                    },
+                    {
+                        id: 'dev3',
+                        location: {
+                            lat: 42.85610049481582,
+                            lon: 74.60671663284303,
+                        },
+                    },
+                ],
+            },
         });
     });
 });
