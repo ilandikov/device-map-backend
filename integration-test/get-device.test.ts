@@ -1,6 +1,6 @@
 import { sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 
-describe('AppSync helpers tests', () => {
+describe('get device - integration', () => {
     it('should answer to a get device query', async () => {
         const getDeviceQuery = `query GetDevice($input: GetDeviceInput!) {
             getDevice(input: $input) {
