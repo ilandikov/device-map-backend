@@ -72,34 +72,3 @@ export async function signHttpRequestByUser(request: HttpRequest, user: User) {
     const httpRequestAsInterface = await signer.sign(request);
     return new HttpRequest({ ...httpRequestAsInterface });
 }
-
-export async function sendAppSyncRequest(request: HttpRequest) {
-    const response = await fetch(process.env.APPSYNC_ENDPOINT!, request);
-
-    return await response.json();
-}
-
-interface GraphQLQuery {
-    query: string;
-    variables?: {
-        input: any;
-    };
-}
-
-export async function sendAppSyncRequestAsTestUser(request: GraphQLQuery) {
-    const url = new URL(process.env.APPSYNC_ENDPOINT!);
-
-    const httpRequest = new HttpRequest({
-        path: url.pathname,
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            host: url.host,
-        },
-        body: JSON.stringify(request),
-    });
-
-    const signedHttpRequest = await signHttpRequestByUser(httpRequest, testUser);
-
-    return await sendAppSyncRequest(signedHttpRequest);
-}

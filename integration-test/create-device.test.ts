@@ -1,6 +1,6 @@
 import { DevicesGQL } from '../graphql';
-import { sendAppSyncRequestAsTestUser } from './cognito-helpers';
 import { createDeviceQuery } from './query';
+import { sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 
 describe('create device - integration', () => {
     it('should answer to a create device query', async () => {

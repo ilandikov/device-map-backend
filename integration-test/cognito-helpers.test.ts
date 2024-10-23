@@ -1,5 +1,6 @@
 import { HttpRequest } from '@smithy/protocol-http';
-import { sendAppSyncRequest, sendAppSyncRequestAsTestUser, signHttpRequestByUser, testUser } from './cognito-helpers';
+import { signHttpRequestByUser, testUser } from './cognito-helpers';
+import { sendAppSyncRequest, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 
 describe('endpoint tests', () => {
     it('should reject an empty request without authentication', async () => {
