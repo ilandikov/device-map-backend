@@ -1,9 +1,3 @@
-import { User } from './cognito-helpers';
-
-export const testUser: User = {
-    username: '8qzli5ph46@mailcurity.com',
-    password: 'QWEasd123$',
-};
 const locationFields = '{lat lon}';
 
 const userFields = `{

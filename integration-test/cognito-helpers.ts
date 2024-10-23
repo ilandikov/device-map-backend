@@ -3,12 +3,16 @@ import { CognitoIdentityCredentials } from 'aws-sdk';
 import { Sha256 } from '@aws-crypto/sha256-js';
 import { SignatureV4 } from '@smithy/signature-v4';
 import { HttpRequest } from '@smithy/protocol-http';
-import { testUser } from './query';
 
 export interface User {
     username: string;
     password: string;
 }
+
+export const testUser: User = {
+    username: '8qzli5ph46@mailcurity.com',
+    password: 'QWEasd123$',
+};
 
 function getCognitoUser(username: string) {
     const cognitoUserPool = new CognitoUserPool({
