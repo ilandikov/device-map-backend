@@ -1,7 +1,7 @@
 import { HttpRequest } from '@smithy/protocol-http';
 import { sendAppSyncRequest, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 
-describe('endpoint tests', () => {
+describe('AppSync helpers tests', () => {
     it('should reject an empty request without authentication', async () => {
         const emptyRequest = new HttpRequest({
             method: 'POST',

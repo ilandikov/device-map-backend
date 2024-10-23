@@ -1,7 +1,7 @@
 import { HttpRequest } from '@smithy/protocol-http';
 import { signHttpRequestByUser, testUser } from './cognito-helpers';
 
-describe('endpoint tests', () => {
+describe('cognito helpers tests', () => {
     it('should sign a request and keep its fields', async () => {
         const request = new HttpRequest({
             path: '/somePath',
