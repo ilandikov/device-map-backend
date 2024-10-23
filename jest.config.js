@@ -10,6 +10,8 @@ process.env.APPSYNC_ENDPOINT = 'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.u
 process.env.COGNITO_IDENTITY_POOL_ID = 'us-west-2:bef27d80-b3fd-4bb5-b586-97238d37f96e';
 
 module.exports = {
+    verbose: true,
+    preset: 'ts-jest',
     reporters: [
         'default',
         [
@@ -24,4 +26,5 @@ module.exports = {
     transform: {
         '^.+\\.ts$': 'ts-jest',
     },
+    moduleFileExtensions: ['ts', 'js'],
 };
