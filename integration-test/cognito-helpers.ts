@@ -82,7 +82,7 @@ interface GraphQLQuery {
     };
 }
 
-export async function sendGraphQLRequestAsTestUser(request: GraphQLQuery) {
+export async function sendAppSyncRequestAsTestUser(request: GraphQLQuery) {
     const url = new URL(process.env.APPSYNC_ENDPOINT!);
 
     const httpRequest = new HttpRequest({
