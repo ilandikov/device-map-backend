@@ -1,5 +1,5 @@
 import { DevicesGQL } from '../graphql';
-import { sendGraphQLRequestAsUser } from './cognito-helpers';
+import { sendGraphQLRequestAsTestUser } from './cognito-helpers';
 import { createDeviceQuery } from './query';
 
 describe('create device - integration', () => {
@@ -16,7 +16,7 @@ describe('create device - integration', () => {
             },
         };
 
-        const response = await sendGraphQLRequestAsUser({
+        const response = await sendGraphQLRequestAsTestUser({
             query: createDeviceQuery,
             variables: {
                 input: testTerminalData,

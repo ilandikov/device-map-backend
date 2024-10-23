@@ -1,5 +1,5 @@
 import { HttpRequest } from '@smithy/protocol-http';
-import { User, sendAppSyncRequest, sendGraphQLRequestAsUser, signHttpRequestByUser } from './cognito-helpers';
+import { User, sendAppSyncRequest, sendGraphQLRequestAsTestUser, signHttpRequestByUser } from './cognito-helpers';
 
 const testUser: User = {
     username: '8qzli5ph46@mailcurity.com',
@@ -55,7 +55,7 @@ describe('endpoint tests', () => {
     }
     `;
 
-        const response = await sendGraphQLRequestAsUser({ query: helloWorldQuery });
+        const response = await sendGraphQLRequestAsTestUser({ query: helloWorldQuery });
 
         expect(response).toEqual({
             errors: [{ errorType: 'UnauthorizedException', message: 'Permission denied' }],
@@ -65,7 +65,7 @@ describe('endpoint tests', () => {
     it('should reject a bad query', async () => {
         const badQuery = 'thisIsNotAQuery!!!';
 
-        const response = await sendGraphQLRequestAsUser({ query: badQuery });
+        const response = await sendGraphQLRequestAsTestUser({ query: badQuery });
 
         expect(response).toEqual({
             errors: [{ errorType: 'MalformedHttpRequestException', message: 'Unable to parse GraphQL query.' }],
@@ -89,7 +89,7 @@ describe('endpoint tests', () => {
                 },
             },
         };
-        const response = await sendGraphQLRequestAsUser(getDeviceRequest);
+        const response = await sendGraphQLRequestAsTestUser(getDeviceRequest);
 
         expect(response).toEqual({
             data: null,
