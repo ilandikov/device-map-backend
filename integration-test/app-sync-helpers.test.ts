@@ -3,7 +3,7 @@ import { sendAppSyncRequest, sendAppSyncRequestAsTestUser } from './app-sync-hel
 
 describe('AppSync helpers tests', () => {
     it('should reject a request without authorization header', async () => {
-        const emptyRequest = new HttpRequest({
+        const withoutAuthHeader = new HttpRequest({
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -11,7 +11,7 @@ describe('AppSync helpers tests', () => {
             body: JSON.stringify({ query: 'query' }),
         });
 
-        const response = await sendAppSyncRequest(emptyRequest);
+        const response = await sendAppSyncRequest(withoutAuthHeader);
 
         expect(response).toEqual({
             errors: [{ errorType: 'UnauthorizedException', message: 'Valid authorization header not provided.' }],
