@@ -30,12 +30,9 @@ describe('create device - integration', () => {
             data: null,
             errors: [
                 {
-                    data: null,
-                    errorInfo: null,
-                    errorType: 'Error',
                     locations: null,
                     message:
-                        "Can't resolve '/createDevice'. Abstract type 'DeviceUnion' must resolve to an Object type at runtime for field 'Mutation.createDevice'. Could not determine the exact type of DeviceUnion. Missing __typename key on value.'",
+                        "Cannot return null for non-nullable type: 'DeviceUnion' within parent 'Mutation' (/createDevice)",
                     path: ['createDevice'],
                 },
             ],
