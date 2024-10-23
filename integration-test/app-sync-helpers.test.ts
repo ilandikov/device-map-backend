@@ -67,17 +67,9 @@ describe('AppSync helpers tests', () => {
             data: null,
             errors: [
                 {
-                    data: null,
-                    errorInfo: null,
-                    errorType: 'Error',
-                    locations: [
-                        {
-                            column: 13,
-                            line: 2,
-                            sourceName: null,
-                        },
-                    ],
-                    message: 'Unsupported action.',
+                    locations: null,
+                    message:
+                        "Cannot return null for non-nullable type: 'DeviceUnion' within parent 'Query' (/getDevice)",
                     path: ['getDevice'],
                 },
             ],
