@@ -30,3 +30,14 @@ export const createDeviceQuery = `mutation CreateDevice($input: CreateDeviceInpu
             ... on Terminal ${terminalFields}
     }
         }`;
+
+export const listDevices = `
+query T22ListDevices {
+T22ListDevices {
+    id
+    location {
+        lat
+        lon
+    }
+}
+}`;
