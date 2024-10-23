@@ -1,0 +1,35 @@
+import { sendAppSyncRequestAsTestUser } from './app-sync-helpers';
+
+describe('AppSync helpers tests', () => {
+    it('should answer to a get device query', async () => {
+        const getDeviceQuery = `query GetDevice($input: GetDeviceInput!) {
+            getDevice(input: $input) {
+                ... on Terminal {
+                    id
+                }
+            }
+        }`;
+
+        const getDeviceRequest = {
+            query: getDeviceQuery,
+            variables: {
+                input: {
+                    id: 0,
+                },
+            },
+        };
+        const response = await sendAppSyncRequestAsTestUser(getDeviceRequest);
+
+        expect(response).toEqual({
+            data: null,
+            errors: [
+                {
+                    locations: null,
+                    message:
+                        "Cannot return null for non-nullable type: 'DeviceUnion' within parent 'Query' (/getDevice)",
+                    path: ['getDevice'],
+                },
+            ],
+        });
+    });
+});
