@@ -55,7 +55,7 @@ describe('endpoint tests', () => {
     }
     `;
 
-        const response = await sendGraphQLRequestAsUser({ query: helloWorldQuery }, testUser);
+        const response = await sendGraphQLRequestAsUser({ query: helloWorldQuery });
 
         expect(response).toEqual({
             errors: [{ errorType: 'UnauthorizedException', message: 'Permission denied' }],
@@ -65,7 +65,7 @@ describe('endpoint tests', () => {
     it('should reject a bad query', async () => {
         const badQuery = 'thisIsNotAQuery!!!';
 
-        const response = await sendGraphQLRequestAsUser({ query: badQuery }, testUser);
+        const response = await sendGraphQLRequestAsUser({ query: badQuery });
 
         expect(response).toEqual({
             errors: [{ errorType: 'MalformedHttpRequestException', message: 'Unable to parse GraphQL query.' }],
@@ -89,7 +89,7 @@ describe('endpoint tests', () => {
                 },
             },
         };
-        const response = await sendGraphQLRequestAsUser(getDeviceRequest, testUser);
+        const response = await sendGraphQLRequestAsUser(getDeviceRequest);
 
         expect(response).toEqual({
             data: null,

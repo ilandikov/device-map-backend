@@ -3,6 +3,7 @@ import { CognitoIdentityCredentials } from 'aws-sdk';
 import { Sha256 } from '@aws-crypto/sha256-js';
 import { SignatureV4 } from '@smithy/signature-v4';
 import { HttpRequest } from '@smithy/protocol-http';
+import { testUser } from './query';
 
 export interface User {
     username: string;
@@ -74,7 +75,7 @@ export async function sendAppSyncRequest(request: HttpRequest) {
     return await response.json();
 }
 
-export async function sendGraphQLRequestAsUser(request: any, user: User) {
+export async function sendGraphQLRequestAsUser(request: any) {
     const url = new URL(process.env.APPSYNC_ENDPOINT!);
 
     const httpRequest = new HttpRequest({
@@ -87,7 +88,7 @@ export async function sendGraphQLRequestAsUser(request: any, user: User) {
         body: JSON.stringify(request),
     });
 
-    const signedHttpRequest = await signHttpRequestByUser(httpRequest, user);
+    const signedHttpRequest = await signHttpRequestByUser(httpRequest, testUser);
 
     return await sendAppSyncRequest(signedHttpRequest);
 }
