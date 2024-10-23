@@ -2,7 +2,7 @@ import { HttpRequest } from '@smithy/protocol-http';
 import { sendAppSyncRequest, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 
 describe('AppSync helpers tests', () => {
-    it('should reject an empty request without authentication', async () => {
+    it('should reject a request without authorization header', async () => {
         const emptyRequest = new HttpRequest({
             method: 'POST',
             headers: {
@@ -18,7 +18,7 @@ describe('AppSync helpers tests', () => {
         });
     });
 
-    it('should reject a query with non existent API', async () => {
+    it('should reject a query with non existent resolver', async () => {
         const helloWorldQuery = `
     query {
       hello
@@ -32,7 +32,7 @@ describe('AppSync helpers tests', () => {
         });
     });
 
-    it('should reject a bad query', async () => {
+    it('should reject request without query field', async () => {
         const badQuery = 'thisIsNotAQuery!!!';
 
         const response = await sendAppSyncRequestAsTestUser({ query: badQuery });
