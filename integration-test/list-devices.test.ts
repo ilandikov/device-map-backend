@@ -16,17 +16,9 @@ describe('list devices - integration', () => {
         const response = await sendAppSyncRequestAsAnonymous(listDevicesRequest);
 
         expect(response).toEqual({
-            data: null,
-            errors: [
-                {
-                    path: ['T22ListDevices'],
-                    data: null,
-                    errorType: 'Unauthorized',
-                    errorInfo: null,
-                    locations: [{ column: 1, line: 3, sourceName: null }],
-                    message: 'Not Authorized to access T22ListDevices on type Query',
-                },
-            ],
+            data: {
+                T22ListDevices: expectedDevices,
+            },
         });
     });
 });
