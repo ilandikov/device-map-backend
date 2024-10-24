@@ -1,4 +1,4 @@
-import { sendAppSyncRequestAsTestUser } from './app-sync-helpers';
+import { sendAppSyncRequestAsAnonymous, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 import { listDevicesRequest } from './query';
 
 describe('list devices - integration', () => {
@@ -52,6 +52,24 @@ describe('list devices - integration', () => {
                     },
                 ],
             },
+        });
+    });
+
+    it('should answer to a list devices query from an anonymous', async () => {
+        const response = await sendAppSyncRequestAsAnonymous(listDevicesRequest);
+
+        expect(response).toEqual({
+            data: null,
+            errors: [
+                {
+                    path: ['T22ListDevices'],
+                    data: null,
+                    errorType: 'Unauthorized',
+                    errorInfo: null,
+                    locations: [{ column: 1, line: 3, sourceName: null }],
+                    message: 'Not Authorized to access T22ListDevices on type Query',
+                },
+            ],
         });
     });
 });
