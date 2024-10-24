@@ -1,7 +1,7 @@
 import { HttpRequest } from '@smithy/protocol-http';
 import { sendAppSyncRequest, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 
-describe('AppSync helpers tests', () => {
+describe('AppSync helpers tests - basic request', () => {
     it('should reject a request without authorization header', async () => {
         const withoutAuthHeader = new HttpRequest({
             method: 'POST',
@@ -17,7 +17,9 @@ describe('AppSync helpers tests', () => {
             errors: [{ errorType: 'UnauthorizedException', message: 'Valid authorization header not provided.' }],
         });
     });
+});
 
+describe('AppSync helpers tests - authorised user', () => {
     it('should reject a query with non existent resolver', async () => {
         const helloWorldQuery = `
     query {
