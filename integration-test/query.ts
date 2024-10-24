@@ -41,3 +41,10 @@ T22ListDevices {
     }
 }
 }`;
+
+export const listDevicesRequest = {
+    query: listDevices,
+    variables: {
+        input: {},
+    },
+};
