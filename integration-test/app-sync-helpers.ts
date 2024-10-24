@@ -31,3 +31,20 @@ export async function sendAppSyncRequestAsTestUser(request: AppSyncQuery) {
 
     return await sendAppSyncRequest(signedHttpRequest);
 }
+
+export async function sendAppSyncRequestAsAnonymous(request: AppSyncQuery) {
+    const url = new URL(process.env.APPSYNC_ENDPOINT!);
+
+    const httpRequest = new HttpRequest({
+        path: url.pathname,
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'x-api-key': process.env.X_API_KEY!,
+            host: url.host,
+        },
+        body: JSON.stringify(request),
+    });
+
+    return await sendAppSyncRequest(httpRequest);
+}
