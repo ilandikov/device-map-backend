@@ -1,7 +1,7 @@
 import { HttpRequest } from '@smithy/protocol-http';
-import { sendAppSyncRequest, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
+import { sendAppSyncRequest, sendAppSyncRequestAsAnonymous, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 
-describe('AppSync helpers tests', () => {
+describe('AppSync helpers tests - basic request', () => {
     it('should reject a request without authorization header', async () => {
         const withoutAuthHeader = new HttpRequest({
             method: 'POST',
@@ -17,7 +17,9 @@ describe('AppSync helpers tests', () => {
             errors: [{ errorType: 'UnauthorizedException', message: 'Valid authorization header not provided.' }],
         });
     });
+});
 
+describe('AppSync helpers tests - authorised user', () => {
     it('should reject a query with non existent resolver', async () => {
         const helloWorldQuery = `
     query {
@@ -38,6 +40,48 @@ describe('AppSync helpers tests', () => {
 
         // @ts-expect-error
         const response = await sendAppSyncRequestAsTestUser({ query: badQuery });
+
+        expect(response).toEqual({
+            errors: [{ errorType: 'MalformedHttpRequestException', message: 'Unable to parse GraphQL query.' }],
+        });
+    });
+});
+
+describe('AppSync helpers tests - anonymous user', () => {
+    it('should reject a query with non existent resolver', async () => {
+        const helloWorldQuery = `
+    query {
+      hello
+    }
+    `;
+
+        // @ts-expect-error
+        const response = await sendAppSyncRequestAsAnonymous({ query: helloWorldQuery });
+
+        expect(response).toEqual({
+            data: null,
+            errors: [
+                {
+                    path: null,
+                    locations: [
+                        {
+                            column: 7,
+                            line: 3,
+                            sourceName: null,
+                        },
+                    ],
+                    message:
+                        "Validation error of type FieldUndefined: Field 'hello' in type 'Query' is undefined @ 'hello'",
+                },
+            ],
+        });
+    });
+
+    it('should reject request without query field', async () => {
+        const badQuery = 'thisIsNotAQuery!!!';
+
+        // @ts-expect-error
+        const response = await sendAppSyncRequestAsAnonymous({ query: badQuery });
 
         expect(response).toEqual({
             errors: [{ errorType: 'MalformedHttpRequestException', message: 'Unable to parse GraphQL query.' }],
