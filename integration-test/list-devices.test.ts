@@ -2,7 +2,7 @@ import { sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 import { listDevices } from './query';
 
 describe('list devices - integration', () => {
-    it('should answer to a list devices query', async () => {
+    it('should answer to a list devices query from a user', async () => {
         const listDevicesRequest = {
             query: listDevices,
             variables: {
