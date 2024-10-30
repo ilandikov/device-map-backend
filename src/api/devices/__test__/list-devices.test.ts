@@ -7,7 +7,9 @@ describe('list devices tests', () => {
             Items: [{ id: '123' }, { id: '456' }],
         };
 
-        const output = await listDevices(() => Promise.resolve(scanOutput) as any);
+        const mockScanFromDB = () => Promise.resolve(scanOutput) as any;
+
+        const output = await listDevices(mockScanFromDB);
 
         expect(output).toEqual([{ id: '123' }, { id: '456' }]);
     });
