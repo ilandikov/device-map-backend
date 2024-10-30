@@ -6,7 +6,9 @@ import { AWSError } from 'aws-sdk';
 validateEnvironmentVariables(['DEVICES_TABLE_NAME']);
 const { DEVICES_TABLE_NAME } = process.env;
 
-type ScanFromDB = (scanInput: DocumentClient.ScanInput) => Promise<PromiseResult<DocumentClient.ScanOutput, AWSError>>;
+export type ScanFromDB = (
+    scanInput: DocumentClient.ScanInput,
+) => Promise<PromiseResult<DocumentClient.ScanOutput, AWSError>>;
 
 export async function listDevices(scanFromDB: ScanFromDB) {
     const scanInput = {

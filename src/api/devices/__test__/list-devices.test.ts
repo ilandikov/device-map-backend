@@ -1,5 +1,5 @@
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
-import { listDevices } from '../list-devices';
+import { ScanFromDB, listDevices } from '../list-devices';
 
 describe('list devices tests', () => {
     it('should return a list of devices', async () => {
@@ -7,7 +7,9 @@ describe('list devices tests', () => {
             Items: [{ id: '123' }, { id: '456' }],
         };
 
-        const mockScanFromDB = () => Promise.resolve(scanOutput) as any;
+        const mockScanFromDB: ScanFromDB = () => {
+            return Promise.resolve(scanOutput) as any;
+        };
 
         const output = await listDevices(mockScanFromDB);
 
