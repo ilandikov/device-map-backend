@@ -9,7 +9,11 @@ export async function listDevices() {
         TableName: `${DEVICES_TABLE_NAME}`,
     };
 
-    const fullTable = await new DocumentClient().scan(scanInput).promise();
+    function scanFromDB() {
+        return new DocumentClient().scan(scanInput).promise();
+    }
+
+    const fullTable = await scanFromDB();
     console.log(fullTable);
     return fullTable.Items;
 }
