@@ -9,3 +9,7 @@ export function mockDBScan(scanOutput: DocumentClient.ScanOutput) {
     };
     return { mockClient: mockClient, mockMethod: mockMethod };
 }
+
+export function mockDBRejection(error: Error) {
+    return () => Promise.reject(error);
+}

@@ -1,5 +1,5 @@
 import { listDevices } from '../list-devices';
-import { mockDBScan } from '../__mocks/db';
+import { mockDBRejection, mockDBScan } from '../__mocks/db';
 
 describe('list devices tests', () => {
     it('should return a list of devices', async () => {
@@ -17,5 +17,13 @@ describe('list devices tests', () => {
         expect(mockMethod).toHaveBeenCalledWith({
             TableName: 'betaT22FinikMapsDevicesTableName',
         });
+    });
+
+    it('should throw error', async () => {
+        const mockClient = mockDBRejection(new Error('Could not read DB'));
+
+        const listDevicesCall = async () => await listDevices(mockClient);
+
+        await expect(listDevicesCall).rejects.toThrow('Could not read DB');
     });
 });
