@@ -16,6 +16,6 @@ export async function listDevices(scanFromDB: ScanFromDB) {
     };
 
     const fullTable = await scanFromDB(scanInput);
-    console.log(fullTable);
+
     return fullTable.Items;
 }
