@@ -7,12 +7,18 @@ describe('list devices tests', () => {
             Items: [{ id: '123' }, { id: '456' }],
         };
 
-        const mockScanFromDB: ScanFromDB = () => {
+        const mockScanFromDBMethod = jest.fn();
+        const mockScanFromDB: ScanFromDB = (scanInput) => {
+            mockScanFromDBMethod(scanInput);
             return Promise.resolve(scanOutput) as any;
         };
 
         const output = await listDevices(mockScanFromDB);
 
         expect(output).toEqual([{ id: '123' }, { id: '456' }]);
+        expect(mockScanFromDBMethod).toHaveBeenCalledTimes(1);
+        expect(mockScanFromDBMethod).toHaveBeenCalledWith({
+            TableName: 'betaT22FinikMapsDevicesTableName',
+        });
     });
 });
