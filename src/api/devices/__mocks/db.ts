@@ -1,11 +1,11 @@
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 import { ScanFromDB } from '../list-devices';
 
-export function mockScanFromDBClient(scanOutput: DocumentClient.ScanOutput) {
-    const mockScanFromDBMethod = jest.fn();
-    const mockScanFromDB: ScanFromDB = (scanInput) => {
-        mockScanFromDBMethod(scanInput);
+export function mockDBScan(scanOutput: DocumentClient.ScanOutput) {
+    const mockMethod = jest.fn();
+    const mockClient: ScanFromDB = (scanInput) => {
+        mockMethod(scanInput);
         return Promise.resolve(scanOutput) as any;
     };
-    return { mockScanFromDB, mockScanFromDBMethod };
+    return { mockClient: mockClient, mockMethod: mockMethod };
 }
