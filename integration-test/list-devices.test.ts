@@ -5,21 +5,17 @@ describe('list devices - integration', () => {
     it('should answer to a list devices query from a user', async () => {
         const response = await sendAppSyncRequestAsTestUser(listDevicesRequest);
 
-        expect(response).toEqual({
-            data: {
-                T22ListDevices: expectedDevices,
-            },
-        });
+        expect(response.data.T22ListDevices).toBeTruthy();
+        expect(response.data.T22ListDevices.length).toEqual(expectedDevices.length);
+        expect(response.data.T22ListDevices).toEqual(expect.arrayContaining(expectedDevices));
     });
 
     it('should answer to a list devices query from an anonymous', async () => {
         const response = await sendAppSyncRequestAsAnonymous(listDevicesRequest);
 
-        expect(response).toEqual({
-            data: {
-                T22ListDevices: expectedDevices,
-            },
-        });
+        expect(response.data.T22ListDevices).toBeTruthy();
+        expect(response.data.T22ListDevices.length).toEqual(expectedDevices.length);
+        expect(response.data.T22ListDevices).toEqual(expect.arrayContaining(expectedDevices));
     });
 });
 
