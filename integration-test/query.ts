@@ -33,13 +33,13 @@ export const createDeviceQuery = `mutation CreateDevice($input: CreateDeviceInpu
 
 export const listDevices = `
 query {
-T22ListDevices {
-    id
-    location {
-        lat
-        lon
+    T22ListDevices {
+        id
+        location {
+            lat
+            lon
+        }
     }
-}
 }`;
 
 export const listDevicesRequest = {
