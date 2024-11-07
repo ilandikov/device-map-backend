@@ -32,7 +32,7 @@ export const createDeviceQuery = `mutation CreateDevice($input: CreateDeviceInpu
         }`;
 
 export const listDevices = `
-query T22ListDevices {
+query {
 T22ListDevices {
     id
     location {
