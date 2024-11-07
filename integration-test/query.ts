@@ -48,3 +48,41 @@ export const listDevicesRequest = {
         input: {},
     },
 };
+
+export const introspectOperations = {
+    query: `
+{
+  __schema {
+    queryType {
+      fields {
+        name
+      }
+    }
+    mutationType {
+      fields {
+        name
+      }
+    }
+    subscriptionType {
+      fields {
+        name
+      }
+    }
+  }
+}`,
+    variables: { input: {} },
+};
+
+export const introspectTypes = {
+    query: `{
+  __schema {
+    types {
+      name
+      fields {
+        name
+      }
+    }
+  }
+}`,
+    variables: { input: {} },
+};
