@@ -12,7 +12,7 @@ export type PutInDB = (
     putInput: DocumentClient.PutItemInput,
 ) => Promise<PromiseResult<DocumentClient.PutItemOutput, AWSError>>;
 
-export default async function createDevice(location: T22Location, putInDB: PutInDB) {
+export default async function createDevice(location: T22Location, putInDB: PutInDB): Promise<T22Device> {
     const newDevice: T22Device = {
         id: v4(),
         location,
