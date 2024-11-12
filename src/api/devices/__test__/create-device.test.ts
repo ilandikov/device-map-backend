@@ -1,4 +1,5 @@
-import createDevice, { PutInDB } from '../create-device';
+import createDevice from '../create-device';
+import { mockDBPut } from '../__mocks/db';
 
 const testUUID = '097db828-1b33-4ba0-847e-547d53dadb58';
 
@@ -10,8 +11,7 @@ jest.mock('uuid', () => {
 
 describe('create device tests', () => {
     it('should return the created device', async () => {
-        const mockMethod = jest.fn();
-        const mockClient: PutInDB = (putItemInput) => mockMethod(putItemInput);
+        const { mockMethod, mockClient } = mockDBPut();
 
         const returnedDevice = await createDevice({ lat: 1.864, lon: 9.731 }, mockClient);
 
