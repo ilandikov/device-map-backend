@@ -5,23 +5,19 @@ describe('create device - integration', () => {
     it('should create a new device for authorised user', async () => {
         const response = await sendAppSyncRequestAsTestUser({
             query: createDeviceQuery,
-            variables: {
-                input: { lat: 12.65432, lon: 8.860304 },
-            },
+            variables: { lat: 12.65432, lon: 8.860304 },
         });
 
         expect(response).toEqual({
             data: null,
             errors: [
                 {
-                    path: null,
-                    locations: [{ line: 2, column: 26, sourceName: null }],
-                    message: "Validation error of type UndefinedVariable: Undefined variable lat @ 'T22CreateDevice'",
-                },
-                {
-                    path: null,
-                    locations: [{ line: 2, column: 37, sourceName: null }],
-                    message: "Validation error of type UndefinedVariable: Undefined variable lon @ 'T22CreateDevice'",
+                    path: ['T22CreateDevice'],
+                    data: null,
+                    errorType: 'Error',
+                    errorInfo: null,
+                    locations: [{ line: 2, column: 5, sourceName: null }],
+                    message: 'Unsupported action.',
                 },
             ],
         });
@@ -30,23 +26,19 @@ describe('create device - integration', () => {
     it('should reject a request from unauthorised user', async () => {
         const response = await sendAppSyncRequestAsAnonymous({
             query: createDeviceQuery,
-            variables: {
-                input: { lat: 12.65432, lon: 8.860304 },
-            },
+            variables: { lat: 12.65432, lon: 8.860304 },
         });
 
         expect(response).toEqual({
             data: null,
             errors: [
                 {
-                    path: null,
-                    locations: [{ line: 2, column: 26, sourceName: null }],
-                    message: "Validation error of type UndefinedVariable: Undefined variable lat @ 'T22CreateDevice'",
-                },
-                {
-                    path: null,
-                    locations: [{ line: 2, column: 37, sourceName: null }],
-                    message: "Validation error of type UndefinedVariable: Undefined variable lon @ 'T22CreateDevice'",
+                    path: ['T22CreateDevice'],
+                    data: null,
+                    errorType: 'Unauthorized',
+                    errorInfo: null,
+                    locations: [{ line: 2, column: 5, sourceName: null }],
+                    message: 'Not Authorized to access T22CreateDevice on type Mutation',
                 },
             ],
         });

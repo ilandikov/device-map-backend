@@ -1,4 +1,4 @@
-export const createDeviceQuery = `mutation {
+export const createDeviceQuery = `mutation ($lat: Float!, $lon: Float!) {
     T22CreateDevice(lat: $lat, lon: $lon) {
         id
         location {
