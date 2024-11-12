@@ -1,5 +1,5 @@
 import createDevice from '../create-device';
-import { mockDBPut } from '../__mocks/db';
+import { mockDBPut, mockDBRejection } from '../__mocks/db';
 
 const testUUID = '097db828-1b33-4ba0-847e-547d53dadb58';
 
@@ -33,5 +33,13 @@ describe('create device tests', () => {
                 },
             },
         });
+    });
+
+    it('should throw error', async () => {
+        const mockClient = mockDBRejection(new Error('Could not put in DB'));
+
+        const createDeviceCall = async () => await createDevice({ lat: 0, lon: 0 }, mockClient);
+
+        await expect(createDeviceCall).rejects.toThrow('Could not put in DB');
     });
 });
