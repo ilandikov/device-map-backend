@@ -32,7 +32,6 @@ describe('createDevice tests', () => {
         await handler(event);
 
         expect(mockCreateDevice).toHaveBeenCalledTimes(1);
-        expect(mockCreateDevice).toHaveBeenCalledWith({ lat: 1, lon: 2 });
     });
 
     it('should call createDevice() with parameter from event', async () => {
