@@ -32,14 +32,14 @@ export const createDeviceQuery = `mutation CreateDevice($input: CreateDeviceInpu
         }`;
 
 export const listDevices = `
-query T22ListDevices {
-T22ListDevices {
-    id
-    location {
-        lat
-        lon
+query {
+    T22ListDevices {
+        id
+        location {
+            lat
+            lon
+        }
     }
-}
 }`;
 
 export const listDevicesRequest = {
@@ -47,4 +47,42 @@ export const listDevicesRequest = {
     variables: {
         input: {},
     },
+};
+
+export const introspectOperations = {
+    query: `
+{
+  __schema {
+    queryType {
+      fields {
+        name
+      }
+    }
+    mutationType {
+      fields {
+        name
+      }
+    }
+    subscriptionType {
+      fields {
+        name
+      }
+    }
+  }
+}`,
+    variables: { input: {} },
+};
+
+export const introspectTypes = {
+    query: `{
+  __schema {
+    types {
+      name
+      fields {
+        name
+      }
+    }
+  }
+}`,
+    variables: { input: {} },
 };

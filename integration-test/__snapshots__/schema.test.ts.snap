@@ -1,0 +1,40 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`schema tests should verify mutation operations 1`] = `[]`;
+
+exports[`schema tests should verify query operations 1`] = `
+[
+  {
+    "name": "T22ListDevices",
+  },
+]
+`;
+
+exports[`schema tests should verify subscription operations 1`] = `[]`;
+
+exports[`schema tests should verify types 1`] = `
+[
+  {
+    "fields": [
+      {
+        "name": "id",
+      },
+      {
+        "name": "location",
+      },
+    ],
+    "name": "T22Device",
+  },
+  {
+    "fields": [
+      {
+        "name": "lat",
+      },
+      {
+        "name": "lon",
+      },
+    ],
+    "name": "T22Location",
+  },
+]
+`;
