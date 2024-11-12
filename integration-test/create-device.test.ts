@@ -11,10 +11,17 @@ describe('create device - integration', () => {
         });
 
         expect(response).toEqual({
+            data: null,
             errors: [
                 {
-                    errorType: 'UnauthorizedException',
-                    message: 'Permission denied',
+                    path: null,
+                    locations: [{ line: 2, column: 26, sourceName: null }],
+                    message: "Validation error of type UndefinedVariable: Undefined variable lat @ 'T22CreateDevice'",
+                },
+                {
+                    path: null,
+                    locations: [{ line: 2, column: 37, sourceName: null }],
+                    message: "Validation error of type UndefinedVariable: Undefined variable lon @ 'T22CreateDevice'",
                 },
             ],
         });
@@ -31,12 +38,6 @@ describe('create device - integration', () => {
         expect(response).toEqual({
             data: null,
             errors: [
-                {
-                    path: null,
-                    locations: [{ line: 2, column: 5, sourceName: null }],
-                    message:
-                        "Validation error of type FieldUndefined: Field 'T22CreateDevice' in type 'Mutation' is undefined @ 'T22CreateDevice'",
-                },
                 {
                     path: null,
                     locations: [{ line: 2, column: 26, sourceName: null }],

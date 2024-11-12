@@ -1,6 +1,12 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`schema tests should verify mutation operations 1`] = `[]`;
+exports[`schema tests should verify mutation operations 1`] = `
+[
+  {
+    "name": "T22CreateDevice",
+  },
+]
+`;
 
 exports[`schema tests should verify query operations 1`] = `
 [
