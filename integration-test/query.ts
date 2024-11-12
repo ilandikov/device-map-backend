@@ -1,35 +1,12 @@
-const locationFields = '{lat lon}';
-
-const userFields = `{
-            id
-            groupName
-            joinDate
-            status
-            username
-            email
-            phoneNumber
-            avatar
-            point
-            __typename
-        }`;
-
-const terminalFields = `{address
-            approvalsCount
-            id
-            location ${locationFields}
-            notes
-            organization
-            registrationDate
-            status
-            user ${userFields}
-            __typename
-            }`;
-
-export const createDeviceQuery = `mutation CreateDevice($input: CreateDeviceInput!) {
-        createDevice(input: $input) {
-            ... on Terminal ${terminalFields}
+export const createDeviceQuery = `mutation {
+    T22CreateDevice(lat: $lat, lon: $lon) {
+        id
+        location {
+            lat
+            lon
+        }
     }
-        }`;
+}`;
 
 export const listDevices = `
 query {
