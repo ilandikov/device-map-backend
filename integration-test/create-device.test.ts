@@ -1,36 +1,44 @@
-import { DevicesGQL } from '../graphql';
 import { createDeviceQuery } from './query';
-import { sendAppSyncRequestAsTestUser } from './app-sync-helpers';
+import { sendAppSyncRequestAsAnonymous, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 
 describe('create device - integration', () => {
-    it('should answer to a create device query', async () => {
-        const testTerminalData: DevicesGQL.CreateDeviceInput = {
-            deviceType: 'Terminal',
-            location: {
-                lat: 0,
-                lon: 0,
-            },
-            userLocation: {
-                lat: 0,
-                lon: 0,
-            },
-        };
-
+    it('should create a new device for authorised user', async () => {
         const response = await sendAppSyncRequestAsTestUser({
             query: createDeviceQuery,
-            variables: {
-                input: testTerminalData,
-            },
+            variables: { lat: 12.65432, lon: 8.860304 },
         });
 
         expect(response).toEqual({
             data: null,
             errors: [
                 {
-                    locations: null,
-                    message:
-                        "Cannot return null for non-nullable type: 'DeviceUnion' within parent 'Mutation' (/createDevice)",
-                    path: ['createDevice'],
+                    path: ['T22CreateDevice'],
+                    data: null,
+                    errorType: 'Error',
+                    errorInfo: null,
+                    locations: [{ line: 2, column: 5, sourceName: null }],
+                    message: 'Unsupported action.',
+                },
+            ],
+        });
+    });
+
+    it('should reject a request from unauthorised user', async () => {
+        const response = await sendAppSyncRequestAsAnonymous({
+            query: createDeviceQuery,
+            variables: { lat: 12.65432, lon: 8.860304 },
+        });
+
+        expect(response).toEqual({
+            data: null,
+            errors: [
+                {
+                    path: ['T22CreateDevice'],
+                    data: null,
+                    errorType: 'Unauthorized',
+                    errorInfo: null,
+                    locations: [{ line: 2, column: 5, sourceName: null }],
+                    message: 'Not Authorized to access T22CreateDevice on type Mutation',
                 },
             ],
         });

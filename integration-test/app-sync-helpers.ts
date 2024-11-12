@@ -3,9 +3,7 @@ import { signHttpRequestByTestUser } from './cognito-helpers';
 
 interface AppSyncQuery {
     query: string;
-    variables: {
-        input: any;
-    };
+    variables: any;
 }
 
 export async function sendAppSyncRequest(request: HttpRequest) {
