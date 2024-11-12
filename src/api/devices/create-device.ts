@@ -6,7 +6,7 @@ import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 validateEnvironmentVariables(['DEVICES_TABLE_NAME']);
 const { DEVICES_TABLE_NAME } = process.env;
 
-export type PutInDB = (putItemInput: DocumentClient.PutItemInput) => void;
+export type PutInDB = (putItemInput: DocumentClient.PutItemInput) => Promise<void>;
 
 export default async function createDevice(location: T22Location, putInDB: PutInDB) {
     const newDevice: T22Device = {
@@ -19,7 +19,7 @@ export default async function createDevice(location: T22Location, putInDB: PutIn
         Item: newDevice,
     };
 
-    putInDB(itemToPut);
+    await putInDB(itemToPut);
 
     return newDevice;
 }
