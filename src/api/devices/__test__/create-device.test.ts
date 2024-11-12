@@ -1,6 +1,6 @@
 import { T22Device } from '@mancho-school-t22/graphql-types';
 import { PutItemInput } from 'aws-sdk/clients/dynamodb';
-import createDevice from '../create-device';
+import createDevice, { PutInDB } from '../create-device';
 
 const testUUID = '097db828-1b33-4ba0-847e-547d53dadb58';
 
@@ -17,8 +17,9 @@ describe('create device tests', () => {
             lon: 9.731,
         };
 
-        const putInDBMock = jest.fn().mockImplementation((_: PutItemInput) => {});
-        const returnedDevice = await createDevice(newDeviceLocation, putInDBMock);
+        const putInDBMock = jest.fn();
+        const putInDBMockClient: PutInDB = (putItemInput) => putInDBMock(putItemInput);
+        const returnedDevice = await createDevice(newDeviceLocation, putInDBMockClient);
 
         const expectedDevice: T22Device = {
             id: testUUID,
