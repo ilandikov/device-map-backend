@@ -21,7 +21,7 @@ describe('create device - integration', () => {
         expect(response.data.T22CreateDevice.location).toEqual({ lat: 12.65432, lon: 8.860304 });
 
         const storedDevicesAfterCreation = await countAllDevicesInDB();
-        expect(storedDevicesAfterCreation).toEqual(storedDevicesBeforeCreation);
+        expect(storedDevicesAfterCreation).toEqual(storedDevicesBeforeCreation + 1);
     });
 
     it('should reject a request from unauthorised user', async () => {
