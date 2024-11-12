@@ -12,18 +12,22 @@ jest.mock('uuid', () => {
 
 describe('create device tests', () => {
     it('should return the created device', async () => {
-        const newDeviceLocation = {
-            lat: 1.864,
-            lon: 9.731,
-        };
-
         const putInDBMock = jest.fn();
         const putInDBMockClient: PutInDB = (putItemInput) => putInDBMock(putItemInput);
-        const returnedDevice = await createDevice(newDeviceLocation, putInDBMockClient);
+        const returnedDevice = await createDevice(
+            {
+                lat: 1.864,
+                lon: 9.731,
+            },
+            putInDBMockClient,
+        );
 
         const expectedDevice: T22Device = {
             id: testUUID,
-            location: newDeviceLocation,
+            location: {
+                lat: 1.864,
+                lon: 9.731,
+            },
         };
         expect(returnedDevice).toEqual(expectedDevice);
 
