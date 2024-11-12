@@ -1,4 +1,3 @@
-import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 import createDevice, { PutInDB } from '../create-device';
 
 const testUUID = '097db828-1b33-4ba0-847e-547d53dadb58';
@@ -18,10 +17,13 @@ describe('create device tests', () => {
 
         expect(returnedDevice).toEqual({
             id: testUUID,
-            location: { lat: 1.864, lon: 9.731 },
+            location: {
+                lat: 1.864,
+                lon: 9.731,
+            },
         });
-
-        const expectedInput: DocumentClient.PutItemInput = {
+        expect(putInDBMock).toHaveBeenCalledTimes(1);
+        expect(putInDBMock).toHaveBeenCalledWith({
             TableName: 'betaT22FinikMapsDevicesTableName',
             Item: {
                 id: testUUID,
@@ -30,8 +32,6 @@ describe('create device tests', () => {
                     lon: 9.731,
                 },
             },
-        };
-        expect(putInDBMock).toHaveBeenCalledTimes(1);
-        expect(putInDBMock).toHaveBeenCalledWith(expectedInput);
+        });
     });
 });
