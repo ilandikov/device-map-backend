@@ -17,8 +17,8 @@ describe('create device tests', () => {
             lon: 9.731,
         };
 
-        const putInDB = jest.fn().mockImplementationOnce(() => {});
-        const returnedDevice = await createDevice(newDeviceLocation, putInDB);
+        const putInDBMock = jest.fn().mockImplementation((_: PutItemInput) => {});
+        const returnedDevice = await createDevice(newDeviceLocation, putInDBMock);
 
         const expectedDevice: T22Device = {
             id: testUUID,
@@ -31,7 +31,7 @@ describe('create device tests', () => {
             // @ts-expect-error
             Item: expectedDevice,
         };
-        expect(putInDB).toHaveBeenCalledTimes(1);
-        expect(putInDB).toHaveBeenCalledWith(expectedInput);
+        expect(putInDBMock).toHaveBeenCalledTimes(1);
+        expect(putInDBMock).toHaveBeenCalledWith(expectedInput);
     });
 });
