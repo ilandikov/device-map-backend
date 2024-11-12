@@ -1,4 +1,5 @@
 import { T22Device } from '@mancho-school-t22/graphql-types';
+import { PutItemInput } from 'aws-sdk/clients/dynamodb';
 import createDevice from '../create-device';
 
 const testUUID = '097db828-1b33-4ba0-847e-547d53dadb58';
@@ -25,6 +26,12 @@ describe('create device tests', () => {
         };
         expect(returnedDevice).toEqual(expectedDevice);
 
+        const expectedInput: PutItemInput = {
+            TableName: 'betaT22FinikMapsDevicesTableName',
+            // @ts-expect-error
+            Item: expectedDevice,
+        };
         expect(putInDB).toHaveBeenCalledTimes(1);
+        expect(putInDB).toHaveBeenCalledWith(expectedInput);
     });
 });
