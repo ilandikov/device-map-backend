@@ -10,10 +10,10 @@ jest.mock('uuid', () => {
 
 describe('create device tests', () => {
     it('should return the created device', async () => {
-        const putInDBMock = jest.fn();
-        const putInDBMockClient: PutInDB = (putItemInput) => putInDBMock(putItemInput);
+        const mockMethod = jest.fn();
+        const mockClient: PutInDB = (putItemInput) => mockMethod(putItemInput);
 
-        const returnedDevice = await createDevice({ lat: 1.864, lon: 9.731 }, putInDBMockClient);
+        const returnedDevice = await createDevice({ lat: 1.864, lon: 9.731 }, mockClient);
 
         expect(returnedDevice).toEqual({
             id: testUUID,
@@ -22,8 +22,8 @@ describe('create device tests', () => {
                 lon: 9.731,
             },
         });
-        expect(putInDBMock).toHaveBeenCalledTimes(1);
-        expect(putInDBMock).toHaveBeenCalledWith({
+        expect(mockMethod).toHaveBeenCalledTimes(1);
+        expect(mockMethod).toHaveBeenCalledWith({
             TableName: 'betaT22FinikMapsDevicesTableName',
             Item: {
                 id: testUUID,
