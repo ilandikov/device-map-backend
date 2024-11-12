@@ -18,7 +18,7 @@ export default async function createDevice(location: T22Location, putInDB: PutIn
         location,
     };
 
-    const itemToPut: DocumentClient.PutItemInput = {
+    const itemToPut = {
         TableName: DEVICES_TABLE_NAME!,
         Item: newDevice,
     };
