@@ -16,12 +16,15 @@ describe('create device tests', () => {
             lon: 9.731,
         };
 
-        const returnedDevice = await createDevice(newDeviceLocation);
+        const putInDB = jest.fn().mockImplementationOnce(() => {});
+        const returnedDevice = await createDevice(newDeviceLocation, putInDB);
 
         const expectedDevice: T22Device = {
             id: testUUID,
             location: newDeviceLocation,
         };
         expect(returnedDevice).toEqual(expectedDevice);
+
+        expect(putInDB).toHaveBeenCalledTimes(1);
     });
 });

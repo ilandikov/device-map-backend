@@ -11,7 +11,7 @@ export const handler = chainHandlers(defaultHandler, async (event: AppSyncEvent)
 
     switch (info.fieldName) {
         case 'T22CreateDevice':
-            return await createDevice(args);
+            return await createDevice(args, () => {});
         case 'deleteDevice':
             return await deleteDevice(args.input);
         case 'T22ListDevices':
