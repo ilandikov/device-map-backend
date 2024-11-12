@@ -1,4 +1,3 @@
-import { T22Device } from '@mancho-school-t22/graphql-types';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 import createDevice, { PutInDB } from '../create-device';
 
@@ -22,18 +21,23 @@ describe('create device tests', () => {
             putInDBMockClient,
         );
 
-        const expectedDevice: T22Device = {
+        expect(returnedDevice).toEqual({
             id: testUUID,
             location: {
                 lat: 1.864,
                 lon: 9.731,
             },
-        };
-        expect(returnedDevice).toEqual(expectedDevice);
+        });
 
         const expectedInput: DocumentClient.PutItemInput = {
             TableName: 'betaT22FinikMapsDevicesTableName',
-            Item: expectedDevice,
+            Item: {
+                id: testUUID,
+                location: {
+                    lat: 1.864,
+                    lon: 9.731,
+                },
+            },
         };
         expect(putInDBMock).toHaveBeenCalledTimes(1);
         expect(putInDBMock).toHaveBeenCalledWith(expectedInput);
