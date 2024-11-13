@@ -1,6 +1,5 @@
 import { handler } from '../devices-handler';
 import { AppSyncEvent } from '../../common/appsync-event-types';
-import { DeleteDeviceInput } from '../devices-types';
 import * as createDevice from '../create-device';
 import * as deleteDevice from '../delete-device';
 
@@ -35,7 +34,7 @@ describe('createDevice tests', () => {
     });
 
     it('should call createDevice() with parameter from event', async () => {
-        const deleteDeviceInput: DeleteDeviceInput = { delete: true };
+        const deleteDeviceInput = { delete: true };
         const event: AppSyncEvent = {
             arguments: {
                 input: deleteDeviceInput,
