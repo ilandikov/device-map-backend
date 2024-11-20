@@ -5,7 +5,7 @@ import { DBClient } from '../../clients/db-client';
 export function mockDBPut() {
     const mockMethod = jest.fn();
     const mockClient: PutInDB = (putItemInput) => mockMethod(putItemInput);
-    return { mockMethod, mockClient };
+    return mockClient;
 }
 
 export const resolvingClient: DBClient = {
@@ -14,7 +14,7 @@ export const resolvingClient: DBClient = {
             { id: 'i return two devices. first...', location: { lat: 1, lon: 0 } },
             { id: '...and second', location: { lat: 4, lon: 5 } },
         ]),
-    createDevice: mockDBPut().mockClient,
+    createDevice: mockDBPut(),
 };
 
 export const rejectingClient: DBClient = {
