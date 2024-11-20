@@ -2,7 +2,7 @@ import { DBClient, listDevices } from '../list-devices';
 
 describe('list devices tests', () => {
     it('should return a list of devices', async () => {
-        const mock: DBClient = {
+        const resolvingClient: DBClient = {
             scanFromDB: () =>
                 Promise.resolve([
                     { id: '123', location: { lat: 1, lon: 0 } },
@@ -10,7 +10,7 @@ describe('list devices tests', () => {
                 ]),
         };
 
-        const output = await listDevices(mock);
+        const output = await listDevices(resolvingClient);
 
         expect(output).toEqual([
             { id: '123', location: { lat: 1, lon: 0 } },
@@ -19,9 +19,9 @@ describe('list devices tests', () => {
     });
 
     it('should throw error', async () => {
-        const mockClient: DBClient = { scanFromDB: () => Promise.reject(new Error('Could not read DB')) };
+        const rejectingClient: DBClient = { scanFromDB: () => Promise.reject(new Error('Could not read DB')) };
 
-        const listDevicesCall = async () => await listDevices(mockClient);
+        const listDevicesCall = async () => await listDevices(rejectingClient);
 
         await expect(listDevicesCall).rejects.toThrow('Could not read DB');
     });
