@@ -1,5 +1,4 @@
 /* Local dependencies */
-import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 import { AppSyncEvent } from '../common/appsync-event-types';
 import { chainHandlers, defaultHandler } from '../middlewares';
 import { dbClient } from '../clients/db-client';
@@ -12,7 +11,7 @@ export const handler = chainHandlers(defaultHandler, async (event: AppSyncEvent)
 
     switch (info.fieldName) {
         case 'T22CreateDevice':
-            return await createDevice(args, (putInput) => new DocumentClient().put(putInput).promise());
+            return await createDevice(dbClient, args);
         case 'deleteDevice':
             return await deleteDevice(args.input);
         case 'T22ListDevices':

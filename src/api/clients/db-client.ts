@@ -4,6 +4,7 @@ import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 
 export interface DBClient {
     listDevices: () => Promise<T22Device[]>;
+    createDevice: (device: T22Device) => Promise<null>;
 }
 
 validateEnvironmentVariables(['DEVICES_TABLE_NAME']);
@@ -16,4 +17,9 @@ export const dbClient: DBClient = {
             .scan({ TableName: `${DEVICES_TABLE_NAME}` })
             .promise()
             .then((output) => (output.Items || []) as T22Device[]),
+    createDevice: (newDevice) =>
+        new DocumentClient()
+            .put({ TableName: `${DEVICES_TABLE_NAME}`, Item: newDevice })
+            .promise()
+            .then(),
 };
