@@ -12,11 +12,11 @@ export function mockDBRejection(error: Error) {
 }
 
 export const resolvingClient: DBClient = {
-    scanFromDB: () =>
+    listDevices: () =>
         Promise.resolve([
             { id: 'i return two devices. first...', location: { lat: 1, lon: 0 } },
             { id: '...and second', location: { lat: 4, lon: 5 } },
         ]),
 };
 
-export const rejectingClient: DBClient = { scanFromDB: () => Promise.reject(new Error('Could not read DB')) };
+export const rejectingClient: DBClient = { listDevices: () => Promise.reject(new Error('Could not read DB')) };

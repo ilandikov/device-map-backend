@@ -22,7 +22,7 @@ export const handler = chainHandlers(defaultHandler, async (event: AppSyncEvent)
             return await deleteDevice(args.input);
         case 'T22ListDevices':
             return await listDevices({
-                scanFromDB: () =>
+                listDevices: () =>
                     new DocumentClient()
                         .scan({ TableName: `${DEVICES_TABLE_NAME}` })
                         .promise()
