@@ -17,5 +17,9 @@ export const dbClient: DBClient = {
             .scan({ TableName: `${DEVICES_TABLE_NAME}` })
             .promise()
             .then((output) => (output.Items || []) as T22Device[]),
-    createDevice: () => Promise.resolve(undefined) as any,
+    createDevice: (newDevice) =>
+        new DocumentClient()
+            .put({ TableName: `${DEVICES_TABLE_NAME}`, Item: newDevice })
+            .promise()
+            .then(),
 };
