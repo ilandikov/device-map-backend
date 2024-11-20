@@ -2,6 +2,7 @@
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 import { AppSyncEvent } from '../common/appsync-event-types';
 import { chainHandlers, defaultHandler } from '../middlewares';
+import { dbClient } from '../clients/db-client';
 import createDevice from './create-device';
 import deleteDevice from './delete-device';
 import { listDevices } from './list-devices';
@@ -15,7 +16,7 @@ export const handler = chainHandlers(defaultHandler, async (event: AppSyncEvent)
         case 'deleteDevice':
             return await deleteDevice(args.input);
         case 'T22ListDevices':
-            return await listDevices((scanInput) => new DocumentClient().scan(scanInput).promise());
+            return await listDevices(dbClient);
         default:
             throw new Error('Unsupported action.');
     }
