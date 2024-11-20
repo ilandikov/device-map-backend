@@ -1,5 +1,5 @@
 import { listDevices } from '../list-devices';
-import { rejectingClient, resolvingClient } from '../__mocks/db';
+import { rejectingClient, resolvingClient } from '../__mocks__/db';
 
 describe('list devices tests', () => {
     it('should return a list of devices', async () => {
