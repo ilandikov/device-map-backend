@@ -1,11 +1,14 @@
 import { T22Device } from '@mancho-school-t22/graphql-types';
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
-import { PutInDB } from '../devices/create-device';
+import { PromiseResult } from 'aws-sdk/lib/request';
+import { AWSError } from 'aws-sdk';
 
 export interface DBClient {
     listDevices: () => Promise<T22Device[]>;
-    createDevice: PutInDB;
+    createDevice: (
+        putInput: DocumentClient.PutItemInput,
+    ) => Promise<PromiseResult<DocumentClient.PutItemOutput, AWSError>>;
 }
 
 validateEnvironmentVariables(['DEVICES_TABLE_NAME']);
