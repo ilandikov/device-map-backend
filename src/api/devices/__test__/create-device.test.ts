@@ -14,7 +14,7 @@ describe('create device tests', () => {
         const returnedDevice = await createDevice({ lat: 1.864, lon: 9.731 }, resolvingClient);
 
         expect(returnedDevice).toEqual({
-            id: testUUID,
+            id: '097db828-1b33-4ba0-847e-547d53dadb58',
             location: {
                 lat: 1.864,
                 lon: 9.731,
