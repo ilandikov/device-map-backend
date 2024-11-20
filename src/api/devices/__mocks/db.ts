@@ -1,14 +1,9 @@
-import { DocumentClient } from 'aws-sdk/clients/dynamodb';
+import { T22Device } from '@mancho-school-t22/graphql-types';
 import { ScanFromDB } from '../list-devices';
 import { PutInDB } from '../create-device';
 
-export function mockDBScan(scanOutput: DocumentClient.ScanOutput) {
-    const mockMethod = jest.fn();
-    const mockClient: ScanFromDB = (scanInput) => {
-        mockMethod(scanInput);
-        return Promise.resolve(scanOutput) as any;
-    };
-    return { mockClient: mockClient, mockMethod: mockMethod };
+export function mockDBScan(scanOutput: T22Device[]): ScanFromDB {
+    return () => Promise.resolve(scanOutput);
 }
 
 export function mockDBPut() {

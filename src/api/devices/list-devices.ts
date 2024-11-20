@@ -1,21 +1,7 @@
-import { DocumentClient } from 'aws-sdk/clients/dynamodb';
-import { validateEnvironmentVariables } from '@mancho.devs/validations';
-import { PromiseResult } from 'aws-sdk/lib/request';
-import { AWSError } from 'aws-sdk';
+import { T22Device } from '@mancho-school-t22/graphql-types';
 
-validateEnvironmentVariables(['DEVICES_TABLE_NAME']);
-const { DEVICES_TABLE_NAME } = process.env;
-
-export type ScanFromDB = (
-    scanInput: DocumentClient.ScanInput,
-) => Promise<PromiseResult<DocumentClient.ScanOutput, AWSError>>;
+export type ScanFromDB = () => Promise<T22Device[]>;
 
 export async function listDevices(scanFromDB: ScanFromDB) {
-    const scanInput = {
-        TableName: `${DEVICES_TABLE_NAME}`,
-    };
-
-    const fullTable = await scanFromDB(scanInput);
-
-    return fullTable.Items;
+    return await scanFromDB();
 }
