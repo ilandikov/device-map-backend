@@ -8,10 +8,6 @@ export function mockDBPut() {
     return { mockMethod, mockClient };
 }
 
-export function mockDBRejection(error: Error) {
-    return () => Promise.reject(error);
-}
-
 export const resolvingClient: DBClient = {
     listDevices: () =>
         Promise.resolve([
@@ -23,5 +19,5 @@ export const resolvingClient: DBClient = {
 
 export const rejectingClient: DBClient = {
     listDevices: () => Promise.reject(new Error('Could not read DB')),
-    createDevice: mockDBRejection(new Error('Could not write in DB')),
+    createDevice: () => Promise.reject(new Error('Could not write in DB')),
 };
