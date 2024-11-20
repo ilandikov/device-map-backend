@@ -1,11 +1,9 @@
 import createDevice from '../create-device';
 import { rejectingClient, resolvingClient } from '../__mocks__/db-client';
 
-jest.mock('uuid', () => {
-    return {
-        v4: () => '097db828-1b33-4ba0-847e-547d53dadb58',
-    };
-});
+jest.mock('uuid', () => ({
+    v4: () => '097db828-1b33-4ba0-847e-547d53dadb58',
+}));
 
 describe('create device tests', () => {
     it('should return the created device', async () => {
