@@ -18,6 +18,10 @@ export const resolvingClient: DBClient = {
             { id: 'i return two devices. first...', location: { lat: 1, lon: 0 } },
             { id: '...and second', location: { lat: 4, lon: 5 } },
         ]),
+    createDevice: mockDBPut().mockClient,
 };
 
-export const rejectingClient: DBClient = { listDevices: () => Promise.reject(new Error('Could not read DB')) };
+export const rejectingClient: DBClient = {
+    listDevices: () => Promise.reject(new Error('Could not read DB')),
+    createDevice: mockDBRejection(new Error('Could not write in DB')),
+};
