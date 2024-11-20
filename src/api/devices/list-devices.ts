@@ -1,6 +1,6 @@
 import { T22Device } from '@mancho-school-t22/graphql-types';
 
-interface DBClient {
+export interface DBClient {
     scanFromDB: () => Promise<T22Device[]>;
 }
 
