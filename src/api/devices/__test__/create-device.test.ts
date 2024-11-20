@@ -1,5 +1,5 @@
 import createDevice from '../create-device';
-import { mockDBPut, mockDBRejection } from '../__mocks__/db';
+import { mockDBPut, mockDBRejection } from '../__mocks__/db-client';
 
 const testUUID = '097db828-1b33-4ba0-847e-547d53dadb58';
 
