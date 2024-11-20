@@ -6,7 +6,7 @@ export const resolvingClient: DBClient = {
             { id: 'i return two devices. first...', location: { lat: 1, lon: 0 } },
             { id: '...and second', location: { lat: 4, lon: 5 } },
         ]),
-    createDevice: (putItemInput) => jest.fn()(putItemInput),
+    createDevice: (_) => Promise.resolve(null),
 };
 
 export const rejectingClient: DBClient = {
