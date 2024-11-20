@@ -11,15 +11,15 @@ validateEnvironmentVariables(['DEVICES_TABLE_NAME']);
 
 const { DEVICES_TABLE_NAME } = process.env;
 
-export const dbClient: DBClient = {
+export const dynamoDb: DBClient = {
     listDevices: () =>
         new DocumentClient()
             .scan({ TableName: `${DEVICES_TABLE_NAME}` })
             .promise()
             .then((output) => (output.Items || []) as T22Device[]),
-    createDevice: (newDevice) =>
+    createDevice: (device) =>
         new DocumentClient()
-            .put({ TableName: `${DEVICES_TABLE_NAME}`, Item: newDevice })
+            .put({ TableName: `${DEVICES_TABLE_NAME}`, Item: device })
             .promise()
             .then(),
 };

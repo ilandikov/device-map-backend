@@ -1,5 +1,5 @@
 import createDevice from '../create-device';
-import { rejectingClient, resolvingClient } from '../__mocks__/db-client';
+import { rejectingClient, resolvingClient } from '../__mocks__/dynamo-db';
 
 jest.mock('uuid', () => ({
     v4: () => 'mocked id from uuid.v4()',
