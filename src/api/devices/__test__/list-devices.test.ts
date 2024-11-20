@@ -6,8 +6,8 @@ describe('list devices tests', () => {
         const output = await listDevices(resolvingClient);
 
         expect(output).toEqual([
-            { id: '123', location: { lat: 1, lon: 0 } },
-            { id: '456', location: { lat: 4, lon: 5 } },
+            { id: 'i return two devices. first...', location: { lat: 1, lon: 0 } },
+            { id: '...and second', location: { lat: 4, lon: 5 } },
         ]);
     });
 
