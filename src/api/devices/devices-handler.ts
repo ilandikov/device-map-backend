@@ -4,9 +4,10 @@ import { validateEnvironmentVariables } from '@mancho.devs/validations';
 import { T22Device } from '@mancho-school-t22/graphql-types';
 import { AppSyncEvent } from '../common/appsync-event-types';
 import { chainHandlers, defaultHandler } from '../middlewares';
+import { DBClient } from '../clients/db-client';
 import createDevice from './create-device';
 import deleteDevice from './delete-device';
-import { DBClient, listDevices } from './list-devices';
+import { listDevices } from './list-devices';
 
 validateEnvironmentVariables(['DEVICES_TABLE_NAME']);
 

@@ -1,5 +1,6 @@
 import { PutInDB } from '../create-device';
-import { DBClient } from '../list-devices';
+
+import { DBClient } from '../../clients/db-client';
 
 export function mockDBPut() {
     const mockMethod = jest.fn();
