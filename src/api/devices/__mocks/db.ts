@@ -1,8 +1,7 @@
 import { T22Device } from '@mancho-school-t22/graphql-types';
-import { ScanFromDB } from '../list-devices';
 import { PutInDB } from '../create-device';
 
-export function mockDBScan(scanOutput: T22Device[]): ScanFromDB {
+export function mockDBScan(scanOutput: T22Device[]): () => Promise<T22Device[]> {
     return () => Promise.resolve(scanOutput);
 }
 
