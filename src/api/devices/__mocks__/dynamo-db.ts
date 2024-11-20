@@ -1,4 +1,4 @@
-import { DBClient } from '../../clients/db-client';
+import { DBClient } from '../../clients/dynamo-db';
 
 export const resolvingClient: DBClient = {
     listDevices: () =>

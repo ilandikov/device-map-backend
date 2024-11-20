@@ -1,5 +1,5 @@
 import { listDevices } from '../list-devices';
-import { rejectingClient, resolvingClient } from '../__mocks__/db-client';
+import { rejectingClient, resolvingClient } from '../__mocks__/dynamo-db';
 
 describe('list devices tests', () => {
     it('should return a list of devices', async () => {
