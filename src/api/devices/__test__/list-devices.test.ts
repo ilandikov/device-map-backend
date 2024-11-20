@@ -1,14 +1,5 @@
-import { DBClient, listDevices } from '../list-devices';
-
-const resolvingClient: DBClient = {
-    scanFromDB: () =>
-        Promise.resolve([
-            { id: '123', location: { lat: 1, lon: 0 } },
-            { id: '456', location: { lat: 4, lon: 5 } },
-        ]),
-};
-
-const rejectingClient: DBClient = { scanFromDB: () => Promise.reject(new Error('Could not read DB')) };
+import { listDevices } from '../list-devices';
+import { rejectingClient, resolvingClient } from '../__mocks/db';
 
 describe('list devices tests', () => {
     it('should return a list of devices', async () => {

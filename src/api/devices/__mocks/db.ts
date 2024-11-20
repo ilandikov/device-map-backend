@@ -1,4 +1,5 @@
 import { PutInDB } from '../create-device';
+import { DBClient } from '../list-devices';
 
 export function mockDBPut() {
     const mockMethod = jest.fn();
@@ -9,3 +10,13 @@ export function mockDBPut() {
 export function mockDBRejection(error: Error) {
     return () => Promise.reject(error);
 }
+
+export const resolvingClient: DBClient = {
+    scanFromDB: () =>
+        Promise.resolve([
+            { id: '123', location: { lat: 1, lon: 0 } },
+            { id: '456', location: { lat: 4, lon: 5 } },
+        ]),
+};
+
+export const rejectingClient: DBClient = { scanFromDB: () => Promise.reject(new Error('Could not read DB')) };
