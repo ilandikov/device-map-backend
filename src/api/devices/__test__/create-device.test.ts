@@ -1,11 +1,9 @@
 import createDevice from '../create-device';
 import { rejectingClient, resolvingClient } from '../__mocks__/db-client';
 
-const testUUID = '097db828-1b33-4ba0-847e-547d53dadb58';
-
 jest.mock('uuid', () => {
     return {
-        v4: () => testUUID,
+        v4: () => '097db828-1b33-4ba0-847e-547d53dadb58',
     };
 });
 
