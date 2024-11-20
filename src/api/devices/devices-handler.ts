@@ -21,12 +21,13 @@ export const handler = chainHandlers(defaultHandler, async (event: AppSyncEvent)
         case 'deleteDevice':
             return await deleteDevice(args.input);
         case 'T22ListDevices':
-            return await listDevices(() =>
-                new DocumentClient()
-                    .scan({ TableName: `${DEVICES_TABLE_NAME}` })
-                    .promise()
-                    .then((output) => (output.Items || []) as T22Device[]),
-            );
+            return await listDevices({
+                scanFromDB: () =>
+                    new DocumentClient()
+                        .scan({ TableName: `${DEVICES_TABLE_NAME}` })
+                        .promise()
+                        .then((output) => (output.Items || []) as T22Device[]),
+            });
         default:
             throw new Error('Unsupported action.');
     }

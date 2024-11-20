@@ -8,7 +8,7 @@ describe('list devices tests', () => {
             { id: '456', location: { lat: 4, lon: 5 } },
         ]);
 
-        const output = await listDevices(mock);
+        const output = await listDevices({ scanFromDB: mock });
 
         expect(output).toEqual([
             { id: '123', location: { lat: 1, lon: 0 } },
@@ -19,7 +19,7 @@ describe('list devices tests', () => {
     it('should throw error', async () => {
         const mockClient = mockDBRejection(new Error('Could not read DB'));
 
-        const listDevicesCall = async () => await listDevices(mockClient);
+        const listDevicesCall = async () => await listDevices({ scanFromDB: mockClient });
 
         await expect(listDevicesCall).rejects.toThrow('Could not read DB');
     });
