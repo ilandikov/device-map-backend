@@ -9,7 +9,7 @@ import {
 import { BaseTriggerEvent } from 'aws-lambda/trigger/cognito-user-pool-trigger/_common';
 
 export interface AppSyncEvent<Input = any> {
-    arguments: Input | any;
+    arguments: Input;
     identity?: AppSyncIdentity;
     info: {
         fieldName: string;

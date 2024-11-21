@@ -1,7 +1,9 @@
+import { MutationT22CreateDeviceArgs, T22CreateDeviceInput } from '@mancho-school-t22/graphql-types';
 import { handler } from '../devices-handler';
 import { AppSyncEvent } from '../../common/appsync-event-types';
 import * as createDevice from '../create-device';
 import * as deleteDevice from '../delete-device';
+import { dynamoDb } from '../../clients/dynamo-db';
 
 const mockCreateDevice = jest.spyOn(createDevice, 'default').mockImplementation();
 const mockDeleteDevice = jest.spyOn(deleteDevice, 'default').mockImplementation();
@@ -20,8 +22,8 @@ describe('createDevice tests', () => {
     });
 
     it('should call createDevice() with parameter from event', async () => {
-        const event: AppSyncEvent = {
-            arguments: { lat: 1, lon: 2 },
+        const event: AppSyncEvent<MutationT22CreateDeviceArgs> = {
+            arguments: { input: { location: { lat: 1, lon: 2 } } },
             info: {
                 fieldName: 'T22CreateDevice',
             },
@@ -31,6 +33,9 @@ describe('createDevice tests', () => {
         await handler(event);
 
         expect(mockCreateDevice).toHaveBeenCalledTimes(1);
+
+        const expectedCreateDeviceInput: T22CreateDeviceInput = { location: { lat: 1, lon: 2 } };
+        expect(mockCreateDevice).toHaveBeenCalledWith(dynamoDb, expectedCreateDeviceInput);
     });
 
     it('should call createDevice() with parameter from event', async () => {
