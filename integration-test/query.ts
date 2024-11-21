@@ -10,7 +10,8 @@ export const createDeviceQuery = `mutation ($input: T22CreateDeviceInput!) {
     }
 }`;
 
-export const listDevices = `
+export const listDevicesRequest = {
+    query: `
 query {
     T22ListDevices {
         devices {
@@ -22,10 +23,7 @@ query {
         }
         count
     }
-}`;
-
-export const listDevicesRequest = {
-    query: listDevices,
+}`,
     variables: {},
 };
 
