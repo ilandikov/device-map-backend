@@ -23,6 +23,17 @@ exports[`schema tests should verify types 1`] = `
   {
     "fields": [
       {
+        "name": "devices",
+      },
+      {
+        "name": "count",
+      },
+    ],
+    "name": "T22ListDevicesResponse",
+  },
+  {
+    "fields": [
+      {
         "name": "id",
       },
       {
@@ -41,6 +52,22 @@ exports[`schema tests should verify types 1`] = `
       },
     ],
     "name": "T22Location",
+  },
+  {
+    "fields": [
+      {
+        "name": "device",
+      },
+    ],
+    "name": "T22CreateDeviceResponse",
+  },
+  {
+    "fields": null,
+    "name": "T22CreateDeviceInput",
+  },
+  {
+    "fields": null,
+    "name": "T22LocationInput",
   },
 ]
 `;

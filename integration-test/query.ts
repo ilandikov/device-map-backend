@@ -1,29 +1,40 @@
-export const createDeviceQuery = `mutation ($lat: Float!, $lon: Float!) {
-    T22CreateDevice(lat: $lat, lon: $lon) {
-        id
-        location {
-            lat
-            lon
-        }
-    }
-}`;
-
-export const listDevices = `
-query {
-    T22ListDevices {
-        id
-        location {
-            lat
-            lon
+export const createDeviceQuery = `mutation ($input: T22CreateDeviceInput!) {
+    T22CreateDevice(input: $input) {
+        device {
+            id
+            location {
+                lat
+                lon
+            }
         }
     }
 }`;
 
 export const listDevicesRequest = {
-    query: listDevices,
-    variables: {
-        input: {},
-    },
+    query: `
+query {
+    T22ListDevices {
+        devices {
+            id
+            location {
+                lat
+                lon
+            }
+        }
+        count
+    }
+}`,
+    variables: {},
+};
+
+export const listDevicesOnlyCountRequest = {
+    query: `
+query {
+    T22ListDevices {
+        count
+    }
+}`,
+    variables: {},
 };
 
 export const introspectOperations = {
