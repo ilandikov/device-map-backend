@@ -2,6 +2,7 @@ import { handler } from '../devices-handler';
 import { AppSyncEvent } from '../../common/appsync-event-types';
 import * as createDevice from '../create-device';
 import * as deleteDevice from '../delete-device';
+import { dynamoDb } from '../../clients/dynamo-db';
 
 const mockCreateDevice = jest.spyOn(createDevice, 'default').mockImplementation();
 const mockDeleteDevice = jest.spyOn(deleteDevice, 'default').mockImplementation();
@@ -31,6 +32,7 @@ describe('createDevice tests', () => {
         await handler(event);
 
         expect(mockCreateDevice).toHaveBeenCalledTimes(1);
+        expect(mockCreateDevice).toHaveBeenCalledWith(dynamoDb, { lat: 1, lon: 2 });
     });
 
     it('should call createDevice() with parameter from event', async () => {
