@@ -14,7 +14,7 @@ describe('list devices tests', () => {
             count: 2,
         };
 
-        expect(output).toEqual(expectedOutput.devices);
+        expect(output).toEqual(expectedOutput);
     });
 
     it('should throw error', async () => {
