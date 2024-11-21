@@ -27,6 +27,16 @@ query {
     variables: {},
 };
 
+export const listDevicesOnlyCountRequest = {
+    query: `
+query {
+    T22ListDevices {
+        count
+    }
+}`,
+    variables: {},
+};
+
 export const introspectOperations = {
     query: `
 {

@@ -1,11 +1,11 @@
-import { createDeviceQuery, listDevicesRequest } from './query';
+import { createDeviceQuery, listDevicesOnlyCountRequest } from './query';
 import { sendAppSyncRequestAsAnonymous, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 
 async function countAllDevicesInDB(): Promise<number> {
-    const response = await sendAppSyncRequestAsTestUser(listDevicesRequest);
+    const response = await sendAppSyncRequestAsTestUser(listDevicesOnlyCountRequest);
 
-    expect(response.data.T22ListDevices.devices).toBeTruthy();
-    return response.data.T22ListDevices.devices.length;
+    expect(response.data.T22ListDevices.count).toBeTruthy();
+    return response.data.T22ListDevices.count;
 }
 
 describe('create device - integration', () => {
