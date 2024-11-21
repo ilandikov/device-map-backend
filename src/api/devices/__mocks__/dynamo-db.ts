@@ -2,10 +2,13 @@ import { DBClient } from '../../clients/dynamo-db';
 
 export const resolvingClient: DBClient = {
     listDevices: () =>
-        Promise.resolve([
-            { id: 'i return two devices. first...', location: { lat: 1, lon: 0 } },
-            { id: '...and second', location: { lat: 4, lon: 5 } },
-        ]),
+        Promise.resolve({
+            devices: [
+                { id: 'i return two devices. first...', location: { lat: 1, lon: 0 } },
+                { id: '...and second', location: { lat: 4, lon: 5 } },
+            ],
+            count: 2,
+        }),
     createDevice: (_) => Promise.resolve(null),
 };
 
