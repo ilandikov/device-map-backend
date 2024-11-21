@@ -4,8 +4,8 @@ import { sendAppSyncRequestAsAnonymous, sendAppSyncRequestAsTestUser } from './a
 async function countAllDevicesInDB(): Promise<number> {
     const response = await sendAppSyncRequestAsTestUser(listDevicesRequest);
 
-    expect(response.data.T22ListDevices).toBeTruthy();
-    return response.data.T22ListDevices.length;
+    expect(response.data.T22ListDevices.devices).toBeTruthy();
+    return response.data.T22ListDevices.devices.length;
 }
 
 describe('create device - integration', () => {
@@ -14,11 +14,11 @@ describe('create device - integration', () => {
 
         const response = await sendAppSyncRequestAsTestUser({
             query: createDeviceQuery,
-            variables: { lat: 12.65432, lon: 8.860304 },
+            variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
         });
 
-        expect(response.data.T22CreateDevice.id).toBeTruthy();
-        expect(response.data.T22CreateDevice.location).toEqual({ lat: 12.65432, lon: 8.860304 });
+        expect(response.data.T22CreateDevice.device.id).toBeTruthy();
+        expect(response.data.T22CreateDevice.device.location).toEqual({ lat: 12.65432, lon: 8.860304 });
 
         const storedDevicesAfterCreation = await countAllDevicesInDB();
         expect(storedDevicesAfterCreation).toEqual(storedDevicesBeforeCreation + 1);
@@ -27,7 +27,7 @@ describe('create device - integration', () => {
     it('should reject a request from unauthorised user', async () => {
         const response = await sendAppSyncRequestAsAnonymous({
             query: createDeviceQuery,
-            variables: { lat: 12.65432, lon: 8.860304 },
+            variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
         });
 
         expect(response).toEqual({
