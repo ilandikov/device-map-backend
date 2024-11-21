@@ -7,7 +7,11 @@ jest.mock('uuid', () => ({
 
 describe('create device tests', () => {
     it('should return the created device', async () => {
-        const returnedDevice = await createDevice(resolvingClient, { location: { lat: 1.864, lon: 9.731 } });
+        const deviceInput = {
+            location: { lat: 1.864, lon: 9.731 },
+        };
+
+        const returnedDevice = await createDevice(resolvingClient, deviceInput);
 
         expect(returnedDevice).toEqual({
             device: {
@@ -21,7 +25,11 @@ describe('create device tests', () => {
     });
 
     it('should throw error', async () => {
-        const createDeviceCall = async () => await createDevice(rejectingClient, { location: { lat: 0, lon: 0 } });
+        const deviceInput = {
+            location: { lat: 0, lon: 0 },
+        };
+
+        const createDeviceCall = async () => await createDevice(rejectingClient, deviceInput);
 
         await expect(createDeviceCall).rejects.toThrow('Could not write in DB');
     });
