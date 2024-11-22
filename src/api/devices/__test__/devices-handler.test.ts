@@ -37,9 +37,9 @@ describe('createDevice tests', () => {
         // @ts-ignore
         await handler(event);
 
-        expect(mockCreateDevice).toHaveBeenCalledTimes(1);
-
         const expectedCreateDeviceInput: T22CreateDeviceInput = { location: { lat: 1, lon: 2 } };
+
+        expect(mockCreateDevice).toHaveBeenCalledTimes(1);
         expect(mockCreateDevice).toHaveBeenCalledWith(dynamoDb, expectedCreateDeviceInput);
     });
 
