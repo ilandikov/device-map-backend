@@ -13,6 +13,11 @@ import { dynamoDb } from '../../clients/dynamo-db';
 const mockCreateDevice = jest.spyOn(createDevice, 'default').mockImplementation();
 const mockDeleteDevice = jest.spyOn(deleteDevice, 'default').mockImplementation();
 
+function testMockCalledOnceWithParameters(expectedCreateDeviceInput: T22CreateDeviceInput) {
+    expect(mockCreateDevice).toHaveBeenCalledTimes(1);
+    expect(mockCreateDevice).toHaveBeenCalledWith(dynamoDb, expectedCreateDeviceInput);
+}
+
 describe('createDevice tests', () => {
     it('should throw error for an unsupported field name', async () => {
         const event: AppSyncEvent = {
@@ -39,8 +44,7 @@ describe('createDevice tests', () => {
 
         const expectedCreateDeviceInput: T22CreateDeviceInput = { location: { lat: 1, lon: 2 } };
 
-        expect(mockCreateDevice).toHaveBeenCalledTimes(1);
-        expect(mockCreateDevice).toHaveBeenCalledWith(dynamoDb, expectedCreateDeviceInput);
+        testMockCalledOnceWithParameters(expectedCreateDeviceInput);
     });
 
     it('should call deleteDevice() with parameter from event', async () => {
