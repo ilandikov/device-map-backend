@@ -1,8 +1,11 @@
-import { T22DeleteDeviceInput } from '@mancho-school-t22/graphql-types';
+import { T22DeleteDeviceInput, T22DeleteDeviceResponse } from '@mancho-school-t22/graphql-types';
 import { DBClient } from '../clients/dynamo-db';
 
-export default async function deleteDevice(dbClient: DBClient, deleteDeviceInput: T22DeleteDeviceInput) {
+export default async function deleteDevice(
+    dbClient: DBClient,
+    deleteDeviceInput: T22DeleteDeviceInput,
+): Promise<T22DeleteDeviceResponse> {
     await dbClient.deleteDevice(deleteDeviceInput.id);
 
-    return 1;
+    return { id: deleteDeviceInput.id };
 }

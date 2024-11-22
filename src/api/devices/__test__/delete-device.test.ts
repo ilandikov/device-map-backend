@@ -7,7 +7,7 @@ describe('deleteDevice tests', () => {
 
         const deleteDeviceResult = await deleteDevice(resolvingClient, deleteDeviceInput);
 
-        expect(deleteDeviceResult).toEqual(1);
+        expect(deleteDeviceResult).toEqual({ id: 'deleteMe' });
     });
 
     it('should throw error', async () => {
