@@ -13,9 +13,9 @@ import { dynamoDb } from '../../clients/dynamo-db';
 const spyCreateDevice = jest.spyOn(createDevice, 'default').mockImplementation();
 const spyDeleteDevice = jest.spyOn(deleteDevice, 'default').mockImplementation();
 
-function testCallingOnceWithParameters(spy: jest.SpyInstance, expectedCreateDeviceInput: T22CreateDeviceInput) {
+function testCallingOnceWithParameters(spy: jest.SpyInstance, parameters: any[]) {
     expect(spy).toHaveBeenCalledTimes(1);
-    expect(spy).toHaveBeenCalledWith(dynamoDb, expectedCreateDeviceInput);
+    expect(spy).toHaveBeenCalledWith(...parameters);
 }
 
 describe('createDevice tests', () => {
@@ -43,7 +43,7 @@ describe('createDevice tests', () => {
         await handler(event);
 
         const expectedCreateDeviceInput: T22CreateDeviceInput = { location: { lat: 1, lon: 2 } };
-        testCallingOnceWithParameters(spyCreateDevice, expectedCreateDeviceInput);
+        testCallingOnceWithParameters(spyCreateDevice, [dynamoDb, expectedCreateDeviceInput]);
     });
 
     it('should call deleteDevice() with parameter from event', async () => {
