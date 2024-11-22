@@ -23,7 +23,7 @@ describe('createDevice tests', () => {
         };
 
         // @ts-ignore
-        await expect(() => handler(event)).rejects.toThrow('Unsupported action.');
+        await expect(handler(event)).rejects.toThrow('Unsupported action.');
     });
 
     it('should call createDevice() with parameter from event', async () => {
