@@ -2,11 +2,11 @@ import deleteDevice from '../delete-device';
 import { resolvingClient } from '../__mocks__/dynamo-db';
 
 describe('deleteDevice tests', () => {
-    it('should throw error and report called object', async () => {
+    it('should report the number of deleted devices', async () => {
         const deleteDeviceInput = { id: 'deleteMe' };
 
-        await expect(deleteDevice(resolvingClient, deleteDeviceInput)).rejects.toThrow(
-            `Not implemented. Received input: ${JSON.stringify(deleteDeviceInput)}`,
-        );
+        const deleteDeviceResult = await deleteDevice(resolvingClient, deleteDeviceInput);
+
+        expect(deleteDeviceResult).toEqual(1);
     });
 });
