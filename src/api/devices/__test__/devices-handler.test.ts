@@ -52,7 +52,7 @@ describe('createDevice tests', () => {
                 input: { id: 'deleteMe' },
             },
             info: {
-                fieldName: 'deleteDevice',
+                fieldName: 'T22DeleteDevice',
             },
         };
 

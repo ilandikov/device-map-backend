@@ -12,7 +12,7 @@ export const handler = chainHandlers(defaultHandler, async (event: AppSyncEvent)
     switch (info.fieldName) {
         case 'T22CreateDevice':
             return await createDevice(dynamoDb, args.input);
-        case 'deleteDevice':
+        case 'T22DeleteDevice':
             return await deleteDevice(dynamoDb, args.input);
         case 'T22ListDevices':
             return await listDevices(dynamoDb);
