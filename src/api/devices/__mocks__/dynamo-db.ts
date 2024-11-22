@@ -10,9 +10,11 @@ export const resolvingClient: DBClient = {
             count: 2,
         }),
     createDevice: (_) => Promise.resolve(null),
+    deleteDevice: (_) => Promise.resolve(null),
 };
 
 export const rejectingClient: DBClient = {
     listDevices: () => Promise.reject(new Error('Could not read DB')),
     createDevice: () => Promise.reject(new Error('Could not write in DB')),
+    deleteDevice: () => Promise.reject(new Error('Could not delete from DB')),
 };

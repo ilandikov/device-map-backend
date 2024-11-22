@@ -1,7 +1,8 @@
-/* External dependencies */
+import { T22DeleteDeviceInput } from '@mancho-school-t22/graphql-types';
+import { DBClient } from '../clients/dynamo-db';
 
-/* Local dependencies */
+export default async function deleteDevice(dbClient: DBClient, deleteDeviceInput: T22DeleteDeviceInput) {
+    await dbClient.deleteDevice(deleteDeviceInput.id);
 
-export default async function deleteDevice(input: any) {
-    throw new Error('Not implemented. Received input: ' + JSON.stringify(input));
+    return 1;
 }

@@ -1,11 +1,20 @@
 import deleteDevice from '../delete-device';
+import { rejectingClient, resolvingClient } from '../__mocks__/dynamo-db';
 
 describe('deleteDevice tests', () => {
-    it('should throw error and report called object', async () => {
-        const deleteDeviceInput = { createDevice: true };
+    it('should report the number of deleted devices', async () => {
+        const deleteDeviceInput = { id: 'deleteMe' };
 
-        await expect(deleteDevice(deleteDeviceInput)).rejects.toThrow(
-            `Not implemented. Received input: ${JSON.stringify(deleteDeviceInput)}`,
+        const deleteDeviceResult = await deleteDevice(resolvingClient, deleteDeviceInput);
+
+        expect(deleteDeviceResult).toEqual(1);
+    });
+
+    it('should throw error', async () => {
+        const deleteDeviceInput = { id: 'iShouldBeRejected' };
+
+        await expect(deleteDevice(rejectingClient, deleteDeviceInput)).rejects.toThrow(
+            new Error('Could not delete from DB'),
         );
     });
 });

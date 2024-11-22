@@ -5,6 +5,7 @@ import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 export interface DBClient {
     listDevices: () => Promise<T22ListDevicesResponse>;
     createDevice: (device: T22Device) => Promise<null>;
+    deleteDevice: (id: string) => Promise<null>;
 }
 
 validateEnvironmentVariables(['DEVICES_TABLE_NAME']);
@@ -23,6 +24,11 @@ export const dynamoDb: DBClient = {
     createDevice: (device) =>
         new DocumentClient()
             .put({ TableName: `${DEVICES_TABLE_NAME}`, Item: device })
+            .promise()
+            .then(),
+    deleteDevice: (id) =>
+        new DocumentClient()
+            .delete({ TableName: `${DEVICES_TABLE_NAME}`, Key: { id } })
             .promise()
             .then(),
 };
