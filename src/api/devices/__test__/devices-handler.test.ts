@@ -59,9 +59,7 @@ describe('createDevice tests', () => {
         // @ts-ignore
         await handler(event);
 
-        expect(spyDeleteDevice).toHaveBeenCalledTimes(1);
-
         const expectedDeleteDeviceInput: T22DeleteDeviceInput = { id: 'deleteMe' };
-        expect(spyDeleteDevice).toHaveBeenCalledWith(dynamoDb, expectedDeleteDeviceInput);
+        testCallingOnceWithParameters(spyDeleteDevice, [dynamoDb, expectedDeleteDeviceInput]);
     });
 });
