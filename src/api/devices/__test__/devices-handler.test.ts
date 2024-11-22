@@ -1,4 +1,9 @@
-import { MutationT22CreateDeviceArgs, T22CreateDeviceInput } from '@mancho-school-t22/graphql-types';
+import {
+    MutationT22CreateDeviceArgs,
+    MutationT22DeleteDeviceArgs,
+    T22CreateDeviceInput,
+    T22DeleteDeviceInput,
+} from '@mancho-school-t22/graphql-types';
 import { handler } from '../devices-handler';
 import { AppSyncEvent } from '../../common/appsync-event-types';
 import * as createDevice from '../create-device';
@@ -38,11 +43,10 @@ describe('createDevice tests', () => {
         expect(mockCreateDevice).toHaveBeenCalledWith(dynamoDb, expectedCreateDeviceInput);
     });
 
-    it('should call createDevice() with parameter from event', async () => {
-        const deleteDeviceInput = { delete: true };
-        const event: AppSyncEvent = {
+    it('should call deleteDevice() with parameter from event', async () => {
+        const event: AppSyncEvent<MutationT22DeleteDeviceArgs> = {
             arguments: {
-                input: deleteDeviceInput,
+                input: { id: 'deleteMe' },
             },
             info: {
                 fieldName: 'deleteDevice',
@@ -53,6 +57,8 @@ describe('createDevice tests', () => {
         await handler(event);
 
         expect(mockDeleteDevice).toHaveBeenCalledTimes(1);
-        expect(mockDeleteDevice).toHaveBeenCalledWith(deleteDeviceInput);
+
+        const expectedDeleteDeviceInput: T22DeleteDeviceInput = { id: 'deleteMe' };
+        expect(mockDeleteDevice).toHaveBeenCalledWith(expectedDeleteDeviceInput);
     });
 });
