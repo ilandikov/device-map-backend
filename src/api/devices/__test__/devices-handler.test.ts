@@ -10,12 +10,12 @@ import * as createDevice from '../create-device';
 import * as deleteDevice from '../delete-device';
 import { dynamoDb } from '../../clients/dynamo-db';
 
-const mockCreateDevice = jest.spyOn(createDevice, 'default').mockImplementation();
-const mockDeleteDevice = jest.spyOn(deleteDevice, 'default').mockImplementation();
+const spyCreateDevice = jest.spyOn(createDevice, 'default').mockImplementation();
+const spyDeleteDevice = jest.spyOn(deleteDevice, 'default').mockImplementation();
 
-function testMockCalledOnceWithParameters(expectedCreateDeviceInput: T22CreateDeviceInput) {
-    expect(mockCreateDevice).toHaveBeenCalledTimes(1);
-    expect(mockCreateDevice).toHaveBeenCalledWith(dynamoDb, expectedCreateDeviceInput);
+function testCallingOnceWithParameters(spy: jest.SpyInstance, expectedCreateDeviceInput: T22CreateDeviceInput) {
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy).toHaveBeenCalledWith(dynamoDb, expectedCreateDeviceInput);
 }
 
 describe('createDevice tests', () => {
@@ -43,8 +43,7 @@ describe('createDevice tests', () => {
         await handler(event);
 
         const expectedCreateDeviceInput: T22CreateDeviceInput = { location: { lat: 1, lon: 2 } };
-
-        testMockCalledOnceWithParameters(expectedCreateDeviceInput);
+        testCallingOnceWithParameters(spyCreateDevice, expectedCreateDeviceInput);
     });
 
     it('should call deleteDevice() with parameter from event', async () => {
@@ -60,9 +59,9 @@ describe('createDevice tests', () => {
         // @ts-ignore
         await handler(event);
 
-        expect(mockDeleteDevice).toHaveBeenCalledTimes(1);
+        expect(spyDeleteDevice).toHaveBeenCalledTimes(1);
 
         const expectedDeleteDeviceInput: T22DeleteDeviceInput = { id: 'deleteMe' };
-        expect(mockDeleteDevice).toHaveBeenCalledWith(dynamoDb, expectedDeleteDeviceInput);
+        expect(spyDeleteDevice).toHaveBeenCalledWith(dynamoDb, expectedDeleteDeviceInput);
     });
 });
