@@ -26,5 +26,9 @@ export const dynamoDb: DBClient = {
             .put({ TableName: `${DEVICES_TABLE_NAME}`, Item: device })
             .promise()
             .then(),
-    deleteDevice: () => Promise.reject({}),
+    deleteDevice: (id) =>
+        new DocumentClient()
+            .delete({ TableName: `${DEVICES_TABLE_NAME}`, Key: { id } })
+            .promise()
+            .then(),
 };
