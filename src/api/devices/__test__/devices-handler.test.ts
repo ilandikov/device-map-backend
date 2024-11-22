@@ -1,12 +1,22 @@
+import {
+    MutationT22CreateDeviceArgs,
+    MutationT22DeleteDeviceArgs,
+    T22CreateDeviceInput,
+    T22DeleteDeviceInput,
+} from '@mancho-school-t22/graphql-types';
 import { handler } from '../devices-handler';
 import { AppSyncEvent } from '../../common/appsync-event-types';
-import { DeleteDeviceInput } from '../devices-types';
 import * as createDevice from '../create-device';
 import * as deleteDevice from '../delete-device';
-import { DevicesGQL } from '../../../../graphql';
+import { dynamoDb } from '../../clients/dynamo-db';
 
-const mockCreateDevice = jest.spyOn(createDevice, 'default').mockImplementation();
-const mockDeleteDevice = jest.spyOn(deleteDevice, 'default').mockImplementation();
+const spyCreateDevice = jest.spyOn(createDevice, 'default').mockImplementation();
+const spyDeleteDevice = jest.spyOn(deleteDevice, 'default').mockImplementation();
+
+function testCallingOnceWithParameters(spy: jest.SpyInstance, parameters: any[]) {
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy).toHaveBeenCalledWith(...parameters);
+}
 
 describe('createDevice tests', () => {
     it('should throw error for an unsupported field name', async () => {
@@ -18,62 +28,38 @@ describe('createDevice tests', () => {
         };
 
         // @ts-ignore
-        await expect(() => handler(event)).rejects.toThrow('Unsupported action.');
+        await expect(handler(event)).rejects.toThrow('Unsupported action.');
     });
 
     it('should call createDevice() with parameter from event', async () => {
-        const createDeviceInput: DevicesGQL.CreateDeviceInput = {
-            deviceType: 'Terminal',
-            location: {
-                lat: 1,
-                lon: 2,
-            },
-            userLocation: {
-                lat: 3,
-                lon: 4,
-            },
-        };
-        const event: AppSyncEvent = {
-            arguments: {
-                input: createDeviceInput,
-            },
+        const event: AppSyncEvent<MutationT22CreateDeviceArgs> = {
+            arguments: { input: { location: { lat: 1, lon: 2 } } },
             info: {
-                fieldName: 'createDevice',
+                fieldName: 'T22CreateDevice',
             },
         };
 
         // @ts-ignore
         await handler(event);
 
-        expect(mockCreateDevice).toHaveBeenCalledTimes(1);
-        expect(mockCreateDevice).toHaveBeenCalledWith({
-            deviceType: 'Terminal',
-            location: {
-                lat: 1,
-                lon: 2,
-            },
-            userLocation: {
-                lat: 3,
-                lon: 4,
-            },
-        });
+        const expectedCreateDeviceInput: T22CreateDeviceInput = { location: { lat: 1, lon: 2 } };
+        testCallingOnceWithParameters(spyCreateDevice, [dynamoDb, expectedCreateDeviceInput]);
     });
 
-    it('should call createDevice() with parameter from event', async () => {
-        const deleteDeviceInput: DeleteDeviceInput = { delete: true };
-        const event: AppSyncEvent = {
+    it('should call deleteDevice() with parameter from event', async () => {
+        const event: AppSyncEvent<MutationT22DeleteDeviceArgs> = {
             arguments: {
-                input: deleteDeviceInput,
+                input: { id: 'deleteMe' },
             },
             info: {
-                fieldName: 'deleteDevice',
+                fieldName: 'T22DeleteDevice',
             },
         };
 
         // @ts-ignore
         await handler(event);
 
-        expect(mockDeleteDevice).toHaveBeenCalledTimes(1);
-        expect(mockDeleteDevice).toHaveBeenCalledWith(deleteDeviceInput);
+        const expectedDeleteDeviceInput: T22DeleteDeviceInput = { id: 'deleteMe' };
+        testCallingOnceWithParameters(spyDeleteDevice, [dynamoDb, expectedDeleteDeviceInput]);
     });
 });

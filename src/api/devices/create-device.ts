@@ -1,28 +1,17 @@
-import { DynamoDB } from 'aws-sdk';
-import { validateEnvironmentVariables } from '@mancho.devs/validations';
 import { v4 } from 'uuid';
-import { DevicesGQL } from '../../../graphql';
+import { T22CreateDeviceInput, T22CreateDeviceResponse, T22Device } from '@mancho-school-t22/graphql-types';
+import { DBClient } from '../clients/dynamo-db';
 
-validateEnvironmentVariables(['DEVICES_TABLE_NAME']);
-const { DEVICES_TABLE_NAME } = process.env;
-
-export default async function createDevice(device: DevicesGQL.CreateDeviceInput) {
-    const id = v4();
-    const params: DynamoDB.DocumentClient.PutItemInput = {
-        TableName: `${DEVICES_TABLE_NAME}`,
-        Item: { ...device, id },
+export default async function createDevice(
+    dbClient: DBClient,
+    createDeviceInput: T22CreateDeviceInput,
+): Promise<T22CreateDeviceResponse> {
+    const newDevice: T22Device = {
+        id: v4(),
+        ...createDeviceInput,
     };
 
-    try {
-        const table = new DynamoDB.DocumentClient();
-        await table.put(params).promise();
-        return await table
-            .get({
-                TableName: `${DEVICES_TABLE_NAME}`,
-                Key: { id },
-            })
-            .promise();
-    } catch (err: any) {
-        throw new Error(err.message);
-    }
+    await dbClient.createDevice(newDevice);
+
+    return { device: newDevice };
 }

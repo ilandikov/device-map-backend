@@ -1,78 +1,36 @@
-import AWSMock from 'aws-sdk-mock';
-import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 import createDevice from '../create-device';
-import { DevicesGQL } from '../../../../graphql';
+import { rejectingClient, resolvingClient } from '../__mocks__/dynamo-db';
 
-const testUUID = '097db828-1b33-4ba0-847e-547d53dadb58';
+jest.mock('uuid', () => ({
+    v4: () => 'mocked id from uuid.v4()',
+}));
 
-jest.mock('uuid', () => {
-    return {
-        v4: () => testUUID,
-    };
-});
-
-describe('createDevice tests', () => {
-    let lastStoredItem: DocumentClient.AttributeMap | null = null;
-    beforeAll(() => {
-        AWSMock.mock('DynamoDB.DocumentClient', 'put', (params: DocumentClient.PutItemInput, callback) => {
-            lastStoredItem = params.Item;
-            callback(null, { message: 'put', params });
-        });
-
-        AWSMock.mock('DynamoDB.DocumentClient', 'get', (params: DocumentClient.GetItemInput, callback) => {
-            if (lastStoredItem === null) {
-                callback(new Error('item was not stored'));
-                return;
-            }
-
-            const output: DocumentClient.GetItemOutput = {
-                Item: lastStoredItem,
-            };
-            callback(null, { message: 'get', params, output });
-        });
-    });
-
-    afterAll(() => {
-        AWSMock.restore('DynamoDB.DocumentClient');
-    });
-
-    it('should call put with correct table name and item parameter', async () => {
-        const createDeviceInput: DevicesGQL.CreateDeviceInput = {
-            deviceType: 'Terminal',
-            location: {
-                lat: 1,
-                lon: 2,
-            },
-            userLocation: {
-                lat: 3,
-                lon: 4,
-            },
+describe('create device tests', () => {
+    it('should return the created device', async () => {
+        const deviceInput = {
+            location: { lat: 1.864, lon: 9.731 },
         };
 
-        const result = await createDevice(createDeviceInput);
+        const returnedDevice = await createDevice(resolvingClient, deviceInput);
 
-        expect(result).toEqual({
-            message: 'get',
-            params: {
-                TableName: 'betaT22FinikMapsDevicesTableName',
-                Key: {
-                    id: testUUID,
-                },
-            },
-            output: {
-                Item: {
-                    id: testUUID,
-                    deviceType: 'Terminal',
-                    location: {
-                        lat: 1,
-                        lon: 2,
-                    },
-                    userLocation: {
-                        lat: 3,
-                        lon: 4,
-                    },
+        expect(returnedDevice).toEqual({
+            device: {
+                id: 'mocked id from uuid.v4()',
+                location: {
+                    lat: 1.864,
+                    lon: 9.731,
                 },
             },
         });
+    });
+
+    it('should throw error', async () => {
+        const deviceInput = {
+            location: { lat: 0, lon: 0 },
+        };
+
+        const createDeviceCall = async () => await createDevice(rejectingClient, deviceInput);
+
+        await expect(createDeviceCall).rejects.toThrow('Could not write in DB');
     });
 });

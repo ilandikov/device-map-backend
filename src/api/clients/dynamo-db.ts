@@ -1,0 +1,34 @@
+import { T22Device, T22ListDevicesResponse } from '@mancho-school-t22/graphql-types';
+import { validateEnvironmentVariables } from '@mancho.devs/validations';
+import { DocumentClient } from 'aws-sdk/clients/dynamodb';
+
+export interface DBClient {
+    listDevices: () => Promise<T22ListDevicesResponse>;
+    createDevice: (device: T22Device) => Promise<null>;
+    deleteDevice: (id: string) => Promise<null>;
+}
+
+validateEnvironmentVariables(['DEVICES_TABLE_NAME']);
+
+const { DEVICES_TABLE_NAME } = process.env;
+
+export const dynamoDb: DBClient = {
+    listDevices: () =>
+        new DocumentClient()
+            .scan({ TableName: `${DEVICES_TABLE_NAME}` })
+            .promise()
+            .then((output) => ({
+                devices: (output.Items || []) as T22Device[],
+                count: output.Count || 0,
+            })),
+    createDevice: (device) =>
+        new DocumentClient()
+            .put({ TableName: `${DEVICES_TABLE_NAME}`, Item: device })
+            .promise()
+            .then(),
+    deleteDevice: (id) =>
+        new DocumentClient()
+            .delete({ TableName: `${DEVICES_TABLE_NAME}`, Key: { id } })
+            .promise()
+            .then(),
+};
