@@ -2,6 +2,8 @@
 
 /* Local dependencies */
 
-export default async function deleteDevice(input: any) {
+import { DBClient } from '../clients/dynamo-db';
+
+export default async function deleteDevice(_dbClient: DBClient, input: any) {
     throw new Error('Not implemented. Received input: ' + JSON.stringify(input));
 }

@@ -59,6 +59,6 @@ describe('createDevice tests', () => {
         expect(mockDeleteDevice).toHaveBeenCalledTimes(1);
 
         const expectedDeleteDeviceInput: T22DeleteDeviceInput = { id: 'deleteMe' };
-        expect(mockDeleteDevice).toHaveBeenCalledWith(expectedDeleteDeviceInput);
+        expect(mockDeleteDevice).toHaveBeenCalledWith(dynamoDb, expectedDeleteDeviceInput);
     });
 });
