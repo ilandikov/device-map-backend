@@ -18,7 +18,7 @@ function testCallingOnceWithParameters(spy: jest.SpyInstance, parameters: any[])
     expect(spy).toHaveBeenCalledWith(...parameters);
 }
 
-describe('createDevice tests', () => {
+describe('devices handler tests', () => {
     it('should throw error for an unsupported field name', async () => {
         const event: AppSyncEvent = {
             arguments: {},
