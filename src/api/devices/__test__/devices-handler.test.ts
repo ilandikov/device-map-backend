@@ -6,10 +6,12 @@ import {
 } from '@mancho-school-t22/graphql-types';
 import { handler } from '../devices-handler';
 import { AppSyncEvent } from '../../common/appsync-event-types';
+import * as listDevices from '../list-devices';
 import * as createDevice from '../create-device';
 import * as deleteDevice from '../delete-device';
 import { dynamoDb } from '../../clients/dynamo-db';
 
+const spyListDevices = jest.spyOn(listDevices, 'default').mockImplementation();
 const spyCreateDevice = jest.spyOn(createDevice, 'default').mockImplementation();
 const spyDeleteDevice = jest.spyOn(deleteDevice, 'default').mockImplementation();
 
@@ -18,7 +20,7 @@ function testCallingOnceWithParameters(spy: jest.SpyInstance, parameters: any[])
     expect(spy).toHaveBeenCalledWith(...parameters);
 }
 
-describe('createDevice tests', () => {
+describe('devices handler tests', () => {
     it('should throw error for an unsupported field name', async () => {
         const event: AppSyncEvent = {
             arguments: {},
@@ -29,6 +31,20 @@ describe('createDevice tests', () => {
 
         // @ts-ignore
         await expect(handler(event)).rejects.toThrow('Unsupported action.');
+    });
+
+    it('should call listDevices()', async () => {
+        const event: AppSyncEvent = {
+            arguments: { input: {} },
+            info: {
+                fieldName: 'T22ListDevices',
+            },
+        };
+
+        // @ts-ignore
+        await handler(event);
+
+        testCallingOnceWithParameters(spyListDevices, [dynamoDb]);
     });
 
     it('should call createDevice() with parameter from event', async () => {

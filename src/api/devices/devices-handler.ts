@@ -4,7 +4,7 @@ import { chainHandlers, defaultHandler } from '../middlewares';
 import { dynamoDb } from '../clients/dynamo-db';
 import createDevice from './create-device';
 import deleteDevice from './delete-device';
-import { listDevices } from './list-devices';
+import listDevices from './list-devices';
 
 export const handler = chainHandlers(defaultHandler, async (event: AppSyncEvent) => {
     const { info, arguments: args } = event;
