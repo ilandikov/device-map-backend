@@ -10,6 +10,12 @@ export const createDeviceQuery = `mutation ($input: T22CreateDeviceInput!) {
     }
 }`;
 
+export const deleteDeviceMutation = `mutation ($input: T22DeleteDeviceInput!) {
+    T22DeleteDevice(input: $input) {
+        id
+    }
+}`;
+
 export const listDevicesRequest = {
     query: `
 query {
