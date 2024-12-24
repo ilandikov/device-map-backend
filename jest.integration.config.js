@@ -1,6 +1,6 @@
 module.exports = {
     ...require('./jest.config'),
     testMatch: ['<rootDir>/integration-test/**/*.test.ts'],
-    runInBand: true,
+    maxWorkers: 1,
     testTimeout: 60000,
 };
