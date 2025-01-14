@@ -42,6 +42,12 @@ exports[`schema tests should verify types 1`] = `
       {
         "name": "location",
       },
+      {
+        "name": "createdDate",
+      },
+      {
+        "name": "creatorID",
+      },
     ],
     "name": "T22Device",
   },
