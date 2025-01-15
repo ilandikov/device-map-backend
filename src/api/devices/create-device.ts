@@ -9,11 +9,15 @@ export default async function createDevice(
     const newDevice: T22Device = {
         id: v4(),
         createdDate: Date.now(),
-        creatorID: 'user id from the event',
+        creatorID: getCreatorID(),
         ...createDeviceInput,
     };
 
     await dbClient.createDevice(newDevice);
 
     return { device: newDevice };
+}
+
+function getCreatorID() {
+    return 'user id from the event';
 }
