@@ -10,6 +10,7 @@ import * as listDevices from '../list-devices';
 import * as createDevice from '../create-device';
 import * as deleteDevice from '../delete-device';
 import { dynamoDb } from '../../clients/dynamo-db';
+import { testIdentity } from './testHelpers';
 
 const spyListDevices = jest.spyOn(listDevices, 'default').mockImplementation();
 const spyCreateDevice = jest.spyOn(createDevice, 'default').mockImplementation();
@@ -53,13 +54,14 @@ describe('devices handler tests', () => {
             info: {
                 fieldName: 'T22CreateDevice',
             },
+            identity: testIdentity,
         };
 
         // @ts-ignore
         await handler(event);
 
         const expectedCreateDeviceInput: T22CreateDeviceInput = { location: { lat: 1, lon: 2 } };
-        testCallingOnceWithParameters(spyCreateDevice, [dynamoDb, expectedCreateDeviceInput]);
+        testCallingOnceWithParameters(spyCreateDevice, [dynamoDb, expectedCreateDeviceInput, testIdentity]);
     });
 
     it('should call deleteDevice() with parameter from event', async () => {
