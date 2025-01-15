@@ -14,7 +14,7 @@ describe('create device tests', () => {
             location: { lat: 1.864, lon: 9.731 },
         };
 
-        const returnedDevice = await createDevice(resolvingClient, deviceInput);
+        const returnedDevice = await createDevice(resolvingClient, deviceInput, testIdentity);
 
         expect(returnedDevice).toEqual({
             device: {
@@ -34,7 +34,7 @@ describe('create device tests', () => {
             location: { lat: 0, lon: 0 },
         };
 
-        const createDeviceCall = async () => await createDevice(rejectingClient, deviceInput);
+        const createDeviceCall = async () => await createDevice(rejectingClient, deviceInput, testIdentity);
 
         await expect(createDeviceCall).rejects.toThrow('Could not write in DB');
     });

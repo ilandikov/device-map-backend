@@ -6,7 +6,7 @@ import { DBClient } from '../clients/dynamo-db';
 export default async function createDevice(
     dbClient: DBClient,
     createDeviceInput: T22CreateDeviceInput,
-    identity: AppSyncIdentity = {} as any,
+    identity: AppSyncIdentity,
 ): Promise<T22CreateDeviceResponse> {
     const newDevice: T22Device = {
         id: v4(),
