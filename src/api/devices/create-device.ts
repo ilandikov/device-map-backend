@@ -1,5 +1,6 @@
 import { v4 } from 'uuid';
 import { T22CreateDeviceInput, T22CreateDeviceResponse, T22Device } from '@mancho-school-t22/graphql-types';
+import { AppSyncIdentity } from 'aws-lambda';
 import { DBClient } from '../clients/dynamo-db';
 
 export default async function createDevice(
@@ -18,6 +19,6 @@ export default async function createDevice(
     return { device: newDevice };
 }
 
-export function getCreatorID() {
+export function getCreatorID(_identity?: AppSyncIdentity): string {
     return 'user id from the event';
 }
