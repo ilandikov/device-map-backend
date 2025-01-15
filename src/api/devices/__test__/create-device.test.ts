@@ -45,6 +45,15 @@ describe('getUserId() tests', () => {
         expect(() => getCreatorID()).toThrow(new Error('Error! Identity object is missing'));
     });
 
+    it('should throw error for a non IAM identity', () => {
+        const identityWithoutSub = { ...testIdentity } as any;
+        delete identityWithoutSub['cognitoIdentityAuthProvider'];
+
+        expect(() => getCreatorID(identityWithoutSub)).toThrow(
+            new Error('Error! cognitoIdentityAuthProvider field is missing the sub field!'),
+        );
+    });
+
     it('should provide user id from the event', () => {
         const userID = getCreatorID(testIdentity);
         expect(userID).toEqual('user id from the event');

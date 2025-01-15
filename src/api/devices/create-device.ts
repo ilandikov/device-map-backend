@@ -25,5 +25,9 @@ export function getCreatorID(identity?: AppSyncIdentity): string {
         throw new Error('Error! Identity object is missing');
     }
 
+    if (!('cognitoIdentityAuthProvider' in identity)) {
+        throw new Error('Error! cognitoIdentityAuthProvider field is missing the sub field!');
+    }
+
     return 'user id from the event';
 }
