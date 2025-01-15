@@ -8,6 +8,7 @@ export default async function createDevice(
 ): Promise<T22CreateDeviceResponse> {
     const newDevice: T22Device = {
         id: v4(),
+        createdDate: Date.now(),
         ...createDeviceInput,
     };
 
