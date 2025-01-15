@@ -1,17 +1,26 @@
-import createDevice from '../create-device';
+import createDevice, { getCreatorID } from '../create-device';
 import { rejectingClient, resolvingClient } from '../__mocks__/dynamo-db';
+import { testIdentity } from './testHelpers';
 
 jest.mock('uuid', () => ({
     v4: () => 'mocked id from uuid.v4()',
 }));
 
 describe('create device tests', () => {
+    beforeAll(() => {
+        jest.useFakeTimers().setSystemTime(new Date(1577836800000));
+    });
+
+    afterAll(() => {
+        jest.useRealTimers();
+    });
+
     it('should return the created device', async () => {
         const deviceInput = {
             location: { lat: 1.864, lon: 9.731 },
         };
 
-        const returnedDevice = await createDevice(resolvingClient, deviceInput);
+        const returnedDevice = await createDevice(resolvingClient, deviceInput, testIdentity);
 
         expect(returnedDevice).toEqual({
             device: {
@@ -20,6 +29,8 @@ describe('create device tests', () => {
                     lat: 1.864,
                     lon: 9.731,
                 },
+                createdDate: 1577836800000,
+                creatorID: 'd63b43e5-b1d7-4574-b612-bb692135b820',
             },
         });
     });
@@ -29,8 +40,36 @@ describe('create device tests', () => {
             location: { lat: 0, lon: 0 },
         };
 
-        const createDeviceCall = async () => await createDevice(rejectingClient, deviceInput);
+        const createDeviceCall = async () => await createDevice(rejectingClient, deviceInput, testIdentity);
 
         await expect(createDeviceCall).rejects.toThrow('Could not write in DB');
+    });
+});
+
+describe('getUserId() tests', () => {
+    it('should throw error when the subscription is undefined', () => {
+        expect(() => getCreatorID()).toThrow(new Error('Error! Identity object is missing'));
+    });
+
+    it('should throw error for a non IAM identity', () => {
+        const identityWithoutSub = { ...testIdentity } as any;
+        delete identityWithoutSub['cognitoIdentityAuthProvider'];
+
+        expect(() => getCreatorID(identityWithoutSub)).toThrow(
+            new Error('Error! cognitoIdentityAuthProvider field is missing the sub field!'),
+        );
+    });
+
+    it('should throw error when UUID is missing', () => {
+        const authProviderWithoutUUID = { ...testIdentity, cognitoIdentityAuthProvider: 'no uuid here' } as any;
+
+        expect(() => getCreatorID(authProviderWithoutUUID)).toThrow(
+            new Error('Error! UUID not found in cognitoIdentityAuthProvider field!'),
+        );
+    });
+
+    it('should provide user id from the event', () => {
+        const userID = getCreatorID(testIdentity);
+        expect(userID).toEqual('d63b43e5-b1d7-4574-b612-bb692135b820');
     });
 });

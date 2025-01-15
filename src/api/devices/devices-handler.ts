@@ -11,7 +11,7 @@ export const handler = chainHandlers(defaultHandler, async (event: AppSyncEvent)
 
     switch (info.fieldName) {
         case 'T22CreateDevice':
-            return await createDevice(dynamoDb, args.input);
+            return await createDevice(dynamoDb, args.input, event.identity);
         case 'T22DeleteDevice':
             return await deleteDevice(dynamoDb, args.input);
         case 'T22ListDevices':
