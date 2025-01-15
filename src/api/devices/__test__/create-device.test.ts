@@ -23,6 +23,7 @@ describe('create device tests', () => {
                     lon: 9.731,
                 },
                 createdDate: 1577836800000,
+                creatorID: 'user id from the event',
             },
         });
     });

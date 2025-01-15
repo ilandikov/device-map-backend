@@ -9,6 +9,7 @@ export default async function createDevice(
     const newDevice: T22Device = {
         id: v4(),
         createdDate: Date.now(),
+        creatorID: 'user id from the event',
         ...createDeviceInput,
     };
 
