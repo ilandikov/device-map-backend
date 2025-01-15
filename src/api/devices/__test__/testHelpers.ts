@@ -1,4 +1,6 @@
-export const testIdentity = {
+import { AppSyncIdentityCognito, AppSyncIdentityIAM } from 'aws-lambda';
+
+export const testIdentity: AppSyncIdentityCognito | AppSyncIdentityIAM = {
     accountId: '996818757183',
     cognitoIdentityAuthProvider:
         '"cognito-idp.us-west-2.amazonaws.com/us-west-2_Vks7GkhlO","cognito-idp.us-west-2.amazonaws.com/us-west-2_Vks7GkhlO:CognitoSignIn:d63b43e5-b1d7-4574-b612-bb692135b820"',
