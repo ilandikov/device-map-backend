@@ -10,7 +10,7 @@ export default async function createDevice(
     const newDevice: T22Device = {
         id: v4(),
         createdDate: Date.now(),
-        creatorID: getCreatorID(),
+        creatorID: getCreatorID({} as any),
         ...createDeviceInput,
     };
 
@@ -20,5 +20,9 @@ export default async function createDevice(
 }
 
 export function getCreatorID(_identity?: AppSyncIdentity): string {
+    if (!_identity) {
+        throw new Error('Error! Identity object is missing');
+    }
+
     return 'user id from the event';
 }

@@ -52,7 +52,7 @@ describe('getUserId() tests', () => {
         username: 'AROA6QFYHEY74OZKSOP5O:CognitoIdentityCredentials',
     };
 
-    it.failing('should throw error when the subscription is undefined', () => {
+    it('should throw error when the subscription is undefined', () => {
         expect(() => getCreatorID()).toThrow();
     });
 
