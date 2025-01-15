@@ -1,4 +1,4 @@
-export const createDeviceQuery = `mutation ($input: T22CreateDeviceInput!) {
+export const createDeviceMutation = `mutation ($input: T22CreateDeviceInput!) {
     T22CreateDevice(input: $input) {
         device {
             id

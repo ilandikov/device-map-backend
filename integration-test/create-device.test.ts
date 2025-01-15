@@ -1,4 +1,4 @@
-import { createDeviceQuery, listDevicesOnlyCountRequest } from './query';
+import { createDeviceMutation, listDevicesOnlyCountRequest } from './query';
 import { sendAppSyncRequestAsAnonymous, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 
 async function countAllDevicesInDB(): Promise<number> {
@@ -15,7 +15,7 @@ describe('create device - integration', () => {
         const storedDevicesBeforeCreation = await countAllDevicesInDB();
 
         const response = await sendAppSyncRequestAsTestUser({
-            query: createDeviceQuery,
+            query: createDeviceMutation,
             variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
         });
 
@@ -30,7 +30,7 @@ describe('create device - integration', () => {
 
     it('should reject a request from unauthorised user', async () => {
         const response = await sendAppSyncRequestAsAnonymous({
-            query: createDeviceQuery,
+            query: createDeviceMutation,
             variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
         });
 
