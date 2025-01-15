@@ -52,6 +52,10 @@ describe('getUserId() tests', () => {
         username: 'AROA6QFYHEY74OZKSOP5O:CognitoIdentityCredentials',
     };
 
+    it.failing('should throw error when the subscription is undefined', () => {
+        expect(() => getCreatorID()).toThrow();
+    });
+
     it('should provide user id from the event', () => {
         const userID = getCreatorID(testIdentity);
         expect(userID).toEqual('user id from the event');
