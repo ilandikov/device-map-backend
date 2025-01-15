@@ -6,6 +6,8 @@ export const createDeviceQuery = `mutation ($input: T22CreateDeviceInput!) {
                 lat
                 lon
             }
+            createdDate
+            creatorID
         }
     }
 }`;

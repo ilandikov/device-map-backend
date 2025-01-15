@@ -10,6 +10,8 @@ async function countAllDevicesInDB(): Promise<number> {
 
 describe('create device - integration', () => {
     it('should create a new device for authorised user', async () => {
+        const testStartTime = Date.now();
+
         const storedDevicesBeforeCreation = await countAllDevicesInDB();
 
         const response = await sendAppSyncRequestAsTestUser({
@@ -19,6 +21,8 @@ describe('create device - integration', () => {
 
         expect(response.data.T22CreateDevice.device.id).toBeTruthy();
         expect(response.data.T22CreateDevice.device.location).toEqual({ lat: 12.65432, lon: 8.860304 });
+        expect(response.data.T22CreateDevice.device.creatorID).toEqual('6c79b870-dda5-4fbf-95c8-51b900a39f28');
+        expect(response.data.T22CreateDevice.device.createdDate).toBeGreaterThan(testStartTime);
 
         const storedDevicesAfterCreation = await countAllDevicesInDB();
         expect(storedDevicesAfterCreation).toEqual(storedDevicesBeforeCreation + 1);
