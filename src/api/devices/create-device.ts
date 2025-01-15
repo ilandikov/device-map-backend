@@ -41,5 +41,5 @@ function getUserIdFromCognitoIdentityAuthProvider(_cognitoIdentityAuthProvider: 
         throw new Error('Error! UUID not found in cognitoIdentityAuthProvider field!');
     }
 
-    return 'user id from the event';
+    return match[0];
 }

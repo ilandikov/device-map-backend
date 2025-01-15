@@ -24,7 +24,7 @@ describe('create device tests', () => {
                     lon: 9.731,
                 },
                 createdDate: 1577836800000,
-                creatorID: 'user id from the event',
+                creatorID: 'd63b43e5-b1d7-4574-b612-bb692135b820',
             },
         });
     });
@@ -64,6 +64,6 @@ describe('getUserId() tests', () => {
 
     it('should provide user id from the event', () => {
         const userID = getCreatorID(testIdentity);
-        expect(userID).toEqual('user id from the event');
+        expect(userID).toEqual('d63b43e5-b1d7-4574-b612-bb692135b820');
     });
 });
