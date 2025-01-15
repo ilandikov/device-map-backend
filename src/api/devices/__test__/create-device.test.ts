@@ -42,7 +42,7 @@ describe('create device tests', () => {
 
 describe('getUserId() tests', () => {
     it('should throw error when the subscription is undefined', () => {
-        expect(() => getCreatorID()).toThrow();
+        expect(() => getCreatorID()).toThrow(new Error('Error! Identity object is missing'));
     });
 
     it('should provide user id from the event', () => {
