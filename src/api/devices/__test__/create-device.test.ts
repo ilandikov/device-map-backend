@@ -1,4 +1,4 @@
-import createDevice from '../create-device';
+import createDevice, { getCreatorID } from '../create-device';
 import { rejectingClient, resolvingClient } from '../__mocks__/dynamo-db';
 
 jest.mock('uuid', () => ({
@@ -36,5 +36,12 @@ describe('create device tests', () => {
         const createDeviceCall = async () => await createDevice(rejectingClient, deviceInput);
 
         await expect(createDeviceCall).rejects.toThrow('Could not write in DB');
+    });
+});
+
+describe('getUserId() tests', () => {
+    it('should provide user id from the event', () => {
+        const userID = getCreatorID();
+        expect(userID).toEqual('user id from the event');
     });
 });

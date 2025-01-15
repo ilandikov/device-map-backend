@@ -18,6 +18,6 @@ export default async function createDevice(
     return { device: newDevice };
 }
 
-function getCreatorID() {
+export function getCreatorID() {
     return 'user id from the event';
 }
