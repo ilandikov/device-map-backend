@@ -54,6 +54,14 @@ describe('getUserId() tests', () => {
         );
     });
 
+    it('should throw error when UUID is missing', () => {
+        const authProviderWithoutUUID = { ...testIdentity, cognitoIdentityAuthProvider: 'no uuid here' } as any;
+
+        expect(() => getCreatorID(authProviderWithoutUUID)).toThrow(
+            new Error('Error! UUID not found in cognitoIdentityAuthProvider field!'),
+        );
+    });
+
     it('should provide user id from the event', () => {
         const userID = getCreatorID(testIdentity);
         expect(userID).toEqual('user id from the event');

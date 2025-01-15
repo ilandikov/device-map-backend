@@ -33,5 +33,13 @@ export function getCreatorID(identity?: AppSyncIdentity): string {
 }
 
 function getUserIdFromCognitoIdentityAuthProvider(_cognitoIdentityAuthProvider: string) {
+    const hexChar = '[a-fA-F\\d]';
+    const uuidRegex = new RegExp(`${hexChar}{8}-${hexChar}{4}-${hexChar}{4}-${hexChar}{4}-${hexChar}{12}`);
+    const match = _cognitoIdentityAuthProvider.match(uuidRegex);
+
+    if (!match) {
+        throw new Error('Error! UUID not found in cognitoIdentityAuthProvider field!');
+    }
+
     return 'user id from the event';
 }
