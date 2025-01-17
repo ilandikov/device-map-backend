@@ -1,4 +1,4 @@
-import { createDeviceQuery, listDevicesOnlyCountRequest } from './query';
+import { createDeviceMutation, listDevicesOnlyCountRequest } from './query';
 import { sendAppSyncRequestAsAnonymous, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 
 async function countAllDevicesInDB(): Promise<number> {
@@ -10,15 +10,19 @@ async function countAllDevicesInDB(): Promise<number> {
 
 describe('create device - integration', () => {
     it('should create a new device for authorised user', async () => {
+        const testStartTime = Date.now();
+
         const storedDevicesBeforeCreation = await countAllDevicesInDB();
 
         const response = await sendAppSyncRequestAsTestUser({
-            query: createDeviceQuery,
+            query: createDeviceMutation,
             variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
         });
 
         expect(response.data.T22CreateDevice.device.id).toBeTruthy();
         expect(response.data.T22CreateDevice.device.location).toEqual({ lat: 12.65432, lon: 8.860304 });
+        expect(response.data.T22CreateDevice.device.creatorID).toEqual('6c79b870-dda5-4fbf-95c8-51b900a39f28');
+        expect(response.data.T22CreateDevice.device.createdDate).toBeGreaterThan(testStartTime);
 
         const storedDevicesAfterCreation = await countAllDevicesInDB();
         expect(storedDevicesAfterCreation).toEqual(storedDevicesBeforeCreation + 1);
@@ -26,7 +30,7 @@ describe('create device - integration', () => {
 
     it('should reject a request from unauthorised user', async () => {
         const response = await sendAppSyncRequestAsAnonymous({
-            query: createDeviceQuery,
+            query: createDeviceMutation,
             variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
         });
 
