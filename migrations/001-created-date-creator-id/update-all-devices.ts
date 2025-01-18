@@ -1,9 +1,9 @@
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 import { updateOneDevice } from './update-one-device';
-import { devicesTable, documentClient } from './common';
+import { dateProvider, devicesTable, documentClient } from './common';
 
 export async function updateAllDevices(): Promise<void> {
-    const createdDate = new Date();
+    const createdDate = dateProvider();
     const creatorID = '6c79b870-dda5-4fbf-95c8-51b900a39f28';
 
     try {
