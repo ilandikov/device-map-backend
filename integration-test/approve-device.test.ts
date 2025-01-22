@@ -1,9 +1,9 @@
-import { approveDeviceMutation, createDeviceMutation } from './query';
+import { approveDeviceMutation, createDeviceMutation, deleteDeviceMutation } from './query';
 import { sendAppSyncRequestAsAnonymous, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 
 describe('approve device - integration', () => {
     it('should approve a new device for authorised user', async () => {
-        // const testStartTime = Date.now();
+        const testStartTime = Date.now();
 
         const createDeviceResponse = await sendAppSyncRequestAsTestUser({
             query: createDeviceMutation,
@@ -18,27 +18,16 @@ describe('approve device - integration', () => {
             variables: { input: { id: createdDeviceId } },
         });
 
-        expect(approveDeviceResponse).toEqual({
-            data: null,
-            errors: [
-                {
-                    path: ['T22ApproveDevice', 'id'],
-                    locations: null,
-                    message:
-                        "Cannot return null for non-nullable type: 'ID' within parent 'T22ApproveDeviceResponse' (/T22ApproveDevice/id)",
-                },
-            ],
-        });
-        // expect(approveDeviceResponse.data.T22ApproveDevice.id).toEqual(createdDeviceId);
-        // expect(approveDeviceResponse.data.T22ApproveDevice.lastUpdate).toBeGreaterThan(testStartTime);
+        expect(approveDeviceResponse.data.T22ApproveDevice.id).toEqual(createdDeviceId);
+        expect(approveDeviceResponse.data.T22ApproveDevice.lastUpdate).toBeGreaterThan(testStartTime);
 
-        // const deleteDeviceResponse = await sendAppSyncRequestAsTestUser({
-        //     query: deleteDeviceMutation,
-        //     variables: { input: { id: createdDeviceId } },
-        // });
-        //
-        // expect(deleteDeviceResponse.data.T22DeleteDevice).toBeTruthy();
-        // expect(deleteDeviceResponse.data.T22DeleteDevice.id).toEqual(createdDeviceId);
+        const deleteDeviceResponse = await sendAppSyncRequestAsTestUser({
+            query: deleteDeviceMutation,
+            variables: { input: { id: createdDeviceId } },
+        });
+
+        expect(deleteDeviceResponse.data.T22DeleteDevice).toBeTruthy();
+        expect(deleteDeviceResponse.data.T22DeleteDevice.id).toEqual(createdDeviceId);
     });
 
     it('should reject a request from unauthorised user', async () => {
