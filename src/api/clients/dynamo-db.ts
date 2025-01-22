@@ -43,7 +43,11 @@ export const dynamoDb: DBClient = {
                 ReturnValues: 'UPDATED_NEW',
             })
             .promise()
-            .then((output) => output.Attributes as T22ApproveDeviceResponse),
+            .then((output) => ({
+                id,
+                // TODO what to do here if Attributes is undefined?
+                lastUpdate: (output.Attributes as T22ApproveDeviceResponse).lastUpdate,
+            })),
     deleteDevice: (id) =>
         new DocumentClient()
             .delete({ TableName: `${DEVICES_TABLE_NAME}`, Key: { id } })
