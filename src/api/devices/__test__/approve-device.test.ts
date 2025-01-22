@@ -24,7 +24,7 @@ describe('approveDevice tests', () => {
         expect(result).toEqual({ id: 'approve me', lastUpdate: timestampFromBackend });
     });
 
-    it.failing('should throw error', async () => {
+    it('should throw error', async () => {
         const approveDeviceInput = {
             id: 'iShouldBeRejected',
         };
