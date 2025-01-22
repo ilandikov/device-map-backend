@@ -1,5 +1,9 @@
 import { approveDeviceMutation, createDeviceMutation, deleteDeviceMutation } from './query';
-import { sendAppSyncRequestAsAnonymous, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
+import {
+    sendAppSyncRequestAsAnonymous,
+    sendAppSyncRequestAsAnotherTestUser,
+    sendAppSyncRequestAsTestUser,
+} from './app-sync-helpers';
 
 describe('approve device - integration', () => {
     let createdDeviceId = '';
@@ -24,10 +28,31 @@ describe('approve device - integration', () => {
         expect(deleteDeviceResponse.data.T22DeleteDevice.id).toEqual(createdDeviceId);
     });
 
-    it('should approve a new device for authorised user', async () => {
+    it('should reject approval by same user as the creator of the device', async () => {
+        const approveDeviceResponse = await sendAppSyncRequestAsTestUser({
+            query: approveDeviceMutation,
+            variables: { input: { id: createdDeviceId } },
+        });
+
+        expect(approveDeviceResponse).toEqual({
+            data: null,
+            errors: [
+                {
+                    path: ['T22ApproveDevice'],
+                    data: null,
+                    errorType: 'ConditionalCheckFailedException',
+                    errorInfo: null,
+                    locations: [{ line: 2, column: 5, sourceName: null }],
+                    message: 'The conditional request failed',
+                },
+            ],
+        });
+    });
+
+    it('should approve a new device for user other than the creator of the device', async () => {
         const testStartTime = Date.now();
 
-        const approveDeviceResponse = await sendAppSyncRequestAsTestUser({
+        const approveDeviceResponse = await sendAppSyncRequestAsAnotherTestUser({
             query: approveDeviceMutation,
             variables: { input: { id: createdDeviceId } },
         });
