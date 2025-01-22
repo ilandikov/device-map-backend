@@ -13,6 +13,7 @@ export default async function createDevice(
         id: v4(),
         createdDate: createdDate,
         creatorID: getCreatorID(identity),
+        // TODO refactor and set location field explicitly
         ...createDeviceInput,
         approvals: 0,
         lastUpdate: createdDate,
