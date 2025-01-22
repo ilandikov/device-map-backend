@@ -22,12 +22,10 @@ describe('approve device - integration', () => {
             data: null,
             errors: [
                 {
-                    path: ['T22ApproveDevice'],
-                    data: null,
-                    errorType: 'Error',
-                    errorInfo: null,
-                    locations: [{ line: 2, column: 5, sourceName: null }],
-                    message: 'Unsupported action.',
+                    path: ['T22ApproveDevice', 'id'],
+                    locations: null,
+                    message:
+                        "Cannot return null for non-nullable type: 'ID' within parent 'T22ApproveDeviceResponse' (/T22ApproveDevice/id)",
                 },
             ],
         });
