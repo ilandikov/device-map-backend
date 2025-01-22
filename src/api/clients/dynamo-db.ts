@@ -5,7 +5,7 @@ import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 export interface DBClient {
     listDevices: () => Promise<T22ListDevicesResponse>;
     createDevice: (device: T22Device) => Promise<null>;
-    approveDevice: (id: string) => Promise<null>;
+    approveDevice: (id: string, lastUpdate: number) => Promise<null>;
     deleteDevice: (id: string) => Promise<null>;
 }
 
