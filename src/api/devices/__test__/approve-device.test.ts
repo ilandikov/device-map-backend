@@ -1,12 +1,6 @@
 import { resolvingClient } from '../__mocks__/dynamo-db';
 import { approveDevice } from '../approve-device';
-
-function randomTimestamp() {
-    const start = new Date('1970-01-01').getTime();
-    const end = new Date().getTime();
-
-    return Math.floor(Math.random() * (end - start + 1) + start);
-}
+import { randomTimestamp } from './testHelpers';
 
 const deviceCreationTimeStampFromBackend = randomTimestamp();
 
