@@ -7,5 +7,5 @@ export async function approveDevice(
 ): Promise<T22ApproveDeviceResponse> {
     await dbClient.approveDevice(approveDeviceInput.id);
 
-    return Promise.resolve({ id: approveDeviceInput.id, lastUpdate: Date.now() });
+    return { id: approveDeviceInput.id, lastUpdate: Date.now() };
 }
