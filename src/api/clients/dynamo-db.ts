@@ -27,7 +27,23 @@ export const dynamoDb: DBClient = {
             .put({ TableName: `${DEVICES_TABLE_NAME}`, Item: device })
             .promise()
             .then(),
-    approveDevice: () => Promise.reject(),
+    approveDevice: (id, lastUpdate) =>
+        new DocumentClient()
+            .update({
+                TableName: `${DEVICES_TABLE_NAME}`,
+                Key: { id },
+                UpdateExpression: `
+        SET lastUpdate = :lastUpdate
+        ADD approvals :increment
+      `,
+                ExpressionAttributeValues: {
+                    ':lastUpdate': lastUpdate,
+                    ':increment': 1,
+                },
+                ReturnValues: 'UPDATED_NEW',
+            })
+            .promise()
+            .then(),
     deleteDevice: (id) =>
         new DocumentClient()
             .delete({ TableName: `${DEVICES_TABLE_NAME}`, Key: { id } })
