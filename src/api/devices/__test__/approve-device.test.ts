@@ -1,6 +1,6 @@
 import { rejectingClient, resolvingClient } from '../__mocks__/dynamo-db';
 import approveDevice from '../approve-device';
-import { randomTimestamp } from './testHelpers';
+import { randomTimestamp, testIdentity } from './testHelpers';
 
 const timestampFromBackend = randomTimestamp();
 
@@ -19,7 +19,7 @@ describe('approveDevice tests', () => {
             id: 'approve me',
         };
 
-        const result = await approveDevice(resolvingClient, approveDeviceInput);
+        const result = await approveDevice(resolvingClient, approveDeviceInput, testIdentity);
 
         expect(result).toEqual({ id: 'approve me', lastUpdate: timestampFromBackend });
     });
@@ -29,7 +29,7 @@ describe('approveDevice tests', () => {
             id: 'iShouldBeRejected',
         };
 
-        await expect(approveDevice(rejectingClient, approveDeviceInput)).rejects.toThrow(
+        await expect(approveDevice(rejectingClient, approveDeviceInput, testIdentity)).rejects.toThrow(
             new Error('Could not update in DB'),
         );
     });

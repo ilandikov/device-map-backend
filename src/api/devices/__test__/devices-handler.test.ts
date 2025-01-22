@@ -76,13 +76,14 @@ describe('devices handler tests', () => {
             info: {
                 fieldName: 'T22ApproveDevice',
             },
+            identity: testIdentity,
         };
 
         // @ts-ignore
         await handler(event);
 
         const expectedApproveDeviceInput: T22ApproveDeviceInput = { id: 'approveMe' };
-        testCallingOnceWithParameters(spyApproveDevice, [dynamoDb, expectedApproveDeviceInput]);
+        testCallingOnceWithParameters(spyApproveDevice, [dynamoDb, expectedApproveDeviceInput, testIdentity]);
     });
 
     it('should call deleteDevice() with parameter from event', async () => {
