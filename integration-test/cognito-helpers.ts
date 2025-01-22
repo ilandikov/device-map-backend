@@ -14,6 +14,11 @@ const testUser: User = {
     password: 'QWEasd123$',
 };
 
+const anotherTestUser: User = {
+    username: 'short.snake.peoz@flashpost.net',
+    password: 'Qwer123$$#!',
+};
+
 function getCognitoUser(username: string) {
     const cognitoUserPool = new CognitoUserPool({
         UserPoolId: process.env.USER_POOL_ID!,
@@ -75,4 +80,8 @@ async function signHttpRequestByUser(request: HttpRequest, user: User) {
 
 export async function signHttpRequestByTestUser(request: HttpRequest) {
     return await signHttpRequestByUser(request, testUser);
+}
+
+export async function signHttpRequestByAnotherTestUser(request: HttpRequest) {
+    return await signHttpRequestByUser(request, anotherTestUser);
 }

@@ -1,26 +1,24 @@
 import { approveDeviceMutation, createDeviceMutation, deleteDeviceMutation } from './query';
-import { sendAppSyncRequestAsAnonymous, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
+import {
+    sendAppSyncRequestAsAnonymous,
+    sendAppSyncRequestAsAnotherTestUser,
+    sendAppSyncRequestAsTestUser,
+} from './app-sync-helpers';
 
 describe('approve device - integration', () => {
-    it('should approve a new device for authorised user', async () => {
-        const testStartTime = Date.now();
+    let createdDeviceId = '';
 
+    beforeEach(async () => {
         const createDeviceResponse = await sendAppSyncRequestAsTestUser({
             query: createDeviceMutation,
             variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
         });
 
         expect(createDeviceResponse.data.T22CreateDevice.device.id).toBeTruthy();
-        const createdDeviceId = createDeviceResponse.data.T22CreateDevice.device.id;
+        createdDeviceId = createDeviceResponse.data.T22CreateDevice.device.id;
+    });
 
-        const approveDeviceResponse = await sendAppSyncRequestAsTestUser({
-            query: approveDeviceMutation,
-            variables: { input: { id: createdDeviceId } },
-        });
-
-        expect(approveDeviceResponse.data.T22ApproveDevice.id).toEqual(createdDeviceId);
-        expect(approveDeviceResponse.data.T22ApproveDevice.lastUpdate).toBeGreaterThan(testStartTime);
-
+    afterEach(async () => {
         const deleteDeviceResponse = await sendAppSyncRequestAsTestUser({
             query: deleteDeviceMutation,
             variables: { input: { id: createdDeviceId } },
@@ -28,6 +26,39 @@ describe('approve device - integration', () => {
 
         expect(deleteDeviceResponse.data.T22DeleteDevice).toBeTruthy();
         expect(deleteDeviceResponse.data.T22DeleteDevice.id).toEqual(createdDeviceId);
+    });
+
+    it('should approve a new device for user other than the creator of the device', async () => {
+        const testStartTime = Date.now();
+
+        const approveDeviceResponse = await sendAppSyncRequestAsAnotherTestUser({
+            query: approveDeviceMutation,
+            variables: { input: { id: createdDeviceId } },
+        });
+
+        expect(approveDeviceResponse.data.T22ApproveDevice.id).toEqual(createdDeviceId);
+        expect(approveDeviceResponse.data.T22ApproveDevice.lastUpdate).toBeGreaterThan(testStartTime);
+    });
+
+    it('should reject approval by same user as the creator of the device', async () => {
+        const approveDeviceResponse = await sendAppSyncRequestAsTestUser({
+            query: approveDeviceMutation,
+            variables: { input: { id: createdDeviceId } },
+        });
+
+        expect(approveDeviceResponse).toEqual({
+            data: null,
+            errors: [
+                {
+                    path: ['T22ApproveDevice'],
+                    data: null,
+                    errorType: 'ConditionalCheckFailedException',
+                    errorInfo: null,
+                    locations: [{ line: 2, column: 5, sourceName: null }],
+                    message: 'The conditional request failed',
+                },
+            ],
+        });
     });
 
     it('should reject a request from unauthorised user', async () => {
