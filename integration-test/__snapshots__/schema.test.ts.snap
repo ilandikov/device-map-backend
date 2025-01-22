@@ -6,6 +6,9 @@ exports[`schema tests should verify mutation operations 1`] = `
     "name": "T22CreateDevice",
   },
   {
+    "name": "T22ApproveDevice",
+  },
+  {
     "name": "T22DeleteDevice",
   },
 ]
@@ -77,6 +80,21 @@ exports[`schema tests should verify types 1`] = `
   {
     "fields": null,
     "name": "T22LocationInput",
+  },
+  {
+    "fields": [
+      {
+        "name": "id",
+      },
+      {
+        "name": "lastUpdate",
+      },
+    ],
+    "name": "T22ApproveDeviceResponse",
+  },
+  {
+    "fields": null,
+    "name": "T22ApproveDeviceInput",
   },
   {
     "fields": [
