@@ -1,3 +1,4 @@
+// TODO extract device object from here and list devices query
 export const createDeviceMutation = `mutation ($input: T22CreateDeviceInput!) {
     T22CreateDevice(input: $input) {
         device {
@@ -8,6 +9,8 @@ export const createDeviceMutation = `mutation ($input: T22CreateDeviceInput!) {
             }
             createdDate
             creatorID
+            approvals
+            lastUpdate
         }
     }
 }`;
@@ -36,6 +39,8 @@ query {
                 lat
                 lon
             }
+            approvals
+            lastUpdate
         }
         count
     }
