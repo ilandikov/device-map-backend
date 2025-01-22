@@ -2,16 +2,30 @@ import { approveDeviceMutation, createDeviceMutation, deleteDeviceMutation } fro
 import { sendAppSyncRequestAsAnonymous, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 
 describe('approve device - integration', () => {
-    it('should approve a new device for authorised user', async () => {
-        const testStartTime = Date.now();
+    let createdDeviceId = '';
 
+    beforeEach(async () => {
         const createDeviceResponse = await sendAppSyncRequestAsTestUser({
             query: createDeviceMutation,
             variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
         });
 
         expect(createDeviceResponse.data.T22CreateDevice.device.id).toBeTruthy();
-        const createdDeviceId = createDeviceResponse.data.T22CreateDevice.device.id;
+        createdDeviceId = createDeviceResponse.data.T22CreateDevice.device.id;
+    });
+
+    afterEach(async () => {
+        const deleteDeviceResponse = await sendAppSyncRequestAsTestUser({
+            query: deleteDeviceMutation,
+            variables: { input: { id: createdDeviceId } },
+        });
+
+        expect(deleteDeviceResponse.data.T22DeleteDevice).toBeTruthy();
+        expect(deleteDeviceResponse.data.T22DeleteDevice.id).toEqual(createdDeviceId);
+    });
+
+    it('should approve a new device for authorised user', async () => {
+        const testStartTime = Date.now();
 
         const approveDeviceResponse = await sendAppSyncRequestAsTestUser({
             query: approveDeviceMutation,
@@ -20,14 +34,6 @@ describe('approve device - integration', () => {
 
         expect(approveDeviceResponse.data.T22ApproveDevice.id).toEqual(createdDeviceId);
         expect(approveDeviceResponse.data.T22ApproveDevice.lastUpdate).toBeGreaterThan(testStartTime);
-
-        const deleteDeviceResponse = await sendAppSyncRequestAsTestUser({
-            query: deleteDeviceMutation,
-            variables: { input: { id: createdDeviceId } },
-        });
-
-        expect(deleteDeviceResponse.data.T22DeleteDevice).toBeTruthy();
-        expect(deleteDeviceResponse.data.T22DeleteDevice.id).toEqual(createdDeviceId);
     });
 
     it('should reject a request from unauthorised user', async () => {
