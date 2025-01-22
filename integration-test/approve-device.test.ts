@@ -28,6 +28,18 @@ describe('approve device - integration', () => {
         expect(deleteDeviceResponse.data.T22DeleteDevice.id).toEqual(createdDeviceId);
     });
 
+    it('should approve a new device for user other than the creator of the device', async () => {
+        const testStartTime = Date.now();
+
+        const approveDeviceResponse = await sendAppSyncRequestAsAnotherTestUser({
+            query: approveDeviceMutation,
+            variables: { input: { id: createdDeviceId } },
+        });
+
+        expect(approveDeviceResponse.data.T22ApproveDevice.id).toEqual(createdDeviceId);
+        expect(approveDeviceResponse.data.T22ApproveDevice.lastUpdate).toBeGreaterThan(testStartTime);
+    });
+
     it('should reject approval by same user as the creator of the device', async () => {
         const approveDeviceResponse = await sendAppSyncRequestAsTestUser({
             query: approveDeviceMutation,
@@ -47,18 +59,6 @@ describe('approve device - integration', () => {
                 },
             ],
         });
-    });
-
-    it('should approve a new device for user other than the creator of the device', async () => {
-        const testStartTime = Date.now();
-
-        const approveDeviceResponse = await sendAppSyncRequestAsAnotherTestUser({
-            query: approveDeviceMutation,
-            variables: { input: { id: createdDeviceId } },
-        });
-
-        expect(approveDeviceResponse.data.T22ApproveDevice.id).toEqual(createdDeviceId);
-        expect(approveDeviceResponse.data.T22ApproveDevice.lastUpdate).toBeGreaterThan(testStartTime);
     });
 
     it('should reject a request from unauthorised user', async () => {
