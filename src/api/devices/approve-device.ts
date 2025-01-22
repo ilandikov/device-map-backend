@@ -1,7 +1,7 @@
 import { T22ApproveDeviceInput, T22ApproveDeviceResponse } from '@mancho-school-t22/graphql-types';
 import { DBClient } from '../clients/dynamo-db';
 
-export async function approveDevice(
+export default async function approveDevice(
     dbClient: DBClient,
     approveDeviceInput: T22ApproveDeviceInput,
 ): Promise<T22ApproveDeviceResponse> {

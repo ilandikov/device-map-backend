@@ -1,5 +1,5 @@
 import { rejectingClient, resolvingClient } from '../__mocks__/dynamo-db';
-import { approveDevice } from '../approve-device';
+import approveDevice from '../approve-device';
 import { randomTimestamp } from './testHelpers';
 
 const timestampFromBackend = randomTimestamp();
