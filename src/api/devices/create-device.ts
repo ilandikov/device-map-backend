@@ -14,6 +14,8 @@ export default async function createDevice(
         createdDate: createdDate,
         creatorID: getCreatorID(identity),
         ...createDeviceInput,
+        approvals: 0,
+        lastUpdate: createdDate,
     };
 
     await dbClient.createDevice(newDevice);
