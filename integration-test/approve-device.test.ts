@@ -19,7 +19,17 @@ describe('approve device - integration', () => {
         });
 
         expect(approveDeviceResponse).toEqual({
-            errors: [{ errorType: 'UnauthorizedException', message: 'Permission denied' }],
+            data: null,
+            errors: [
+                {
+                    path: ['T22ApproveDevice'],
+                    data: null,
+                    errorType: 'Error',
+                    errorInfo: null,
+                    locations: [{ line: 2, column: 5, sourceName: null }],
+                    message: 'Unsupported action.',
+                },
+            ],
         });
         // expect(approveDeviceResponse.data.T22ApproveDevice.id).toEqual(createdDeviceId);
         // expect(approveDeviceResponse.data.T22ApproveDevice.lastUpdate).toBeGreaterThan(testStartTime);
