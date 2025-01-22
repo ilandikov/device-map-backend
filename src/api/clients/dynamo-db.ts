@@ -1,10 +1,11 @@
-import { T22Device, T22ListDevicesResponse } from '@mancho-school-t22/graphql-types';
+import { T22ApproveDeviceResponse, T22Device, T22ListDevicesResponse } from '@mancho-school-t22/graphql-types';
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 
 export interface DBClient {
     listDevices: () => Promise<T22ListDevicesResponse>;
     createDevice: (device: T22Device) => Promise<null>;
+    approveDevice: (id: string, lastUpdate: number) => Promise<T22ApproveDeviceResponse>;
     deleteDevice: (id: string) => Promise<null>;
 }
 
@@ -24,6 +25,23 @@ export const dynamoDb: DBClient = {
     createDevice: (device) =>
         new DocumentClient()
             .put({ TableName: `${DEVICES_TABLE_NAME}`, Item: device })
+            .promise()
+            .then(),
+    approveDevice: (id, lastUpdate) =>
+        new DocumentClient()
+            .update({
+                TableName: `${DEVICES_TABLE_NAME}`,
+                Key: { id },
+                UpdateExpression: `
+        SET lastUpdate = :lastUpdate
+        ADD approvals :increment
+      `,
+                ExpressionAttributeValues: {
+                    ':lastUpdate': lastUpdate,
+                    ':increment': 1,
+                },
+                ReturnValues: 'UPDATED_NEW',
+            })
             .promise()
             .then(),
     deleteDevice: (id) =>

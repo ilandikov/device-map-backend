@@ -1,16 +1,23 @@
 import {
+    MutationT22ApproveDeviceArgs,
     MutationT22CreateDeviceArgs,
     MutationT22DeleteDeviceArgs,
+    T22ApproveDeviceInput,
     T22CreateDeviceInput,
     T22DeleteDeviceInput,
 } from '@mancho-school-t22/graphql-types';
 import { handler } from '../devices-handler';
 import { AppSyncEvent } from '../../common/appsync-event-types';
+import * as listDevices from '../list-devices';
 import * as createDevice from '../create-device';
+import * as approveDevice from '../approve-device';
 import * as deleteDevice from '../delete-device';
 import { dynamoDb } from '../../clients/dynamo-db';
+import { testIdentity } from './testHelpers';
 
+const spyListDevices = jest.spyOn(listDevices, 'default').mockImplementation();
 const spyCreateDevice = jest.spyOn(createDevice, 'default').mockImplementation();
+const spyApproveDevice = jest.spyOn(approveDevice, 'default').mockImplementation();
 const spyDeleteDevice = jest.spyOn(deleteDevice, 'default').mockImplementation();
 
 function testCallingOnceWithParameters(spy: jest.SpyInstance, parameters: any[]) {
@@ -18,7 +25,7 @@ function testCallingOnceWithParameters(spy: jest.SpyInstance, parameters: any[])
     expect(spy).toHaveBeenCalledWith(...parameters);
 }
 
-describe('createDevice tests', () => {
+describe('devices handler tests', () => {
     it('should throw error for an unsupported field name', async () => {
         const event: AppSyncEvent = {
             arguments: {},
@@ -31,19 +38,51 @@ describe('createDevice tests', () => {
         await expect(handler(event)).rejects.toThrow('Unsupported action.');
     });
 
-    it('should call createDevice() with parameter from event', async () => {
-        const event: AppSyncEvent<MutationT22CreateDeviceArgs> = {
-            arguments: { input: { location: { lat: 1, lon: 2 } } },
+    it('should call listDevices()', async () => {
+        const event: AppSyncEvent = {
+            arguments: { input: {} },
             info: {
-                fieldName: 'T22CreateDevice',
+                fieldName: 'T22ListDevices',
             },
         };
 
         // @ts-ignore
         await handler(event);
 
+        testCallingOnceWithParameters(spyListDevices, [dynamoDb]);
+    });
+
+    it('should call createDevice() with parameter from event', async () => {
+        const event: AppSyncEvent<MutationT22CreateDeviceArgs> = {
+            arguments: { input: { location: { lat: 1, lon: 2 } } },
+            info: {
+                fieldName: 'T22CreateDevice',
+            },
+            identity: testIdentity,
+        };
+
+        // @ts-ignore
+        await handler(event);
+
         const expectedCreateDeviceInput: T22CreateDeviceInput = { location: { lat: 1, lon: 2 } };
-        testCallingOnceWithParameters(spyCreateDevice, [dynamoDb, expectedCreateDeviceInput]);
+        testCallingOnceWithParameters(spyCreateDevice, [dynamoDb, expectedCreateDeviceInput, testIdentity]);
+    });
+
+    it('should call approveDevice() with parameter from event', async () => {
+        const event: AppSyncEvent<MutationT22ApproveDeviceArgs> = {
+            arguments: {
+                input: { id: 'approveMe' },
+            },
+            info: {
+                fieldName: 'T22ApproveDevice',
+            },
+        };
+
+        // @ts-ignore
+        await handler(event);
+
+        const expectedApproveDeviceInput: T22ApproveDeviceInput = { id: 'approveMe' };
+        testCallingOnceWithParameters(spyApproveDevice, [dynamoDb, expectedApproveDeviceInput]);
     });
 
     it('should call deleteDevice() with parameter from event', async () => {
