@@ -27,7 +27,7 @@ export const dynamoDb: DBClient = {
             .put({ TableName: `${DEVICES_TABLE_NAME}`, Item: device })
             .promise()
             .then(),
-    approveDevice: (id, lastUpdate) =>
+    approveDevice: (id, lastUpdate, approverID) =>
         new DocumentClient()
             .update({
                 TableName: `${DEVICES_TABLE_NAME}`,
@@ -39,7 +39,10 @@ export const dynamoDb: DBClient = {
                 ExpressionAttributeValues: {
                     ':lastUpdate': lastUpdate,
                     ':increment': 1,
+                    ':approverID': approverID,
                 },
+                // TODO add a catch for this case
+                ConditionExpression: 'creatorID <> :approverID',
                 ReturnValues: 'UPDATED_NEW',
             })
             .promise()
