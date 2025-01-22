@@ -5,6 +5,7 @@ import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 export interface DBClient {
     listDevices: () => Promise<T22ListDevicesResponse>;
     createDevice: (device: T22Device) => Promise<null>;
+    approveDevice: (id: string) => Promise<null>;
     deleteDevice: (id: string) => Promise<null>;
 }
 
@@ -26,6 +27,7 @@ export const dynamoDb: DBClient = {
             .put({ TableName: `${DEVICES_TABLE_NAME}`, Item: device })
             .promise()
             .then(),
+    approveDevice: () => Promise.reject(),
     deleteDevice: (id) =>
         new DocumentClient()
             .delete({ TableName: `${DEVICES_TABLE_NAME}`, Key: { id } })
