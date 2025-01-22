@@ -68,7 +68,7 @@ describe('devices handler tests', () => {
         testCallingOnceWithParameters(spyCreateDevice, [dynamoDb, expectedCreateDeviceInput, testIdentity]);
     });
 
-    it.failing('should call approveDevice() with parameter from event', async () => {
+    it('should call approveDevice() with parameter from event', async () => {
         const event: AppSyncEvent<MutationT22ApproveDeviceArgs> = {
             arguments: {
                 input: { id: 'approveMe' },
