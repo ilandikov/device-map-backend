@@ -31,6 +31,8 @@ describe('create device tests', () => {
                 },
                 createdDate: 1577836800000,
                 creatorID: 'd63b43e5-b1d7-4574-b612-bb692135b820',
+                lastUpdate: 1577836800000,
+                approvals: 0,
             },
         });
     });
