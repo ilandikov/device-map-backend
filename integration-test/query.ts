@@ -8,6 +8,8 @@ export const createDeviceMutation = `mutation ($input: T22CreateDeviceInput!) {
             }
             createdDate
             creatorID
+            approvals
+            lastUpdate
         }
     }
 }`;
@@ -36,6 +38,8 @@ query {
                 lat
                 lon
             }
+            approvals
+            lastUpdate
         }
         count
     }
