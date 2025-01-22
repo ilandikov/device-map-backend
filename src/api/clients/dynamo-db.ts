@@ -5,7 +5,7 @@ import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 export interface DBClient {
     listDevices: () => Promise<T22ListDevicesResponse>;
     createDevice: (device: T22Device) => Promise<null>;
-    approveDevice: (id: string, lastUpdate: number) => Promise<T22ApproveDeviceResponse>;
+    approveDevice: (id: string, lastUpdate: number, approverID: string) => Promise<T22ApproveDeviceResponse>;
     deleteDevice: (id: string) => Promise<null>;
 }
 
@@ -27,7 +27,7 @@ export const dynamoDb: DBClient = {
             .put({ TableName: `${DEVICES_TABLE_NAME}`, Item: device })
             .promise()
             .then(),
-    approveDevice: (id, lastUpdate) =>
+    approveDevice: (id, lastUpdate, approverID) =>
         new DocumentClient()
             .update({
                 TableName: `${DEVICES_TABLE_NAME}`,
@@ -39,7 +39,10 @@ export const dynamoDb: DBClient = {
                 ExpressionAttributeValues: {
                     ':lastUpdate': lastUpdate,
                     ':increment': 1,
+                    ':approverID': approverID,
                 },
+                // TODO add a catch for this case
+                ConditionExpression: 'creatorID <> :approverID',
                 ReturnValues: 'UPDATED_NEW',
             })
             .promise()

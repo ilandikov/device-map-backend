@@ -20,6 +20,7 @@ export default async function createDevice(
     return { device: newDevice };
 }
 
+// TODO rename this function and move to common/appsync-identity or common/app-sync
 export function getCreatorID(identity?: AppSyncIdentity): string {
     if (!identity) {
         throw new Error('Error! Identity object is missing');
