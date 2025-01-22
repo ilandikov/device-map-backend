@@ -1,11 +1,11 @@
-import { T22Device, T22ListDevicesResponse } from '@mancho-school-t22/graphql-types';
+import { T22ApproveDeviceResponse, T22Device, T22ListDevicesResponse } from '@mancho-school-t22/graphql-types';
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 
 export interface DBClient {
     listDevices: () => Promise<T22ListDevicesResponse>;
     createDevice: (device: T22Device) => Promise<null>;
-    approveDevice: (id: string, lastUpdate: number) => Promise<null>;
+    approveDevice: (id: string, lastUpdate: number) => Promise<T22ApproveDeviceResponse>;
     deleteDevice: (id: string) => Promise<null>;
 }
 

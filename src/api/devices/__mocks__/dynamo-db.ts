@@ -20,7 +20,7 @@ export const resolvingClient: DBClient = {
             count: 2,
         }),
     createDevice: (_) => Promise.resolve(null),
-    approveDevice: (_) => Promise.resolve(null),
+    approveDevice: (id, lastUpdate) => Promise.resolve({ id, lastUpdate }),
     deleteDevice: (_) => Promise.resolve(null),
 };
 
