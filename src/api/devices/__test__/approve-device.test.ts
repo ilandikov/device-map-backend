@@ -2,11 +2,11 @@ import { resolvingClient } from '../__mocks__/dynamo-db';
 import { approveDevice } from '../approve-device';
 import { randomTimestamp } from './testHelpers';
 
-const deviceCreationTimeStampFromBackend = randomTimestamp();
+const timestampFromBackend = randomTimestamp();
 
 beforeEach(() => {
     jest.useFakeTimers();
-    jest.setSystemTime(new Date(deviceCreationTimeStampFromBackend));
+    jest.setSystemTime(new Date(timestampFromBackend));
 });
 
 afterEach(() => {
@@ -21,6 +21,6 @@ describe('approveDevice tests', () => {
 
         const result = await approveDevice(resolvingClient, approveDeviceInput);
 
-        expect(result).toEqual({ id: 'approve me', lastUpdate: deviceCreationTimeStampFromBackend });
+        expect(result).toEqual({ id: 'approve me', lastUpdate: timestampFromBackend });
     });
 });
