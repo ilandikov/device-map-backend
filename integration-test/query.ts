@@ -1,3 +1,4 @@
+// TODO extract device object from here and list devices query
 export const createDeviceMutation = `mutation ($input: T22CreateDeviceInput!) {
     T22CreateDevice(input: $input) {
         device {
