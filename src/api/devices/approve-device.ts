@@ -9,5 +9,8 @@ export default async function approveDevice(
     identity: AppSyncIdentity,
 ): Promise<T22ApproveDeviceResponse> {
     const lastUpdate = Date.now();
-    return await dbClient.approveDevice(approveDeviceInput.id, lastUpdate, getCreatorID(identity));
+    const approverID = getCreatorID(identity);
+    const deviceID = approveDeviceInput.id;
+
+    return await dbClient.approveDevice(deviceID, lastUpdate, approverID);
 }
