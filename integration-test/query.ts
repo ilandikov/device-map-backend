@@ -1,4 +1,3 @@
-// TODO extract device object from here and list devices query
 const T22DeviceFields = `
     id
     location {
