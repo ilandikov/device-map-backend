@@ -18,11 +18,11 @@ beforeEach(() => {
 });
 
 describe('approveDevice tests', () => {
-    it('should report approved device id and time', async () => {
-        const approveDeviceInput = {
-            id: 'approve me',
-        };
+    const approveDeviceInput = {
+        id: 'approve me',
+    };
 
+    it('should report approved device id and time', async () => {
         const result = await approveDevice(resolvingClient, approveDeviceInput, testIdentity);
 
         expect(result).toEqual({ id: 'approve me', lastUpdate: timestampFromBackend });
@@ -30,10 +30,6 @@ describe('approveDevice tests', () => {
     });
 
     it('should throw error when devices table is not available', async () => {
-        const approveDeviceInput = {
-            id: 'iShouldBeRejected',
-        };
-
         await expect(approveDevice(rejectingClient, approveDeviceInput, testIdentity)).rejects.toThrow(
             new Error('Could not update devices table'),
         );
