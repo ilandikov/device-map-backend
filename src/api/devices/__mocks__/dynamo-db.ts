@@ -27,6 +27,6 @@ export const resolvingClient: DBClient = {
 export const rejectingClient: DBClient = {
     listDevices: () => Promise.reject(new Error('Could not read DB')),
     createDevice: () => Promise.reject(new Error('Could not write in DB')),
-    approveDevice: () => Promise.reject(new Error('Could not update in DB')),
+    approveDevice: () => Promise.reject(new Error('Could not update devices table')),
     deleteDevice: () => Promise.reject(new Error('Could not delete from DB')),
 };

@@ -24,13 +24,13 @@ describe('approveDevice tests', () => {
         expect(result).toEqual({ id: 'approve me', lastUpdate: timestampFromBackend });
     });
 
-    it('should throw error', async () => {
+    it('should throw error when devices table is not available', async () => {
         const approveDeviceInput = {
             id: 'iShouldBeRejected',
         };
 
         await expect(approveDevice(rejectingClient, approveDeviceInput, testIdentity)).rejects.toThrow(
-            new Error('Could not update in DB'),
+            new Error('Could not update devices table'),
         );
     });
 });
