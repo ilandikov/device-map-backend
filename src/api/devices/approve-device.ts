@@ -12,5 +12,7 @@ export default async function approveDevice(
     const approverID = getCreatorID(identity);
     const deviceID = approveDeviceInput.id;
 
+    await dbClient.createApproveDeviceEvent(approverID, deviceID, lastUpdate);
+
     return await dbClient.approveDevice(deviceID, lastUpdate, approverID);
 }
