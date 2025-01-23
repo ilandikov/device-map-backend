@@ -30,6 +30,16 @@ describe('approveDevice tests', () => {
         expect(resolvingClient.createApproveDeviceEvent).toHaveBeenCalledTimes(1);
     });
 
+    it('should throw error when device events table is not available and not call the approve device', async () => {
+        const approveDeviceCall = approveDevice(
+            { ...resolvingClient, createApproveDeviceEvent: rejectingClient.createApproveDeviceEvent },
+            approveDeviceInput,
+            testIdentity,
+        );
+
+        await expect(approveDeviceCall).rejects.toThrow(new Error('Could not write in device events table'));
+    });
+
     it('should throw error when devices table is not available but create the approve device event', async () => {
         const approveDeviceCall = approveDevice(
             { ...resolvingClient, approveDevice: rejectingClient.approveDevice },
