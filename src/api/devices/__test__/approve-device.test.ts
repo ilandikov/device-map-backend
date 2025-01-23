@@ -38,6 +38,7 @@ describe('approveDevice tests', () => {
         );
 
         await expect(approveDeviceCall).rejects.toThrow(new Error('Could not write in device events table'));
+        expect(resolvingClient.approveDevice).toHaveBeenCalledTimes(0);
     });
 
     it('should throw error when devices table is not available but create the approve device event', async () => {
@@ -48,5 +49,6 @@ describe('approveDevice tests', () => {
         );
 
         await expect(approveDeviceCall).rejects.toThrow(new Error('Could not update devices table'));
+        expect(resolvingClient.createApproveDeviceEvent).toHaveBeenCalledTimes(1);
     });
 });
