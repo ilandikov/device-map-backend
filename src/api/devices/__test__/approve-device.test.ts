@@ -30,8 +30,8 @@ describe('approveDevice tests', () => {
     });
 
     it('should throw error when devices table is not available', async () => {
-        await expect(approveDevice(rejectingClient, approveDeviceInput, testIdentity)).rejects.toThrow(
-            new Error('Could not update devices table'),
-        );
+        const approveDeviceCall = approveDevice(rejectingClient, approveDeviceInput, testIdentity);
+
+        await expect(approveDeviceCall).rejects.toThrow(new Error('Could not update devices table'));
     });
 });
