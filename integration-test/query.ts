@@ -18,7 +18,6 @@ export const createDeviceMutation = `mutation ($input: T22CreateDeviceInput!) {
     }
 }`;
 
-// TODO add lastUpdate field
 export const approveDeviceMutation = `mutation ($input: T22ApproveDeviceInput!) {
     T22ApproveDevice(input: $input) {
         id
