@@ -1,16 +1,20 @@
 // TODO extract device object from here and list devices query
+const T22DeviceFields = `
+    id
+    location {
+        lat
+        lon
+    }
+    createdDate
+    creatorID
+    approvals
+    lastUpdate
+`;
+
 export const createDeviceMutation = `mutation ($input: T22CreateDeviceInput!) {
     T22CreateDevice(input: $input) {
         device {
-            id
-            location {
-                lat
-                lon
-            }
-            createdDate
-            creatorID
-            approvals
-            lastUpdate
+            ${T22DeviceFields}
         }
     }
 }`;
