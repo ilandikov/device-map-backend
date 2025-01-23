@@ -22,6 +22,7 @@ export const resolvingClient: DBClient = {
     createDevice: (_) => Promise.resolve(null),
     approveDevice: jest.fn().mockImplementation((id, lastUpdate) => Promise.resolve({ id, lastUpdate })),
     deleteDevice: (_) => Promise.resolve(null),
+    createApproveDeviceEvent: jest.fn().mockImplementation(() => Promise.resolve()),
 };
 
 export const rejectingClient: DBClient = {
@@ -29,4 +30,5 @@ export const rejectingClient: DBClient = {
     createDevice: () => Promise.reject(new Error('Could not write in DB')),
     approveDevice: () => Promise.reject(new Error('Could not update devices table')),
     deleteDevice: () => Promise.reject(new Error('Could not delete from DB')),
+    createApproveDeviceEvent: () => Promise.reject(new Error('Could not write in device events table')),
 };

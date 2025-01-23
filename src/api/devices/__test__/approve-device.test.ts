@@ -27,6 +27,7 @@ describe('approveDevice tests', () => {
 
         expect(result).toEqual({ id: 'approve me', lastUpdate: timestampFromBackend });
         expect(resolvingClient.approveDevice).toHaveBeenCalledTimes(1);
+        expect(resolvingClient.createApproveDeviceEvent).toHaveBeenCalledTimes(0);
     });
 
     it('should throw error when devices table is not available', async () => {
