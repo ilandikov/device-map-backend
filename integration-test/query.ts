@@ -38,13 +38,7 @@ export const listDevicesRequest = {
 query {
     T22ListDevices {
         devices {
-            id
-            location {
-                lat
-                lon
-            }
-            approvals
-            lastUpdate
+            ${T22DeviceFields}
         }
         count
     }
