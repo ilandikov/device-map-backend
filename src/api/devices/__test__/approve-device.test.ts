@@ -4,12 +4,12 @@ import { randomTimestamp, testIdentity } from './testHelpers';
 
 const timestampFromBackend = randomTimestamp();
 
-beforeEach(() => {
+beforeAll(() => {
     jest.useFakeTimers();
     jest.setSystemTime(new Date(timestampFromBackend));
 });
 
-afterEach(() => {
+afterAll(() => {
     jest.useRealTimers();
 });
 
