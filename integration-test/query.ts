@@ -1,21 +1,23 @@
-// TODO extract device object from here and list devices query
+const T22DeviceFields = `
+    id
+    location {
+        lat
+        lon
+    }
+    createdDate
+    creatorID
+    approvals
+    lastUpdate
+`;
+
 export const createDeviceMutation = `mutation ($input: T22CreateDeviceInput!) {
     T22CreateDevice(input: $input) {
         device {
-            id
-            location {
-                lat
-                lon
-            }
-            createdDate
-            creatorID
-            approvals
-            lastUpdate
+            ${T22DeviceFields}
         }
     }
 }`;
 
-// TODO add lastUpdate field
 export const approveDeviceMutation = `mutation ($input: T22ApproveDeviceInput!) {
     T22ApproveDevice(input: $input) {
         id
@@ -34,13 +36,7 @@ export const listDevicesRequest = {
 query {
     T22ListDevices {
         devices {
-            id
-            location {
-                lat
-                lon
-            }
-            approvals
-            lastUpdate
+            ${T22DeviceFields}
         }
         count
     }
