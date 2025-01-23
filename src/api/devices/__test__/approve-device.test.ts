@@ -13,6 +13,10 @@ afterAll(() => {
     jest.useRealTimers();
 });
 
+beforeEach(() => {
+    jest.clearAllMocks();
+});
+
 describe('approveDevice tests', () => {
     it('should report approved device id and time', async () => {
         const approveDeviceInput = {
