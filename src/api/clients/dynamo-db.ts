@@ -7,7 +7,7 @@ export interface DBClient {
     createDevice: (device: T22Device) => Promise<null>;
     approveDevice: (id: string, lastUpdate: number, approverID: string) => Promise<T22ApproveDeviceResponse>;
     deleteDevice: (id: string) => Promise<null>;
-    createApproveDeviceEvent: (userId: string, deviceId: string, timestamp: number) => Promise<null>;
+    storeApproveDeviceEvent: (userId: string, deviceId: string, timestamp: number) => Promise<null>;
 }
 
 validateEnvironmentVariables(['DEVICES_TABLE_NAME']);
@@ -57,5 +57,5 @@ export const dynamoDb: DBClient = {
             .delete({ TableName: `${DEVICES_TABLE_NAME}`, Key: { id } })
             .promise()
             .then(),
-    createApproveDeviceEvent: () => Promise.resolve(null),
+    storeApproveDeviceEvent: () => Promise.resolve(null),
 };
