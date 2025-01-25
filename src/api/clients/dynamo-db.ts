@@ -62,6 +62,7 @@ export const dynamoDb: DBClient = {
             .put({
                 TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
                 Item: { userID, deviceID, date, event: 'APPROVE' },
+                ConditionExpression: 'attribute_not_exists(userID) AND attribute_not_exists(deviceID)',
             })
             .promise()
             .then(),
