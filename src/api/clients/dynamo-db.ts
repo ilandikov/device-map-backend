@@ -7,11 +7,12 @@ export interface DBClient {
     createDevice: (device: T22Device) => Promise<null>;
     approveDevice: (id: string, lastUpdate: number, approverID: string) => Promise<T22ApproveDeviceResponse>;
     deleteDevice: (id: string) => Promise<null>;
+    storeApproveDeviceEvent: (userID: string, deviceID: string, date: number) => Promise<null>;
 }
 
-validateEnvironmentVariables(['DEVICES_TABLE_NAME']);
+validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME']);
 
-const { DEVICES_TABLE_NAME } = process.env;
+const { DEVICES_TABLE_NAME, DEVICE_EVENTS_TABLE_NAME } = process.env;
 
 export const dynamoDb: DBClient = {
     listDevices: () =>
@@ -54,6 +55,14 @@ export const dynamoDb: DBClient = {
     deleteDevice: (id) =>
         new DocumentClient()
             .delete({ TableName: `${DEVICES_TABLE_NAME}`, Key: { id } })
+            .promise()
+            .then(),
+    storeApproveDeviceEvent: (userID, deviceID, date) =>
+        new DocumentClient()
+            .put({
+                TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
+                Item: { userID, deviceID, date, event: 'APPROVE' },
+            })
             .promise()
             .then(),
 };
