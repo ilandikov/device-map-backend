@@ -44,8 +44,19 @@ describe('approve device - integration', () => {
             variables: { input: { id: createdDeviceId } },
         });
 
-        expect(secondApproveDeviceResponse.data.T22ApproveDevice.id).toEqual(createdDeviceId);
-        expect(secondApproveDeviceResponse.data.T22ApproveDevice.lastUpdate).toBeGreaterThan(testStartTime);
+        expect(secondApproveDeviceResponse).toEqual({
+            data: null,
+            errors: [
+                {
+                    path: ['T22ApproveDevice'],
+                    data: null,
+                    errorType: 'ConditionalCheckFailedException',
+                    errorInfo: null,
+                    locations: [{ line: 2, column: 5, sourceName: null }],
+                    message: 'The conditional request failed',
+                },
+            ],
+        });
     });
 
     it('should reject approval by same user as the creator of the device', async () => {
