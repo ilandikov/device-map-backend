@@ -10,6 +10,7 @@ import {
 } from '@mancho-school-t22/graphql-types';
 import { chainHandlers, defaultHandler } from '../middlewares';
 import { Resolver, ResolverMap, buildHandler } from '../common/build-handler';
+import { dynamoDb } from '../clients/dynamo-db';
 import { createDevice } from './create-device';
 import { listDevices } from './list-devices';
 import { deleteDevice } from './delete-device';
@@ -25,9 +26,9 @@ interface DeviceResolvers extends ResolverMap {
 export const handler = chainHandlers(
     defaultHandler,
     buildHandler<DeviceResolvers>({
-        T22ListDevices: async (dbClient) => await listDevices(dbClient),
-        T22CreateDevice: async (dbClient, input, identity) => await createDevice(dbClient, input, identity),
-        T22DeleteDevice: async (dbClient, input) => await deleteDevice(dbClient, input),
-        T22ApproveDevice: async (dbClient, input, identity) => await approveDevice(dbClient, input, identity),
+        T22ListDevices: async () => await listDevices(dynamoDb),
+        T22CreateDevice: async (input, identity) => await createDevice(dynamoDb, input, identity),
+        T22DeleteDevice: async (input) => await deleteDevice(dynamoDb, input),
+        T22ApproveDevice: async (input, identity) => await approveDevice(dynamoDb, input, identity),
     }),
 );

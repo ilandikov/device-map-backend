@@ -1,5 +1,4 @@
 import { AppSyncEvent } from '../appsync-event-types';
-import { dynamoDb } from '../../clients/dynamo-db';
 import { Resolver, ResolverMap, buildHandler } from '../build-handler';
 import { testIdentity } from '../../devices/__test__/testHelpers';
 
@@ -43,6 +42,6 @@ describe('devices handler tests', () => {
         await handlerWithMockResolvers(event);
 
         expect(mockResolvers.existingFieldName).toHaveBeenCalledTimes(1);
-        expect(mockResolvers.existingFieldName).toHaveBeenCalledWith(dynamoDb, { a: 'b' }, testIdentity);
+        expect(mockResolvers.existingFieldName).toHaveBeenCalledWith({ a: 'b' }, testIdentity);
     });
 });
