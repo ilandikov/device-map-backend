@@ -5,10 +5,18 @@ import {
 } from '@mancho-school-t22/graphql-types';
 import { AppSyncEvent } from '../../common/appsync-event-types';
 import { dynamoDb } from '../../clients/dynamo-db';
-import { buildHandler } from '../../common/build-handler';
+import { Resolver, ResolverMap, buildHandler } from '../../common/build-handler';
 import { testIdentity } from './testHelpers';
 
 describe('devices handler tests', () => {
+    interface MockResolvers extends ResolverMap {
+        existingFieldName: Resolver<{ input: string }, { output: string }>;
+    }
+
+    const mockResolvers: MockResolvers = {
+        existingFieldName: jest.fn(),
+    };
+
     const mockDeviceResolvers = {
         T22ListDevices: jest.fn(),
         T22CreateDevice: jest.fn(),
@@ -17,12 +25,13 @@ describe('devices handler tests', () => {
     };
 
     const mockDevicesHandler = buildHandler(mockDeviceResolvers);
+    const handlerWithMockResolvers = buildHandler(mockResolvers);
 
     beforeEach(() => {
         jest.clearAllMocks();
     });
 
-    it('should throw error for an unsupported field name', async () => {
+    it('should throw error for an non existing field name', async () => {
         const event: AppSyncEvent = {
             arguments: {},
             info: {
@@ -30,22 +39,24 @@ describe('devices handler tests', () => {
             },
         };
 
-        await expect(mockDevicesHandler(event)).rejects.toThrow('Unsupported action.');
+        await expect(handlerWithMockResolvers(event)).rejects.toThrow('Unsupported action.');
     });
 
-    it('should call listDevices()', async () => {
+    it('should call an existing resolver', async () => {
         const event: AppSyncEvent = {
-            arguments: {},
+            arguments: {
+                input: { a: 'b' },
+            },
             info: {
-                fieldName: 'T22ListDevices',
+                fieldName: 'existingFieldName',
             },
             identity: testIdentity,
         };
 
-        await mockDevicesHandler(event);
+        await handlerWithMockResolvers(event);
 
-        expect(mockDeviceResolvers.T22ListDevices).toHaveBeenCalledTimes(1);
-        expect(mockDeviceResolvers.T22ListDevices).toHaveBeenCalledWith(dynamoDb, undefined, testIdentity);
+        expect(mockResolvers.existingFieldName).toHaveBeenCalledTimes(1);
+        expect(mockResolvers.existingFieldName).toHaveBeenCalledWith(dynamoDb, { a: 'b' }, testIdentity);
     });
 
     it('should call createDevice() with parameter from event', async () => {
