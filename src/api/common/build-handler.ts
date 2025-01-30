@@ -1,12 +1,7 @@
 import { AppSyncIdentity } from 'aws-lambda';
-import { DBClient, dynamoDb } from '../clients/dynamo-db';
 import { AppSyncEvent } from './appsync-event-types';
 
-export type Resolver<TInput, TOutput> = (
-    dbClient: DBClient,
-    input: TInput,
-    identity: AppSyncIdentity,
-) => Promise<TOutput>;
+export type Resolver<TInput, TOutput> = (input: TInput, identity: AppSyncIdentity) => Promise<TOutput>;
 
 export interface ResolverMap {
     [key: string]: Resolver<any, any>;
@@ -22,6 +17,6 @@ export function buildHandler<TResolvers extends ResolverMap>(resolvers: TResolve
             throw new Error('Unsupported action.');
         }
 
-        return await resolver(dynamoDb, args.input, event.identity);
+        return await resolver(args.input, event.identity);
     };
 }
