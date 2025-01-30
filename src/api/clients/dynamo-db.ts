@@ -41,6 +41,7 @@ export const dynamoDb: DBClient = {
                         // from the same user will come, it will be rejected by ConditionExpression in the put()
                         Put: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
+                            // TODO extract function to create events, test it and move event field to enum generated from infrastructure
                             Item: {
                                 userID: device.creatorID,
                                 deviceID: device.id,
