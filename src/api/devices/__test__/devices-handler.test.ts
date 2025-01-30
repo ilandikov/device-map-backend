@@ -25,12 +25,14 @@ function testCallingOnceWithParameters(spy: jest.SpyInstance, parameters: any[])
     expect(spy).toHaveBeenCalledWith(...parameters);
 }
 
-const mockDevicesHandler = buildDevicesHandler({
+const mockDeviceResolvers = {
     T22ListDevices: jest.fn(),
     T22CreateDevice: jest.fn(),
     T22DeleteDevice: jest.fn(),
     T22ApproveDevice: jest.fn(),
-});
+};
+
+const mockDevicesHandler = buildDevicesHandler(mockDeviceResolvers);
 
 describe('devices handler tests', () => {
     it('should throw error for an unsupported field name', async () => {
