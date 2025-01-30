@@ -3,18 +3,15 @@ import {
     MutationT22CreateDeviceArgs,
     MutationT22DeleteDeviceArgs,
     T22ApproveDeviceInput,
-    T22CreateDeviceInput,
     T22DeleteDeviceInput,
 } from '@mancho-school-t22/graphql-types';
 import { buildDevicesHandler, handler } from '../devices-handler';
 import { AppSyncEvent } from '../../common/appsync-event-types';
-import * as createDevice from '../create-device';
 import * as approveDevice from '../approve-device';
 import * as deleteDevice from '../delete-device';
 import { dynamoDb } from '../../clients/dynamo-db';
 import { testIdentity } from './testHelpers';
 
-const spyCreateDevice = jest.spyOn(createDevice, 'default').mockImplementation();
 const spyApproveDevice = jest.spyOn(approveDevice, 'default').mockImplementation();
 const spyDeleteDevice = jest.spyOn(deleteDevice, 'default').mockImplementation();
 
@@ -72,11 +69,14 @@ describe('devices handler tests', () => {
             identity: testIdentity,
         };
 
-        // @ts-ignore
-        await handler(event);
+        await mockDevicesHandler(event);
 
-        const expectedCreateDeviceInput: T22CreateDeviceInput = { location: { lat: 1, lon: 2 } };
-        testCallingOnceWithParameters(spyCreateDevice, [dynamoDb, expectedCreateDeviceInput, testIdentity]);
+        expect(mockDeviceResolvers.T22CreateDevice).toHaveBeenCalledTimes(1);
+        expect(mockDeviceResolvers.T22CreateDevice).toHaveBeenCalledWith(
+            dynamoDb,
+            { location: { lat: 1, lon: 2 } },
+            testIdentity,
+        );
     });
 
     it('should call approveDevice() with parameter from event', async () => {
