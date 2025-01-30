@@ -8,16 +8,16 @@ import { AppSyncEvent } from '../../common/appsync-event-types';
 import { dynamoDb } from '../../clients/dynamo-db';
 import { testIdentity } from './testHelpers';
 
-const mockDeviceResolvers = {
-    T22ListDevices: jest.fn(),
-    T22CreateDevice: jest.fn(),
-    T22DeleteDevice: jest.fn(),
-    T22ApproveDevice: jest.fn(),
-};
-
-const mockDevicesHandler = buildDevicesHandler(mockDeviceResolvers);
-
 describe('devices handler tests', () => {
+    const mockDeviceResolvers = {
+        T22ListDevices: jest.fn(),
+        T22CreateDevice: jest.fn(),
+        T22DeleteDevice: jest.fn(),
+        T22ApproveDevice: jest.fn(),
+    };
+
+    const mockDevicesHandler = buildDevicesHandler(mockDeviceResolvers);
+
     beforeEach(() => {
         jest.clearAllMocks();
     });
