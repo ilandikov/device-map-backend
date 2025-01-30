@@ -7,7 +7,7 @@ describe('getUser tests', () => {
         const result = await getUser(resolvingUsersClient, testIdentity);
 
         expect(result).toEqual({
-            id: 'this is a test user id with 100500 points',
+            id: 'd63b43e5-b1d7-4574-b612-bb692135b820',
             points: 100500,
         });
     });
