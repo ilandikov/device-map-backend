@@ -78,7 +78,6 @@ export const dynamoDb: DBClient = {
                             ExpressionAttributeValues: {
                                 ':lastUpdate': lastUpdate,
                                 ':increment': 1,
-                                ':approverID': approverID,
                             },
                         },
                     },
