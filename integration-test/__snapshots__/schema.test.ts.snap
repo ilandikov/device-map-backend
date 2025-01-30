@@ -19,6 +19,9 @@ exports[`schema tests should verify query operations 1`] = `
   {
     "name": "T22ListDevices",
   },
+  {
+    "name": "T22GetUser",
+  },
 ]
 `;
 
@@ -70,6 +73,17 @@ exports[`schema tests should verify types 1`] = `
       },
     ],
     "name": "T22Location",
+  },
+  {
+    "fields": [
+      {
+        "name": "id",
+      },
+      {
+        "name": "points",
+      },
+    ],
+    "name": "T22GetUserResponse",
   },
   {
     "fields": [
