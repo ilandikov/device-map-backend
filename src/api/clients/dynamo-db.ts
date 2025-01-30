@@ -56,44 +56,43 @@ export const dynamoDb: DBClient = {
             .then(),
     approveDevice: (id, lastUpdate, approverID) =>
         new DocumentClient()
-            .update({
-                TableName: `${DEVICES_TABLE_NAME}`,
-                Key: { id },
-                UpdateExpression: `
-        SET lastUpdate = :lastUpdate
-        ADD approvals :increment
-      `,
-                ExpressionAttributeValues: {
-                    ':lastUpdate': lastUpdate,
-                    ':increment': 1,
-                    ':approverID': approverID,
-                },
-                // TODO add a catch for this case
-                // TODO
-                // Once this is moved in the queue, this check is not needed since it will already be done in storeApproveDeviceEvent()
-                ConditionExpression: 'creatorID <> :approverID',
-                ReturnValues: 'UPDATED_NEW',
+            .transactWrite({
+                TransactItems: [
+                    {
+                        Update: {
+                            TableName: `${DEVICES_TABLE_NAME}`,
+                            Key: { id },
+                            UpdateExpression: `
+                                SET lastUpdate = :lastUpdate
+                                ADD approvals :increment
+                            `,
+                            ExpressionAttributeValues: {
+                                ':lastUpdate': lastUpdate,
+                                ':increment': 1,
+                                ':approverID': approverID,
+                            },
+                            // TODO add a catch for this case
+                            // TODO once this is moved in the queue, this check is not needed since it will already be done in storeApproveDeviceEvent()
+                            ConditionExpression: 'creatorID <> :approverID',
+                        },
+                    },
+                    {
+                        Put: {
+                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
+                            Item: { userID: approverID, deviceID: id, date: lastUpdate, event: 'APPROVE' },
+                            // This restricts approval by user who created the device - they will already have a CREATE event
+                            // with same PK (deviceID) and SK (userID).
+                            ConditionExpression: 'attribute_not_exists(userID) AND attribute_not_exists(deviceID)',
+                        },
+                    },
+                ],
             })
             .promise()
-            .then((output) => ({
-                id,
-                // TODO what to do here if Attributes is undefined?
-                lastUpdate: (output.Attributes as T22ApproveDeviceResponse).lastUpdate,
-            })),
+            .then(() => ({ id, lastUpdate })),
     deleteDevice: (id) =>
         new DocumentClient()
             .delete({ TableName: `${DEVICES_TABLE_NAME}`, Key: { id } })
             .promise()
             .then(),
-    storeApproveDeviceEvent: (userID, deviceID, date) =>
-        new DocumentClient()
-            .put({
-                TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                Item: { userID, deviceID, date, event: 'APPROVE' },
-                // This restricts approval by user who created the device - they will already have a CREATE event
-                // with same PK (deviceID) and SK (userID).
-                ConditionExpression: 'attribute_not_exists(userID) AND attribute_not_exists(deviceID)',
-            })
-            .promise()
-            .then(),
+    storeApproveDeviceEvent: () => Promise.resolve(null),
 };
