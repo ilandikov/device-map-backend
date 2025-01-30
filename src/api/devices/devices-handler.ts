@@ -18,9 +18,9 @@ export const handler = chainHandlers(
     }),
 );
 
-export function buildDevicesHandler<TResolvers extends Record<string, Resolver<any, any>>>(
-    deviceResolvers: TResolvers,
-) {
+type ResolverMap = Record<string, Resolver<any, any>>;
+
+export function buildDevicesHandler<TResolvers extends ResolverMap>(deviceResolvers: TResolvers) {
     return async (event: AppSyncEvent) => {
         const { info, arguments: args } = event;
 
