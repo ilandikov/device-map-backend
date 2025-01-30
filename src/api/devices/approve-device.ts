@@ -14,5 +14,8 @@ export default async function approveDevice(
 
     await dbClient.storeApproveDeviceEvent(approverID, deviceID, lastUpdate);
 
+    // TODO
+    // This should be removed and put into a queue. The approval count can be updated on the frontend,
+    // we will need to answer only with the lastUpdate
     return await dbClient.approveDevice(deviceID, lastUpdate, approverID);
 }

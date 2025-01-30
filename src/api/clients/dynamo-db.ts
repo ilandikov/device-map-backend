@@ -25,7 +25,32 @@ export const dynamoDb: DBClient = {
             })),
     createDevice: (device) =>
         new DocumentClient()
-            .put({ TableName: `${DEVICES_TABLE_NAME}`, Item: device })
+            .transactWrite({
+                TransactItems: [
+                    {
+                        // TODO
+                        // This should be removed and put into a queue. The data can be returned from the event.
+                        // Probably will need to store the device object into the event and answer with it.
+                        Put: {
+                            TableName: `${DEVICES_TABLE_NAME}`,
+                            Item: device,
+                        },
+                    },
+                    {
+                        // This will create a CREATE event with PK=deviceID, SK=userID, so when an approval event
+                        // from the same user will come, it will be rejected by ConditionExpression in the put()
+                        Put: {
+                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
+                            Item: {
+                                userID: device.creatorID,
+                                deviceID: device.id,
+                                timestamp: device.createdDate,
+                                event: 'CREATE',
+                            },
+                        },
+                    },
+                ],
+            })
             .promise()
             .then(),
     approveDevice: (id, lastUpdate, approverID) =>
@@ -43,6 +68,8 @@ export const dynamoDb: DBClient = {
                     ':approverID': approverID,
                 },
                 // TODO add a catch for this case
+                // TODO
+                // Once this is moved in the queue, this check is not needed since it will already be done in storeApproveDeviceEvent()
                 ConditionExpression: 'creatorID <> :approverID',
                 ReturnValues: 'UPDATED_NEW',
             })
@@ -62,6 +89,8 @@ export const dynamoDb: DBClient = {
             .put({
                 TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
                 Item: { userID, deviceID, date, event: 'APPROVE' },
+                // This restricts approval by user who created the device - they will already have a CREATE event
+                // with same PK (deviceID) and SK (userID).
                 ConditionExpression: 'attribute_not_exists(userID) AND attribute_not_exists(deviceID)',
             })
             .promise()
