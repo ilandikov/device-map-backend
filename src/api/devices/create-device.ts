@@ -4,7 +4,7 @@ import { AppSyncIdentity } from 'aws-lambda';
 import { DBClient } from '../clients/dynamo-db';
 import { getUserID } from '../common/appsync-event-types';
 
-export default async function createDevice(
+export async function createDevice(
     dbClient: DBClient,
     createDeviceInput: T22CreateDeviceInput,
     identity: AppSyncIdentity,

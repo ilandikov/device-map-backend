@@ -1,6 +1,6 @@
-import createDevice from '../create-device';
 import { rejectingClient, resolvingClient } from '../__mocks__/dynamo-db';
 import { getUserID } from '../../common/appsync-event-types';
+import { createDevice } from '../create-device';
 import { testIdentity } from './testHelpers';
 
 jest.mock('uuid', () => ({

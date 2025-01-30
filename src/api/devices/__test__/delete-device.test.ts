@@ -1,5 +1,5 @@
-import deleteDevice from '../delete-device';
 import { rejectingClient, resolvingClient } from '../__mocks__/dynamo-db';
+import { deleteDevice } from '../delete-device';
 
 describe('deleteDevice tests', () => {
     it('should report the number of deleted devices', async () => {
