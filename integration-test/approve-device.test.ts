@@ -50,10 +50,11 @@ describe('approve device - integration', () => {
                 {
                     path: ['T22ApproveDevice'],
                     data: null,
-                    errorType: 'ConditionalCheckFailedException',
+                    errorType: 'TransactionCanceledException',
                     errorInfo: null,
                     locations: [{ line: 2, column: 5, sourceName: null }],
-                    message: 'The conditional request failed',
+                    message:
+                        'Transaction cancelled, please refer cancellation reasons for specific reasons [ConditionalCheckFailed, None]',
                 },
             ],
         });
@@ -71,10 +72,11 @@ describe('approve device - integration', () => {
                 {
                     path: ['T22ApproveDevice'],
                     data: null,
-                    errorType: 'ConditionalCheckFailedException',
+                    errorType: 'TransactionCanceledException',
                     errorInfo: null,
                     locations: [{ line: 2, column: 5, sourceName: null }],
-                    message: 'The conditional request failed',
+                    message:
+                        'Transaction cancelled, please refer cancellation reasons for specific reasons [ConditionalCheckFailed, None]',
                 },
             ],
         });
