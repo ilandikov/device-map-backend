@@ -10,12 +10,12 @@ export default async function createDevice(
     identity: AppSyncIdentity,
 ): Promise<T22CreateDeviceResponse> {
     const createdDate = Date.now();
+
     const newDevice: T22Device = {
         id: v4(),
         createdDate: createdDate,
         creatorID: getUserID(identity),
-        // TODO refactor and set location field explicitly
-        ...createDeviceInput,
+        location: createDeviceInput.location,
         approvals: 0,
         lastUpdate: createdDate,
     };
