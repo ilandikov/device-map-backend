@@ -28,12 +28,17 @@ export const dynamoDb: DBClient = {
             .transactWrite({
                 TransactItems: [
                     {
+                        // TODO
+                        // This should be removed and put into a queue. The data can be returned from the event.
+                        // Probably will need to store the device object into the event and answer with it.
                         Put: {
                             TableName: `${DEVICES_TABLE_NAME}`,
                             Item: device,
                         },
                     },
                     {
+                        // This will create a CREATE event with PK=deviceID, SK=userID, so when an approval event
+                        // from the same user will come, it will be rejected by ConditionExpression in the put()
                         Put: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
                             Item: {
