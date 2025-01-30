@@ -8,14 +8,15 @@ import deleteDevice from './delete-device';
 import listDevices from './list-devices';
 import approveDevice from './approve-device';
 
-const deviceResolvers: DeviceResolvers = {
-    T22ListDevices: async (dbClient) => await listDevices(dbClient),
-    T22CreateDevice: async (dbClient, input, identity) => await createDevice(dbClient, input, identity),
-    T22DeleteDevice: async (dbClient, input) => await deleteDevice(dbClient, input),
-    T22ApproveDevice: async (dbClient, input, identity) => await approveDevice(dbClient, input, identity),
-};
-
-export const handler = chainHandlers(defaultHandler, buildDevicesHandler(deviceResolvers));
+export const handler = chainHandlers(
+    defaultHandler,
+    buildDevicesHandler({
+        T22ListDevices: async (dbClient) => await listDevices(dbClient),
+        T22CreateDevice: async (dbClient, input, identity) => await createDevice(dbClient, input, identity),
+        T22DeleteDevice: async (dbClient, input) => await deleteDevice(dbClient, input),
+        T22ApproveDevice: async (dbClient, input, identity) => await approveDevice(dbClient, input, identity),
+    }),
+);
 
 function buildDevicesHandler(deviceResolvers: DeviceResolvers) {
     return async (event: AppSyncEvent) => {
