@@ -15,7 +15,7 @@ import { listDevices } from './list-devices';
 import { deleteDevice } from './delete-device';
 import { approveDevice } from './approve-device';
 
-export interface DeviceResolvers extends ResolverMap {
+interface DeviceResolvers extends ResolverMap {
     T22ListDevices: Resolver<any, T22ListDevicesResponse>;
     T22CreateDevice: Resolver<T22CreateDeviceInput, T22CreateDeviceResponse>;
     T22DeleteDevice: Resolver<T22DeleteDeviceInput, T22DeleteDeviceResponse>;
