@@ -5,7 +5,7 @@ import {
 } from '@mancho-school-t22/graphql-types';
 import { AppSyncEvent } from '../../common/appsync-event-types';
 import { dynamoDb } from '../../clients/dynamo-db';
-import { buildHandler } from '../../common/handlers';
+import { buildHandler } from '../../common/build-handler';
 import { testIdentity } from './testHelpers';
 
 describe('devices handler tests', () => {

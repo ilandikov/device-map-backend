@@ -9,7 +9,7 @@ import {
     T22ListDevicesResponse,
 } from '@mancho-school-t22/graphql-types';
 import { chainHandlers, defaultHandler } from '../middlewares';
-import { Resolver, ResolverMap, buildHandler } from '../common/handlers';
+import { Resolver, ResolverMap, buildHandler } from '../common/build-handler';
 import { createDevice } from './create-device';
 import { listDevices } from './list-devices';
 import { deleteDevice } from './delete-device';
