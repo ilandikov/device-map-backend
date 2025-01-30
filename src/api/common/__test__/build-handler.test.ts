@@ -1,7 +1,7 @@
-import { AppSyncEvent } from '../../common/appsync-event-types';
+import { AppSyncEvent } from '../appsync-event-types';
 import { dynamoDb } from '../../clients/dynamo-db';
-import { Resolver, ResolverMap, buildHandler } from '../../common/build-handler';
-import { testIdentity } from './testHelpers';
+import { Resolver, ResolverMap, buildHandler } from '../build-handler';
+import { testIdentity } from '../../devices/__test__/testHelpers';
 
 describe('devices handler tests', () => {
     interface MockResolvers extends ResolverMap {
