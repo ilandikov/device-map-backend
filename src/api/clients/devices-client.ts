@@ -2,7 +2,7 @@ import { T22ApproveDeviceResponse, T22Device, T22ListDevicesResponse } from '@ma
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 
-export interface DBClient {
+export interface DevicesClient {
     listDevices: () => Promise<T22ListDevicesResponse>;
     createDevice: (device: T22Device) => Promise<null>;
     approveDevice: (id: string, lastUpdate: number, approverID: string) => Promise<T22ApproveDeviceResponse>;
@@ -13,7 +13,7 @@ validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME'])
 
 const { DEVICES_TABLE_NAME, DEVICE_EVENTS_TABLE_NAME } = process.env;
 
-export const dynamoDb: DBClient = {
+export const devicesClient: DevicesClient = {
     listDevices: () =>
         new DocumentClient()
             .scan({ TableName: `${DEVICES_TABLE_NAME}` })
