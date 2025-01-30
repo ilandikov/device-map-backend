@@ -11,6 +11,6 @@ export interface UserResolvers extends ResolverMap {
 export const handler = chainHandlers(
     defaultHandler,
     buildHandler<UserResolvers>({
-        T22GetUser: () => getUser(usersClient),
+        T22GetUser: (_, identity) => getUser(usersClient, identity),
     }),
 );
