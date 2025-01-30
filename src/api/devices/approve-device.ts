@@ -1,7 +1,7 @@
 import { T22ApproveDeviceInput, T22ApproveDeviceResponse } from '@mancho-school-t22/graphql-types';
 import { AppSyncIdentity } from 'aws-lambda';
 import { DBClient } from '../clients/dynamo-db';
-import { getCreatorID } from './create-device';
+import { getCreatorID } from '../common/appsync-event-types';
 
 export default async function approveDevice(
     dbClient: DBClient,
