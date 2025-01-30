@@ -3,7 +3,7 @@ import { AppSyncIdentity } from 'aws-lambda';
 import { DBClient } from '../clients/dynamo-db';
 import { getUserID } from '../common/appsync-event-types';
 
-export default async function approveDevice(
+export async function approveDevice(
     dbClient: DBClient,
     approveDeviceInput: T22ApproveDeviceInput,
     identity: AppSyncIdentity,

@@ -3,10 +3,10 @@ import { AppSyncEvent } from '../common/appsync-event-types';
 import { chainHandlers, defaultHandler } from '../middlewares';
 import { dynamoDb } from '../clients/dynamo-db';
 import { DeviceResolvers } from '../common/handlers';
-import createDevice from './create-device';
-import deleteDevice from './delete-device';
-import listDevices from './list-devices';
-import approveDevice from './approve-device';
+import { createDevice } from './create-device';
+import { listDevices } from './list-devices';
+import { deleteDevice } from './delete-device';
+import { approveDevice } from './approve-device';
 
 export const handler = chainHandlers(
     defaultHandler,
