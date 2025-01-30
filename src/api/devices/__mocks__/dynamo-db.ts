@@ -1,6 +1,6 @@
-import { DBClient } from '../../clients/dynamo-db';
+import { DevicesClient } from '../../clients/devices-client';
 
-export const resolvingClient: DBClient = {
+export const resolvingClient: DevicesClient = {
     listDevices: () =>
         Promise.resolve({
             devices: [
@@ -24,7 +24,7 @@ export const resolvingClient: DBClient = {
     deleteDevice: (_) => Promise.resolve(null),
 };
 
-export const rejectingClient: DBClient = {
+export const rejectingClient: DevicesClient = {
     listDevices: () => Promise.reject(new Error('Could not read DB')),
     createDevice: () => Promise.reject(new Error('Could not write in DB')),
     approveDevice: () => Promise.reject(new Error('Could not update devices table')),

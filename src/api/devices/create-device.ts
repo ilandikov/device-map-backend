@@ -1,11 +1,11 @@
 import { v4 } from 'uuid';
 import { T22CreateDeviceInput, T22CreateDeviceResponse, T22Device } from '@mancho-school-t22/graphql-types';
 import { AppSyncIdentity } from 'aws-lambda';
-import { DBClient } from '../clients/dynamo-db';
+import { DevicesClient } from '../clients/devices-client';
 import { getUserID } from '../common/appsync-event-types';
 
 export async function createDevice(
-    dbClient: DBClient,
+    dbClient: DevicesClient,
     createDeviceInput: T22CreateDeviceInput,
     identity: AppSyncIdentity,
 ): Promise<T22CreateDeviceResponse> {
