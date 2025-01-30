@@ -44,7 +44,7 @@ export const dynamoDb: DBClient = {
                             Item: {
                                 userID: device.creatorID,
                                 deviceID: device.id,
-                                timestamp: device.createdDate,
+                                date: device.createdDate,
                                 event: 'CREATE',
                             },
                         },
