@@ -3,7 +3,7 @@ import {
     MutationT22CreateDeviceArgs,
     MutationT22DeleteDeviceArgs,
 } from '@mancho-school-t22/graphql-types';
-import { buildDevicesHandler } from '../devices-handler';
+import { buildHandler } from '../devices-handler';
 import { AppSyncEvent } from '../../common/appsync-event-types';
 import { dynamoDb } from '../../clients/dynamo-db';
 import { testIdentity } from './testHelpers';
@@ -16,7 +16,7 @@ describe('devices handler tests', () => {
         T22ApproveDevice: jest.fn(),
     };
 
-    const mockDevicesHandler = buildDevicesHandler(mockDeviceResolvers);
+    const mockDevicesHandler = buildHandler(mockDeviceResolvers);
 
     beforeEach(() => {
         jest.clearAllMocks();

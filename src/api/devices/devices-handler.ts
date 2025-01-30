@@ -10,7 +10,7 @@ import { approveDevice } from './approve-device';
 
 export const handler = chainHandlers(
     defaultHandler,
-    buildDevicesHandler<DeviceResolvers>({
+    buildHandler<DeviceResolvers>({
         T22ListDevices: async (dbClient) => await listDevices(dbClient),
         T22CreateDevice: async (dbClient, input, identity) => await createDevice(dbClient, input, identity),
         T22DeleteDevice: async (dbClient, input) => await deleteDevice(dbClient, input),
@@ -22,16 +22,16 @@ export interface ResolverMap {
     [key: string]: Resolver<any, any>;
 }
 
-export function buildDevicesHandler<TResolvers extends ResolverMap>(deviceResolvers: TResolvers) {
+export function buildHandler<TResolvers extends ResolverMap>(resolvers: TResolvers) {
     return async (event: AppSyncEvent) => {
         const { info, arguments: args } = event;
 
-        const deviceResolver = deviceResolvers[info.fieldName as keyof TResolvers];
+        const resolver = resolvers[info.fieldName as keyof TResolvers];
 
-        if (!deviceResolver) {
+        if (!resolver) {
             throw new Error('Unsupported action.');
         }
 
-        return await deviceResolver(dynamoDb, args.input, event.identity);
+        return await resolver(dynamoDb, args.input, event.identity);
     };
 }
