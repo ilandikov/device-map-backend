@@ -5,7 +5,7 @@ import { DevicesClient } from '../clients/devices-client';
 import { getUserID } from '../common/appsync-event-types';
 
 export async function createDevice(
-    dbClient: DevicesClient,
+    devices: DevicesClient,
     createDeviceInput: T22CreateDeviceInput,
     identity: AppSyncIdentity,
 ): Promise<T22CreateDeviceResponse> {
@@ -20,7 +20,7 @@ export async function createDevice(
         lastUpdate: createdDate,
     };
 
-    await dbClient.createDevice(newDevice);
+    await devices.createDevice(newDevice);
 
     return { device: newDevice };
 }

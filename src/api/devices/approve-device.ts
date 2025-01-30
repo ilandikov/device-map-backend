@@ -4,7 +4,7 @@ import { DevicesClient } from '../clients/devices-client';
 import { getUserID } from '../common/appsync-event-types';
 
 export async function approveDevice(
-    dbClient: DevicesClient,
+    devices: DevicesClient,
     approveDeviceInput: T22ApproveDeviceInput,
     identity: AppSyncIdentity,
 ): Promise<T22ApproveDeviceResponse> {
@@ -12,5 +12,5 @@ export async function approveDevice(
     const approverID = getUserID(identity);
     const deviceID = approveDeviceInput.id;
 
-    return await dbClient.approveDevice(deviceID, lastUpdate, approverID);
+    return await devices.approveDevice(deviceID, lastUpdate, approverID);
 }
