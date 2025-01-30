@@ -10,7 +10,11 @@ import {
 import { AppSyncIdentity } from 'aws-lambda';
 import { DBClient } from '../clients/dynamo-db';
 
-type Resolver<TInput, TOutput> = (dbClient: DBClient, input: TInput, identity: AppSyncIdentity) => Promise<TOutput>;
+export type Resolver<TInput, TOutput> = (
+    dbClient: DBClient,
+    input: TInput,
+    identity: AppSyncIdentity,
+) => Promise<TOutput>;
 
 export type DeviceResolvers = {
     T22ListDevices: Resolver<any, T22ListDevicesResponse>;
