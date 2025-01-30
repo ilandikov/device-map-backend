@@ -3,4 +3,4 @@ import { ResolverMap, buildHandler } from '../common/build-handler';
 
 export interface UserResolvers extends ResolverMap {}
 
-export const handler = chainHandlers(defaultHandler, buildHandler<UserResolvers>({} as any));
+export const handler = chainHandlers(defaultHandler, buildHandler<UserResolvers>({}));
