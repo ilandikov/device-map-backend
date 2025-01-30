@@ -7,4 +7,12 @@ export interface UserResolvers extends ResolverMap {
     T22GetUser: Resolver<void, T22GetUserResponse>;
 }
 
-export const handler = chainHandlers(defaultHandler, buildHandler<UserResolvers>({ T22GetUser: () => getUser() }));
+export const handler = chainHandlers(
+    defaultHandler,
+    buildHandler<UserResolvers>({
+        T22GetUser: () =>
+            getUser({
+                getUser: () => Promise.resolve({} as any),
+            }),
+    }),
+);
