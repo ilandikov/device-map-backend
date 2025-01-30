@@ -20,7 +20,7 @@ export type CognitoEvent = BaseTriggerEvent<string>;
 
 export type LambdaEvents = SQSEvent | APIGatewayProxyEvent | APIGatewayTokenAuthorizerEvent | DynamoDBStreamEvent;
 
-export function getCreatorID(identity?: AppSyncIdentity): string {
+export function getUserID(identity?: AppSyncIdentity): string {
     if (!identity) {
         throw new Error('Error! Identity object is missing');
     }
