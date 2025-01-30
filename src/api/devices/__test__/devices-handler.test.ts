@@ -50,19 +50,17 @@ describe('devices handler tests', () => {
 
     it('should call listDevices()', async () => {
         const event: AppSyncEvent = {
-            arguments: {
-                input: 'fakeInput',
-            },
+            arguments: {},
             info: {
                 fieldName: 'T22ListDevices',
             },
-            identity: 'fakeIdentity' as any,
+            identity: testIdentity,
         };
 
         await mockDevicesHandler(event);
 
         expect(mockDeviceResolvers.T22ListDevices).toHaveBeenCalledTimes(1);
-        expect(mockDeviceResolvers.T22ListDevices).toHaveBeenCalledWith(dynamoDb, 'fakeInput', 'fakeIdentity');
+        expect(mockDeviceResolvers.T22ListDevices).toHaveBeenCalledWith(dynamoDb, undefined, testIdentity);
     });
 
     it('should call createDevice() with parameter from event', async () => {
