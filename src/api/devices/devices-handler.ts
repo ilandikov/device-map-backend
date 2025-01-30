@@ -18,7 +18,7 @@ export const handler = chainHandlers(
     }),
 );
 
-function buildDevicesHandler(deviceResolvers: DeviceResolvers) {
+export function buildDevicesHandler(deviceResolvers: DeviceResolvers) {
     return async (event: AppSyncEvent) => {
         const { info, arguments: args } = event;
 

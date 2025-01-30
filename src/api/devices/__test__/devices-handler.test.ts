@@ -6,7 +6,7 @@ import {
     T22CreateDeviceInput,
     T22DeleteDeviceInput,
 } from '@mancho-school-t22/graphql-types';
-import { handler } from '../devices-handler';
+import { buildDevicesHandler, handler } from '../devices-handler';
 import { AppSyncEvent } from '../../common/appsync-event-types';
 import * as listDevices from '../list-devices';
 import * as createDevice from '../create-device';
@@ -25,6 +25,13 @@ function testCallingOnceWithParameters(spy: jest.SpyInstance, parameters: any[])
     expect(spy).toHaveBeenCalledWith(...parameters);
 }
 
+const mockDevicesHandler = buildDevicesHandler({
+    T22ListDevices: jest.fn(),
+    T22CreateDevice: jest.fn(),
+    T22DeleteDevice: jest.fn(),
+    T22ApproveDevice: jest.fn(),
+});
+
 describe('devices handler tests', () => {
     it('should throw error for an unsupported field name', async () => {
         const event: AppSyncEvent = {
@@ -34,8 +41,7 @@ describe('devices handler tests', () => {
             },
         };
 
-        // @ts-ignore
-        await expect(handler(event)).rejects.toThrow('Unsupported action.');
+        await expect(mockDevicesHandler(event)).rejects.toThrow('Unsupported action.');
     });
 
     it('should call listDevices()', async () => {
