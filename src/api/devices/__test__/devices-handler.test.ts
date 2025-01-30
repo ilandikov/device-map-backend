@@ -3,9 +3,9 @@ import {
     MutationT22CreateDeviceArgs,
     MutationT22DeleteDeviceArgs,
 } from '@mancho-school-t22/graphql-types';
-import { buildHandler } from '../devices-handler';
 import { AppSyncEvent } from '../../common/appsync-event-types';
 import { dynamoDb } from '../../clients/dynamo-db';
+import { buildHandler } from '../../common/handlers';
 import { testIdentity } from './testHelpers';
 
 describe('devices handler tests', () => {
