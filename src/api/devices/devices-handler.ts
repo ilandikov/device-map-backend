@@ -18,7 +18,7 @@ export const handler = chainHandlers(
     }),
 );
 
-interface ResolverMap {
+export interface ResolverMap {
     [key: string]: Resolver<any, any>;
 }
 
