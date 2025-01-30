@@ -71,9 +71,6 @@ export const dynamoDb: DBClient = {
                                 ':increment': 1,
                                 ':approverID': approverID,
                             },
-                            // TODO add a catch for this case
-                            // TODO once this is moved in the queue, this check is not needed since it will already be done in storeApproveDeviceEvent()
-                            ConditionExpression: 'creatorID <> :approverID',
                         },
                     },
                     {
