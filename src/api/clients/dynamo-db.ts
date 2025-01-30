@@ -25,7 +25,27 @@ export const dynamoDb: DBClient = {
             })),
     createDevice: (device) =>
         new DocumentClient()
-            .put({ TableName: `${DEVICES_TABLE_NAME}`, Item: device })
+            .transactWrite({
+                TransactItems: [
+                    {
+                        Put: {
+                            TableName: `${DEVICES_TABLE_NAME}`,
+                            Item: device,
+                        },
+                    },
+                    {
+                        Put: {
+                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
+                            Item: {
+                                userID: device.creatorID,
+                                deviceID: device.id,
+                                timestamp: device.createdDate,
+                                event: 'CREATE',
+                            },
+                        },
+                    },
+                ],
+            })
             .promise()
             .then(),
     approveDevice: (id, lastUpdate, approverID) =>
