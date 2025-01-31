@@ -16,8 +16,7 @@ export const usersClient: UsersClient = {
             .get({ TableName: `${USERS_TABLE_NAME}`, Key: { id } })
             .promise()
             .then((output) => ({
-                // TODO remove the ! and add proper error treatment
-                id: output.Item!.id,
-                points: output.Item!.points ?? 0,
+                id,
+                points: output.Item?.points ?? 0,
             })),
 };
