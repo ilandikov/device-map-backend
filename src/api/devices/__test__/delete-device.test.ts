@@ -1,4 +1,4 @@
-import { rejectingClient, resolvingClient } from '../__mocks__/dynamo-db';
+import { rejectingClient, resolvingClient } from '../__mocks__/mock-devices-client';
 import { deleteDevice } from '../delete-device';
 
 describe('deleteDevice tests', () => {
