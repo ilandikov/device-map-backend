@@ -15,12 +15,8 @@ export const usersClient: UsersClient = {
         new DocumentClient()
             .get({ TableName: `${USERS_TABLE_NAME}`, Key: { id } })
             .promise()
-            .then((output) => {
-                console.log(output);
-                return {
-                    // TODO remove the ! and add proper error treatment
-                    id: output.Item!.id,
-                    points: output.Item!.points ?? 0,
-                };
-            }),
+            .then((output) => ({
+                id,
+                points: output.Item?.points ?? 0,
+            })),
 };
