@@ -3,10 +3,10 @@ import { validateEnvironmentVariables } from '@mancho.devs/validations';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 
 export interface DevicesClient {
-    listDevices: () => Promise<T22ListDevicesResponse>;
-    createDevice: (device: T22Device) => Promise<null>;
-    approveDevice: (id: string, lastUpdate: number, approverID: string) => Promise<T22ApproveDeviceResponse>;
-    deleteDevice: (id: string) => Promise<null>;
+    list: () => Promise<T22ListDevicesResponse>;
+    create: (device: T22Device) => Promise<null>;
+    approve: (id: string, lastUpdate: number, approverID: string) => Promise<T22ApproveDeviceResponse>;
+    delete: (id: string) => Promise<null>;
 }
 
 validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME']);
@@ -14,7 +14,7 @@ validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME'])
 const { DEVICES_TABLE_NAME, DEVICE_EVENTS_TABLE_NAME } = process.env;
 
 export const devicesClient: DevicesClient = {
-    listDevices: () =>
+    list: () =>
         new DocumentClient()
             .scan({ TableName: `${DEVICES_TABLE_NAME}` })
             .promise()
@@ -22,7 +22,7 @@ export const devicesClient: DevicesClient = {
                 devices: (output.Items || []) as T22Device[],
                 count: output.Count || 0,
             })),
-    createDevice: (device) =>
+    create: (device) =>
         new DocumentClient()
             .transactWrite({
                 TransactItems: [
@@ -53,7 +53,7 @@ export const devicesClient: DevicesClient = {
             })
             .promise()
             .then(),
-    approveDevice: (id, lastUpdate, approverID) =>
+    approve: (id, lastUpdate, approverID) =>
         new DocumentClient()
             .transactWrite({
                 TransactItems: [
@@ -84,7 +84,7 @@ export const devicesClient: DevicesClient = {
             })
             .promise()
             .then(() => ({ id, lastUpdate })),
-    deleteDevice: (id) =>
+    delete: (id) =>
         new DocumentClient()
             .delete({ TableName: `${DEVICES_TABLE_NAME}`, Key: { id } })
             .promise()

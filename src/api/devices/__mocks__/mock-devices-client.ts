@@ -1,7 +1,7 @@
 import { DevicesClient } from '../../clients/devices-client';
 
 export const resolvingClient: DevicesClient = {
-    listDevices: () =>
+    list: () =>
         Promise.resolve({
             devices: [
                 {
@@ -19,14 +19,14 @@ export const resolvingClient: DevicesClient = {
             ],
             count: 2,
         }),
-    createDevice: (_) => Promise.resolve(null),
-    approveDevice: jest.fn().mockImplementation((id, lastUpdate) => Promise.resolve({ id, lastUpdate })),
-    deleteDevice: (_) => Promise.resolve(null),
+    create: (_) => Promise.resolve(null),
+    approve: jest.fn().mockImplementation((id, lastUpdate) => Promise.resolve({ id, lastUpdate })),
+    delete: (_) => Promise.resolve(null),
 };
 
 export const rejectingClient: DevicesClient = {
-    listDevices: () => Promise.reject(new Error('Could not read DB')),
-    createDevice: () => Promise.reject(new Error('Could not write in DB')),
-    approveDevice: () => Promise.reject(new Error('Could not update devices table')),
-    deleteDevice: () => Promise.reject(new Error('Could not delete from DB')),
+    list: () => Promise.reject(new Error('Could not read DB')),
+    create: () => Promise.reject(new Error('Could not write in DB')),
+    approve: () => Promise.reject(new Error('Could not update devices table')),
+    delete: () => Promise.reject(new Error('Could not delete from DB')),
 };
