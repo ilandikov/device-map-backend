@@ -5,7 +5,7 @@ export async function deleteDevice(
     devices: DevicesClient,
     deleteDeviceInput: T22DeleteDeviceInput,
 ): Promise<T22DeleteDeviceResponse> {
-    await devices.deleteDevice(deleteDeviceInput.id);
+    await devices.delete(deleteDeviceInput.id);
 
     return { id: deleteDeviceInput.id };
 }

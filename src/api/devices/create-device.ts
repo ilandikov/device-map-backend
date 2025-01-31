@@ -20,7 +20,7 @@ export async function createDevice(
         lastUpdate: createdDate,
     };
 
-    await devices.createDevice(newDevice);
+    await devices.create(newDevice);
 
     return { device: newDevice };
 }
