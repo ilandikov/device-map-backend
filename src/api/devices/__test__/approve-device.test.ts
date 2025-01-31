@@ -1,4 +1,4 @@
-import { rejectingClient, resolvingClient } from '../__mocks__/dynamo-db';
+import { rejectingClient, resolvingClient } from '../__mocks__/mock-devices-client';
 import { approveDevice } from '../approve-device';
 import { randomTimestamp, testIdentity } from './testHelpers';
 

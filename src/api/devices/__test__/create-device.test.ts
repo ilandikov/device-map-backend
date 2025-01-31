@@ -1,4 +1,4 @@
-import { rejectingClient, resolvingClient } from '../__mocks__/dynamo-db';
+import { rejectingClient, resolvingClient } from '../__mocks__/mock-devices-client';
 import { getUserID } from '../../common/appsync-event-types';
 import { createDevice } from '../create-device';
 import { testIdentity } from './testHelpers';
