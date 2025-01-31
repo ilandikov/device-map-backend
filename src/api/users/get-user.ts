@@ -4,5 +4,6 @@ import { getUserID } from '../common/appsync-event-types';
 import { UsersClient } from './users-client';
 
 export async function getUser(usersClient: UsersClient, identity: AppSyncIdentity): Promise<T22GetUserResponse> {
-    return await usersClient.getUser(getUserID(identity));
+    const userID = getUserID(identity);
+    return await usersClient.getUser(userID);
 }
