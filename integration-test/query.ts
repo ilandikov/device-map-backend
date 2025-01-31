@@ -54,6 +54,17 @@ query {
     variables: {},
 };
 
+export const getUserQuery = {
+    query: `
+query {
+    T22GetUser {
+        id
+        points
+    }
+}`,
+    variables: {},
+};
+
 export const introspectOperations = {
     query: `
 {
