@@ -1,0 +1,20 @@
+import { getUser } from '../get-user';
+import { rejectingUsersClient, resolvingUsersClient } from '../__mocks__/users-client';
+import { testIdentity } from '../../devices/__test__/testHelpers';
+
+describe('getUser tests', () => {
+    it('should return something', async () => {
+        const result = await getUser(resolvingUsersClient, testIdentity);
+
+        expect(result).toEqual({
+            id: 'd63b43e5-b1d7-4574-b612-bb692135b820',
+            points: 100500,
+        });
+    });
+
+    it('should throw an error', () => {
+        const call = async () => await getUser(rejectingUsersClient, testIdentity);
+
+        expect(call).rejects.toThrow('Could not get user');
+    });
+});
