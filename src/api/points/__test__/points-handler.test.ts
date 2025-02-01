@@ -75,7 +75,7 @@ describe('points handler tests', () => {
         expect(await pointsHandler(eventWithoutRecords)).toEqual(null);
     });
 
-    it.failing('should handle one approve device event', async () => {
+    it('should handle one approve device event', async () => {
         expect(await pointsHandler(eventWithApproveDevice)).toEqual(null);
 
         expect(resolvingUsersClient.addPoints).toHaveBeenCalledTimes(1);
