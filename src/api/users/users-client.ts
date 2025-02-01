@@ -20,5 +20,14 @@ export const usersClient: UsersClient = {
                 id,
                 points: output.Item?.points ?? 0,
             })),
-    addPoints: () => Promise.resolve(),
+    addPoints: (id, award) =>
+        new DocumentClient()
+            .update({
+                TableName: `${USERS_TABLE_NAME}`,
+                Key: { id },
+                UpdateExpression: 'ADD points :award',
+                ExpressionAttributeValues: { ':award': award },
+            })
+            .promise()
+            .then(),
 };
