@@ -11,11 +11,11 @@ export function buildPointsHandler(users: UsersClient): SQSHandler {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
         for (const record of event.Records) {
-            const message = JSON.parse(record.body);
-            const dynamoRecord = message.detail.dynamodb;
-            const newImage = dynamoRecord.NewImage;
-
             try {
+                const message = JSON.parse(record.body);
+                const dynamoRecord = message.detail.dynamodb;
+                const newImage = dynamoRecord.NewImage;
+
                 await users.addPoints(newImage.userID.S, 10);
             } catch (error) {
                 batchItemFailures.push({ itemIdentifier: record.messageId });

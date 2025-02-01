@@ -66,6 +66,34 @@ const eventWithApproveDevice: SQSEvent = {
     ],
 };
 
+const eventWithoutDetail = {
+    version: '0',
+    id: '47ea6075-b891-a377-391d-4a1c6a79d091',
+    'detail-type': 'Event from aws:dynamodb',
+    source: 'Pipe betaT22FinikMapsDev-7X5tfVLacrrX',
+    account: '996818757183',
+    time: '2025-01-29T14:56:35Z',
+    region: 'us-west-2',
+    resources: [],
+    detail: {},
+};
+
+const SQSEventWithoutDetail: SQSEvent = {
+    Records: [
+        {
+            messageId: 'record-with-body-without-detail',
+            receiptHandle: 'xyz-789',
+            body: JSON.stringify(eventWithoutDetail),
+            attributes: {} as any,
+            messageAttributes: {},
+            md5OfBody: '',
+            eventSource: 'aws:sqs',
+            eventSourceARN: 'arn:aws:sqs:us-west-2:123456789012:queue',
+            awsRegion: 'us-west-2',
+        },
+    ],
+};
+
 describe('points handler tests', () => {
     it('should handle event without records', async () => {
         const eventWithoutRecords = {
@@ -91,6 +119,14 @@ describe('points handler tests', () => {
 
         expect(await pointsHandler(eventWithApproveDevice)).toEqual({
             batchItemFailures: [{ itemIdentifier: 'abc-123' }],
+        });
+    });
+
+    it('should report unknown event', async () => {
+        const pointsHandler = buildPointsHandler(resolvingUsersClient);
+
+        expect(await pointsHandler(SQSEventWithoutDetail)).toEqual({
+            batchItemFailures: [{ itemIdentifier: 'record-with-body-without-detail' }],
         });
     });
 });
