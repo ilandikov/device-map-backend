@@ -53,7 +53,7 @@ const approveEvent = {
 const eventWithApproveDevice: SQSEvent = {
     Records: [
         {
-            messageId: 'abc-123',
+            messageId: 'record-with-approve-device-event',
             receiptHandle: 'xyz-789',
             body: JSON.stringify(approveEvent),
             attributes: {} as any,
@@ -118,7 +118,7 @@ describe('points handler tests', () => {
         const pointsHandler = buildPointsHandler(rejectingUsersClient);
 
         expect(await pointsHandler(eventWithApproveDevice)).toEqual({
-            batchItemFailures: [{ itemIdentifier: 'abc-123' }],
+            batchItemFailures: [{ itemIdentifier: 'record-with-approve-device-event' }],
         });
     });
 
