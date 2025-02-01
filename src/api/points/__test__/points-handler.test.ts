@@ -86,9 +86,11 @@ describe('points handler tests', () => {
         expect(resolvingUsersClient.addPoints).toHaveBeenCalledWith('6c79b870-dda5-4fbf-95c8-51b900a39f28', 10);
     });
 
-    it('should handle one approve device event rejection', async () => {
+    it('should report failed approve device event', async () => {
         const pointsHandler = buildPointsHandler(rejectingUsersClient);
 
-        expect(await pointsHandler(eventWithApproveDevice)).toEqual({ batchItemFailures: [] });
+        expect(await pointsHandler(eventWithApproveDevice)).toEqual({
+            batchItemFailures: [{ itemIdentifier: 'abc-123' }],
+        });
     });
 });
