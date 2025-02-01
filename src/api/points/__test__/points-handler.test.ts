@@ -74,13 +74,13 @@ describe('points handler tests', () => {
 
         const pointsHandler = buildPointsHandler(resolvingUsersClient);
 
-        expect(await pointsHandler(eventWithoutRecords)).toEqual(null);
+        expect(await pointsHandler(eventWithoutRecords)).toEqual({ batchItemFailures: [] });
     });
 
     it('should handle one approve device event', async () => {
         const pointsHandler = buildPointsHandler(resolvingUsersClient);
 
-        expect(await pointsHandler(eventWithApproveDevice)).toEqual(null);
+        expect(await pointsHandler(eventWithApproveDevice)).toEqual({ batchItemFailures: [] });
 
         expect(resolvingUsersClient.addPoints).toHaveBeenCalledTimes(1);
         expect(resolvingUsersClient.addPoints).toHaveBeenCalledWith('6c79b870-dda5-4fbf-95c8-51b900a39f28', 10);
@@ -89,6 +89,6 @@ describe('points handler tests', () => {
     it('should handle one approve device event rejection', async () => {
         const pointsHandler = buildPointsHandler(rejectingUsersClient);
 
-        expect(await pointsHandler(eventWithApproveDevice)).toEqual(null);
+        expect(await pointsHandler(eventWithApproveDevice)).toEqual({ batchItemFailures: [] });
     });
 });

@@ -1,10 +1,10 @@
-import { SQSEvent } from 'aws-lambda';
+import { SQSBatchResponse, SQSEvent } from 'aws-lambda';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { UsersClient, usersClient } from '../users/users-client';
 
 export const handler = chainHandlers(defaultHandler, buildPointsHandler(usersClient));
 
-export function buildPointsHandler(users: UsersClient): (event: SQSEvent) => Promise<Awaited<null>> {
+export function buildPointsHandler(users: UsersClient): (event: SQSEvent) => Promise<SQSBatchResponse> {
     return async function (event: SQSEvent) {
         for (const record of event.Records) {
             const message = JSON.parse(record.body);
@@ -18,6 +18,6 @@ export function buildPointsHandler(users: UsersClient): (event: SQSEvent) => Pro
             }
         }
 
-        return Promise.resolve(null);
+        return { batchItemFailures: [] };
     };
 }
