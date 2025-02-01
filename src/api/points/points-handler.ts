@@ -1,4 +1,5 @@
 import { SQSBatchResponse, SQSEvent } from 'aws-lambda';
+import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { UsersClient, usersClient } from '../users/users-client';
 
@@ -8,6 +9,7 @@ type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export function buildPointsHandler(users: UsersClient): SQSHandler {
     return async function (event: SQSEvent) {
+        const batchItemFailures: SQSBatchItemFailure[] = [];
         for (const record of event.Records) {
             const message = JSON.parse(record.body);
             const dynamoRecord = message.detail.dynamodb;
@@ -20,6 +22,6 @@ export function buildPointsHandler(users: UsersClient): SQSHandler {
             }
         }
 
-        return { batchItemFailures: [] };
+        return { batchItemFailures };
     };
 }
