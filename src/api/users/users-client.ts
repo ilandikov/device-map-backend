@@ -2,9 +2,9 @@ import { T22GetUserResponse } from '@mancho-school-t22/graphql-types';
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 
-validateEnvironmentVariables(['USERS_TABLE_NAME']);
+validateEnvironmentVariables(['USERS_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME']);
 
-const { USERS_TABLE_NAME } = process.env;
+const { USERS_TABLE_NAME, DEVICE_EVENTS_TABLE_NAME } = process.env;
 
 export interface UsersClient {
     getUser: (id: string) => Promise<T22GetUserResponse>;
@@ -22,11 +22,27 @@ export const usersClient: UsersClient = {
             })),
     addPoints: (id, award) =>
         new DocumentClient()
-            .update({
-                TableName: `${USERS_TABLE_NAME}`,
-                Key: { id },
-                UpdateExpression: 'ADD points :award',
-                ExpressionAttributeValues: { ':award': award },
+            .transactWrite({
+                TransactItems: [
+                    {
+                        Update: {
+                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
+                            Key: { userID: id },
+                            // This restricts event processing more than one time
+                            ConditionExpression: 'attribute_not_exists(processedDate)',
+                            UpdateExpression: 'SET processedDate = :timestamp',
+                            ExpressionAttributeValues: { ':timestamp': Date.now() },
+                        },
+                    },
+                    {
+                        Update: {
+                            TableName: `${USERS_TABLE_NAME}`,
+                            Key: { id },
+                            UpdateExpression: 'ADD points :award',
+                            ExpressionAttributeValues: { ':award': award },
+                        },
+                    },
+                ],
             })
             .promise()
             .then(),
