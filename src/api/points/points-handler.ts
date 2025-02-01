@@ -4,7 +4,9 @@ import { UsersClient, usersClient } from '../users/users-client';
 
 export const handler = chainHandlers(defaultHandler, buildPointsHandler(usersClient));
 
-export function buildPointsHandler(users: UsersClient): (event: SQSEvent) => Promise<SQSBatchResponse> {
+type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
+
+export function buildPointsHandler(users: UsersClient): SQSHandler {
     return async function (event: SQSEvent) {
         for (const record of event.Records) {
             const message = JSON.parse(record.body);
