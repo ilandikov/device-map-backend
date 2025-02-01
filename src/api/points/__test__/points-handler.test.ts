@@ -66,19 +66,21 @@ const eventWithApproveDevice: SQSEvent = {
     ],
 };
 
-const testPontsHandler = buildPointsHandler(resolvingUsersClient);
-
 describe('points handler tests', () => {
     it('should handle event without records', async () => {
         const eventWithoutRecords = {
             Records: [],
         };
 
-        expect(await testPontsHandler(eventWithoutRecords)).toEqual(null);
+        const pointsHandler = buildPointsHandler(resolvingUsersClient);
+
+        expect(await pointsHandler(eventWithoutRecords)).toEqual(null);
     });
 
     it('should handle one approve device event', async () => {
-        expect(await testPontsHandler(eventWithApproveDevice)).toEqual(null);
+        const pointsHandler = buildPointsHandler(resolvingUsersClient);
+
+        expect(await pointsHandler(eventWithApproveDevice)).toEqual(null);
 
         expect(resolvingUsersClient.addPoints).toHaveBeenCalledTimes(1);
         expect(resolvingUsersClient.addPoints).toHaveBeenCalledWith('6c79b870-dda5-4fbf-95c8-51b900a39f28', 10);
