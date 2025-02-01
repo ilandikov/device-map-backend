@@ -66,7 +66,7 @@ const eventWithApproveDevice: SQSEvent = {
     ],
 };
 
-const testPontsHandler = buildPointsHandler();
+const testPontsHandler = buildPointsHandler(resolvingUsersClient);
 
 describe('points handler tests', () => {
     it('should handle event without records', async () => {
