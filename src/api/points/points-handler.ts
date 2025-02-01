@@ -19,7 +19,6 @@ export function buildPointsHandler(users: UsersClient): SQSHandler {
                 await users.addPoints(newImage.userID.S, 10);
             } catch (error) {
                 batchItemFailures.push({ itemIdentifier: record.messageId });
-                console.log(error);
             }
         }
 
