@@ -6,13 +6,13 @@ export const handler = chainHandlers(defaultHandler, buildPointsHandler(usersCli
 
 export function buildPointsHandler(users: UsersClient) {
     return async function (event: SQSEvent) {
-        event.Records.forEach((record) => {
+        for (const record of event.Records) {
             const message = JSON.parse(record.body);
             const dynamoRecord = message.detail.dynamodb;
             const newImage = dynamoRecord.NewImage;
 
-            users.addPoints(newImage.userID.S, 10);
-        });
+            await users.addPoints(newImage.userID.S, 10);
+        }
 
         return Promise.resolve(null);
     };
