@@ -11,7 +11,11 @@ export function buildPointsHandler(users: UsersClient) {
             const dynamoRecord = message.detail.dynamodb;
             const newImage = dynamoRecord.NewImage;
 
-            await users.addPoints(newImage.userID.S, 10);
+            try {
+                await users.addPoints(newImage.userID.S, 10);
+            } catch (error) {
+                console.log(error);
+            }
         }
 
         return Promise.resolve(null);
