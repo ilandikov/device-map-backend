@@ -2,7 +2,11 @@ import { SQSEvent } from 'aws-lambda';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { resolvingUsersClient } from '../users/__mocks__/users-client';
 
-export const handler = chainHandlers(defaultHandler, pointsHandler);
+export const handler = chainHandlers(defaultHandler, buildPointsHandler());
+
+function buildPointsHandler() {
+    return pointsHandler;
+}
 
 export async function pointsHandler(event: SQSEvent) {
     event.Records.forEach((record) => {
