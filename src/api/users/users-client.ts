@@ -8,6 +8,7 @@ const { USERS_TABLE_NAME } = process.env;
 
 export interface UsersClient {
     getUser: (id: string) => Promise<T22GetUserResponse>;
+    addPoints: (id: string, points: number) => Promise<void>;
 }
 
 export const usersClient: UsersClient = {
@@ -19,4 +20,5 @@ export const usersClient: UsersClient = {
                 id,
                 points: output.Item?.points ?? 0,
             })),
+    addPoints: () => Promise.resolve(),
 };
