@@ -4,7 +4,7 @@ import { resolvingUsersClient } from '../users/__mocks__/users-client';
 
 export const handler = chainHandlers(defaultHandler, buildPointsHandler());
 
-function buildPointsHandler() {
+export function buildPointsHandler() {
     return pointsHandler;
 }
 
