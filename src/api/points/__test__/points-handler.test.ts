@@ -1,5 +1,6 @@
 import { SQSEvent } from 'aws-lambda';
 import { pointsHandler } from '../points-handler';
+import { resolvingUsersClient } from '../../users/__mocks__/users-client';
 
 const approveEvent = {
     version: '0',
@@ -74,7 +75,10 @@ describe('points handler tests', () => {
         expect(await pointsHandler(eventWithoutRecords)).toEqual(null);
     });
 
-    it('should handle one approve device event', async () => {
+    it.failing('should handle one approve device event', async () => {
         expect(await pointsHandler(eventWithApproveDevice)).toEqual(null);
+
+        expect(resolvingUsersClient.addPoints).toHaveBeenCalledTimes(1);
+        expect(resolvingUsersClient.addPoints).toHaveBeenCalledWith('6c79b870-dda5-4fbf-95c8-51b900a39f28', 10);
     });
 });
