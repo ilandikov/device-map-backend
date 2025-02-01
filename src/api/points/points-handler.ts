@@ -5,17 +5,15 @@ import { resolvingUsersClient } from '../users/__mocks__/users-client';
 export const handler = chainHandlers(defaultHandler, buildPointsHandler());
 
 export function buildPointsHandler() {
-    return pointsHandler;
-}
+    return async function (event: SQSEvent) {
+        event.Records.forEach((record) => {
+            const message = JSON.parse(record.body);
+            const dynamoRecord = message.detail.dynamodb;
+            const newImage = dynamoRecord.NewImage;
 
-export async function pointsHandler(event: SQSEvent) {
-    event.Records.forEach((record) => {
-        const message = JSON.parse(record.body);
-        const dynamoRecord = message.detail.dynamodb;
-        const newImage = dynamoRecord.NewImage;
+            resolvingUsersClient.addPoints(newImage.userID.S, 10);
+        });
 
-        resolvingUsersClient.addPoints(newImage.userID.S, 10);
-    });
-
-    return Promise.resolve(null);
+        return Promise.resolve(null);
+    };
 }
