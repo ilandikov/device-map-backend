@@ -1,5 +1,6 @@
 import { SQSEvent, SQSRecord } from 'aws-lambda';
 import { DynamoDBStreams } from 'aws-sdk';
+import { EventBridgeEvent } from 'aws-lambda/trigger/eventbridge';
 import { buildPointsHandler } from '../points-handler';
 import { rejectingUsersClient, resolvingUsersClient } from '../../users/__mocks__/users-client';
 
@@ -56,17 +57,7 @@ const approveEvent = {
 
 function buildSQSTestRecord(
     messageId: string,
-    dynamoDBStreamEvent: {
-        version: string;
-        id: string;
-        'detail-type': string;
-        source: string;
-        account: string;
-        time: string;
-        region: string;
-        resources: any[];
-        detail: DynamoDBStreams.Record;
-    },
+    dynamoDBStreamEvent: EventBridgeEvent<string, DynamoDBStreams.Record>,
 ): SQSRecord {
     return {
         messageId: messageId,
