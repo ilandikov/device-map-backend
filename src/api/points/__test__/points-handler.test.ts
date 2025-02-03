@@ -60,10 +60,7 @@ function buildDynamoDBStreamTestEvent(userId: string, eventSourceARNDate: string
     };
 }
 
-const approveEvent: DynamoDBStreamEvent = buildDynamoDBStreamTestEvent(
-    'user-id-from-approve-device-event',
-    '2025-01-29T13:43:24.556',
-);
+const approveEvent = buildDynamoDBStreamTestEvent('user-id-from-approve-device-event', '2025-01-29T13:43:24.556');
 
 function buildSQSTestRecord(messageId: string, dynamoDBStreamEvent: DynamoDBStreamEvent): SQSRecord {
     return {
