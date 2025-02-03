@@ -1,4 +1,4 @@
-import { SQSEvent } from 'aws-lambda';
+import { SQSEvent, SQSRecord } from 'aws-lambda';
 import { DynamoDBStreams } from 'aws-sdk';
 import { EventBridgeEvent } from 'aws-lambda/trigger/eventbridge';
 import { buildPointsHandler } from '../points-handler';
@@ -60,7 +60,7 @@ function buildDynamoDBStreamTestEvent(userId: string, eventSourceARNDate: string
     };
 }
 
-function appleSauce({ messageId, userId, date }: { messageId: string; userId: string; date: string }) {
+function buildSQSRecord({ messageId, userId, date }: { messageId: string; userId: string; date: string }): SQSRecord {
     return {
         messageId: messageId,
         receiptHandle: 'xyz-789',
@@ -76,7 +76,7 @@ function appleSauce({ messageId, userId, date }: { messageId: string; userId: st
 
 const eventWithApproveDevice: SQSEvent = {
     Records: [
-        appleSauce({
+        buildSQSRecord({
             messageId: 'record-with-approve-device-event',
             userId: 'user-id-from-approve-device-event',
             date: '2025-01-29T13:43:24.556',
@@ -86,12 +86,12 @@ const eventWithApproveDevice: SQSEvent = {
 
 const eventWithTwoApproveDevices: SQSEvent = {
     Records: [
-        appleSauce({
+        buildSQSRecord({
             messageId: 'record-with-first-approve-device-event',
             userId: 'user-id-from-approve-device-event',
             date: '2025-01-29T13:43:24.556',
         }),
-        appleSauce({
+        buildSQSRecord({
             messageId: 'record-with-second-approve-device-event',
             userId: 'user-id-from-second-approve-device-event',
             date: '2025-01-29T14:44:25.556',
