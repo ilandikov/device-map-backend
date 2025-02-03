@@ -50,9 +50,9 @@ const approveEvent = {
     },
 };
 
-function buildSQSTestRecord() {
+function buildSQSTestRecord(messageId: string) {
     return {
-        messageId: 'record-with-approve-device-event',
+        messageId: messageId,
         receiptHandle: 'xyz-789',
         body: JSON.stringify(approveEvent),
         attributes: {} as any,
@@ -65,7 +65,7 @@ function buildSQSTestRecord() {
 }
 
 const eventWithApproveDevice: SQSEvent = {
-    Records: [buildSQSTestRecord()],
+    Records: [buildSQSTestRecord('record-with-approve-device-event')],
 };
 
 const secondApproveEvent = {
