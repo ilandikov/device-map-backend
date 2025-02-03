@@ -50,20 +50,22 @@ const approveEvent = {
     },
 };
 
+function buildSQSTestRecord() {
+    return {
+        messageId: 'record-with-approve-device-event',
+        receiptHandle: 'xyz-789',
+        body: JSON.stringify(approveEvent),
+        attributes: {} as any,
+        messageAttributes: {},
+        md5OfBody: '',
+        eventSource: 'aws:sqs',
+        eventSourceARN: 'arn:aws:sqs:us-west-2:123456789012:queue',
+        awsRegion: 'us-west-2',
+    };
+}
+
 const eventWithApproveDevice: SQSEvent = {
-    Records: [
-        {
-            messageId: 'record-with-approve-device-event',
-            receiptHandle: 'xyz-789',
-            body: JSON.stringify(approveEvent),
-            attributes: {} as any,
-            messageAttributes: {},
-            md5OfBody: '',
-            eventSource: 'aws:sqs',
-            eventSourceARN: 'arn:aws:sqs:us-west-2:123456789012:queue',
-            awsRegion: 'us-west-2',
-        },
-    ],
+    Records: [buildSQSTestRecord()],
 };
 
 const secondApproveEvent = {
