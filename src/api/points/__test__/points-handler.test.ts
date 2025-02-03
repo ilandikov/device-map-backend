@@ -100,9 +100,9 @@ describe('points handler tests', () => {
             Records: [],
         };
 
-        const result = await buildPointsHandler(resolvingUsersClient)(eventWithoutRecords);
+        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient)(eventWithoutRecords);
 
-        expect(result).toEqual({ batchItemFailures: [] });
+        expect(batchItemFailures).toEqual([]);
     });
 
     it('should handle one approve device event', async () => {
