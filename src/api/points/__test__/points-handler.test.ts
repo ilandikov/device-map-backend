@@ -8,11 +8,7 @@ describe('points handler tests', () => {
     });
 
     it('should handle event without records', async () => {
-        const eventWithoutRecords = {
-            Records: [],
-        };
-
-        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient)(eventWithoutRecords);
+        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient)({ Records: [] });
 
         expect(batchItemFailures).toEqual([]);
     });
