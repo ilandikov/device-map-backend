@@ -24,7 +24,6 @@ function buildDynamoDBStreamTestEvent(userId: string, eventSourceARNDate: string
             eventSource: 'aws:dynamodb',
             awsRegion: 'us-west-2',
             dynamodb: {
-                // TODO
                 // In the event from the queue this was a number
                 // ApproximateCreationDateTime: 1738162595,
                 // But in current types this is a Date, so omitting this for now, not used anyways
