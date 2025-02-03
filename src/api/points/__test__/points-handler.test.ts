@@ -62,6 +62,11 @@ function buildDynamoDBStreamTestEvent(userId: string, eventSourceARNDate: string
 
 const approveEvent = buildDynamoDBStreamTestEvent('user-id-from-approve-device-event', '2025-01-29T13:43:24.556');
 
+const secondApproveEvent = buildDynamoDBStreamTestEvent(
+    'user-id-from-second-approve-device-event',
+    '2025-01-29T14:44:25.556',
+);
+
 function buildSQSTestRecord(messageId: string, dynamoDBStreamEvent: DynamoDBStreamEvent): SQSRecord {
     return {
         messageId: messageId,
@@ -79,11 +84,6 @@ function buildSQSTestRecord(messageId: string, dynamoDBStreamEvent: DynamoDBStre
 const eventWithApproveDevice: SQSEvent = {
     Records: [buildSQSTestRecord('record-with-approve-device-event', approveEvent)],
 };
-
-const secondApproveEvent = buildDynamoDBStreamTestEvent(
-    'user-id-from-second-approve-device-event',
-    '2025-01-29T14:44:25.556',
-);
 
 const eventWithTwoApproveDevices: SQSEvent = {
     Records: [
