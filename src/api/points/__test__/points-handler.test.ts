@@ -50,11 +50,39 @@ const approveEvent = {
     },
 };
 
-function buildSQSTestRecord(messageId: string) {
+function buildSQSTestRecord(
+    messageId: string,
+    dynamoDBStreamEvent: {
+        version: string;
+        id: string;
+        'detail-type': string;
+        source: string;
+        account: string;
+        time: string;
+        region: string;
+        resources: any[];
+        detail: {
+            eventID: string;
+            eventName: string;
+            eventVersion: string;
+            eventSource: string;
+            awsRegion: string;
+            dynamodb: {
+                ApproximateCreationDateTime: number;
+                Keys: { userID: { S: string }; deviceID: { S: string } };
+                NewImage: { date: { N: string }; event: { S: string }; deviceID: { S: string }; userID: { S: string } };
+                SequenceNumber: string;
+                SizeBytes: number;
+                StreamViewType: string;
+            };
+            eventSourceARN: string;
+        };
+    },
+) {
     return {
         messageId: messageId,
         receiptHandle: 'xyz-789',
-        body: JSON.stringify(approveEvent),
+        body: JSON.stringify(dynamoDBStreamEvent),
         attributes: {} as any,
         messageAttributes: {},
         md5OfBody: '',
@@ -65,7 +93,7 @@ function buildSQSTestRecord(messageId: string) {
 }
 
 const eventWithApproveDevice: SQSEvent = {
-    Records: [buildSQSTestRecord('record-with-approve-device-event')],
+    Records: [buildSQSTestRecord('record-with-approve-device-event', approveEvent)],
 };
 
 const secondApproveEvent = {
