@@ -91,7 +91,10 @@ const secondApproveEvent = {
         eventSource: 'aws:dynamodb',
         awsRegion: 'us-west-2',
         dynamodb: {
-            ApproximateCreationDateTime: 1738162595,
+            // TODO
+            // In the event from the queue this was a number
+            // ApproximateCreationDateTime: 1738162595,
+            // But in current types this is a Date, so omitting this for now, not used anyways
             Keys: {
                 userID: {
                     S: 'user-id-from-second-approve-device-event',
@@ -125,28 +128,8 @@ const secondApproveEvent = {
 
 const eventWithTwoApproveDevices: SQSEvent = {
     Records: [
-        {
-            messageId: 'record-with-first-approve-device-event',
-            receiptHandle: 'xyz-789',
-            body: JSON.stringify(approveEvent),
-            attributes: {} as any,
-            messageAttributes: {},
-            md5OfBody: '',
-            eventSource: 'aws:sqs',
-            eventSourceARN: 'arn:aws:sqs:us-west-2:123456789012:queue',
-            awsRegion: 'us-west-2',
-        },
-        {
-            messageId: 'record-with-second-approve-device-event',
-            receiptHandle: 'xyz-789',
-            body: JSON.stringify(secondApproveEvent),
-            attributes: {} as any,
-            messageAttributes: {},
-            md5OfBody: '',
-            eventSource: 'aws:sqs',
-            eventSourceARN: 'arn:aws:sqs:us-west-2:123456789012:queue',
-            awsRegion: 'us-west-2',
-        },
+        buildSQSTestRecord('record-with-first-approve-device-event', approveEvent),
+        buildSQSTestRecord('record-with-second-approve-device-event', secondApproveEvent),
     ],
 };
 
