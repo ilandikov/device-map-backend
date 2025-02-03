@@ -1,6 +1,6 @@
 import { buildPointsHandler } from '../points-handler';
 import { rejectingUsersClient, resolvingUsersClient } from '../../users/__mocks__/users-client';
-import { SQSEventWithoutDetail, eventWithApproveDevice, eventWithTwoApproveDevices } from './sqs-event-test-helpers';
+import { approveDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
 
 describe('points handler tests', () => {
     beforeEach(() => {
@@ -14,7 +14,7 @@ describe('points handler tests', () => {
     });
 
     it('should handle one approve device event and add points', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient)(eventWithApproveDevice);
+        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient)(approveDevice);
 
         expect(batchItemFailures).toEqual([]);
 
@@ -23,19 +23,19 @@ describe('points handler tests', () => {
     });
 
     it('should report failed approve device event', async () => {
-        const { batchItemFailures } = await buildPointsHandler(rejectingUsersClient)(eventWithApproveDevice);
+        const { batchItemFailures } = await buildPointsHandler(rejectingUsersClient)(approveDevice);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-approve-device-event' }]);
     });
 
     it('should report unknown event', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient)(SQSEventWithoutDetail);
+        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient)(noDetails);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
     });
 
     it('should handle approve device events', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient)(eventWithTwoApproveDevices);
+        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient)(twoApproveDevices);
 
         expect(batchItemFailures).toEqual([]);
 

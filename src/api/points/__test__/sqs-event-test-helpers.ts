@@ -72,7 +72,7 @@ function buildSQSRecord({ messageId, userId, date }: { messageId: string; userId
     };
 }
 
-export const eventWithApproveDevice: SQSEvent = {
+export const approveDevice: SQSEvent = {
     Records: [
         buildSQSRecord({
             messageId: 'record-with-approve-device-event',
@@ -82,9 +82,9 @@ export const eventWithApproveDevice: SQSEvent = {
     ],
 };
 
-export const eventWithTwoApproveDevices: SQSEvent = {
+export const twoApproveDevices: SQSEvent = {
     Records: [
-        ...eventWithApproveDevice.Records,
+        ...approveDevice.Records,
         buildSQSRecord({
             messageId: 'record-with-second-approve-device-event',
             userId: 'user-id-from-second-approve-device-event',
@@ -93,7 +93,7 @@ export const eventWithTwoApproveDevices: SQSEvent = {
     ],
 };
 
-export const SQSEventWithoutDetail: SQSEvent = {
+export const noDetails: SQSEvent = {
     Records: [
         {
             messageId: 'record-with-body-without-detail',
