@@ -55,10 +55,9 @@ const approveEvent = {
     },
 };
 
-function buildSQSTestRecord(
-    messageId: string,
-    dynamoDBStreamEvent: EventBridgeEvent<string, DynamoDBStreams.Record>,
-): SQSRecord {
+type DynamoDBStreamEvent = EventBridgeEvent<string, DynamoDBStreams.Record>;
+
+function buildSQSTestRecord(messageId: string, dynamoDBStreamEvent: DynamoDBStreamEvent): SQSRecord {
     return {
         messageId: messageId,
         receiptHandle: 'xyz-789',
