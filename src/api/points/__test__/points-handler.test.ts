@@ -7,7 +7,7 @@ import { rejectingUsersClient, resolvingUsersClient } from '../../users/__mocks_
 // The real events the queue contain the eventSourceARN since it is configured in the infrastructure
 type DynamoDBStreamEvent = EventBridgeEvent<string, DynamoDBStreams.Record & { eventSourceARN: string }>;
 
-function buildDynamoDBStreamTestEvent(): DynamoDBStreamEvent {
+function buildDynamoDBStreamTestEvent(userId: string): DynamoDBStreamEvent {
     return {
         version: '0',
         id: '47ea6075-b891-a377-391d-4a1c6a79d091',
@@ -30,7 +30,7 @@ function buildDynamoDBStreamTestEvent(): DynamoDBStreamEvent {
                 // But in current types this is a Date, so omitting this for now, not used anyways
                 Keys: {
                     userID: {
-                        S: 'user-id-from-approve-device-event',
+                        S: userId,
                     },
                     deviceID: {
                         S: '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
@@ -47,7 +47,7 @@ function buildDynamoDBStreamTestEvent(): DynamoDBStreamEvent {
                         S: '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
                     },
                     userID: {
-                        S: 'user-id-from-approve-device-event',
+                        S: userId,
                     },
                 },
                 SequenceNumber: '23327600000000010030733946',
@@ -60,7 +60,7 @@ function buildDynamoDBStreamTestEvent(): DynamoDBStreamEvent {
     };
 }
 
-const approveEvent: DynamoDBStreamEvent = buildDynamoDBStreamTestEvent();
+const approveEvent: DynamoDBStreamEvent = buildDynamoDBStreamTestEvent('user-id-from-approve-device-event');
 
 function buildSQSTestRecord(messageId: string, dynamoDBStreamEvent: DynamoDBStreamEvent): SQSRecord {
     return {
