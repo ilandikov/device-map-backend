@@ -105,19 +105,7 @@ const eventWithoutDetail = {
 };
 
 const SQSEventWithoutDetail: SQSEvent = {
-    Records: [
-        {
-            messageId: 'record-with-body-without-detail',
-            receiptHandle: 'xyz-789',
-            body: JSON.stringify(eventWithoutDetail),
-            attributes: {} as any,
-            messageAttributes: {},
-            md5OfBody: '',
-            eventSource: 'aws:sqs',
-            eventSourceARN: 'arn:aws:sqs:us-west-2:123456789012:queue',
-            awsRegion: 'us-west-2',
-        },
-    ],
+    Records: [buildSQSTestRecord('record-with-body-without-detail', eventWithoutDetail as any)],
 };
 
 describe('points handler tests', () => {
