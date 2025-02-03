@@ -1,4 +1,4 @@
-import { SQSEvent } from 'aws-lambda';
+import { SQSEvent, SQSRecord } from 'aws-lambda';
 import { DynamoDBStreams } from 'aws-sdk';
 import { buildPointsHandler } from '../points-handler';
 import { rejectingUsersClient, resolvingUsersClient } from '../../users/__mocks__/users-client';
@@ -67,7 +67,7 @@ function buildSQSTestRecord(
         resources: any[];
         detail: DynamoDBStreams.Record;
     },
-) {
+): SQSRecord {
     return {
         messageId: messageId,
         receiptHandle: 'xyz-789',
