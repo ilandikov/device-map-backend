@@ -21,7 +21,7 @@ const approveEvent = {
             ApproximateCreationDateTime: 1738162595,
             Keys: {
                 userID: {
-                    S: '6c79b870-dda5-4fbf-95c8-51b900a39f28',
+                    S: 'user-id-from-approve-device-event',
                 },
                 deviceID: {
                     S: '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
@@ -38,7 +38,7 @@ const approveEvent = {
                     S: '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
                 },
                 userID: {
-                    S: '6c79b870-dda5-4fbf-95c8-51b900a39f28',
+                    S: 'user-id-from-approve-device-event',
                 },
             },
             SequenceNumber: '23327600000000010030733946',
@@ -111,7 +111,7 @@ describe('points handler tests', () => {
         expect(batchItemFailures).toEqual([]);
 
         expect(resolvingUsersClient.addPoints).toHaveBeenCalledTimes(1);
-        expect(resolvingUsersClient.addPoints).toHaveBeenCalledWith('6c79b870-dda5-4fbf-95c8-51b900a39f28', 10);
+        expect(resolvingUsersClient.addPoints).toHaveBeenCalledWith('user-id-from-approve-device-event', 10);
     });
 
     it('should report failed approve device event', async () => {
