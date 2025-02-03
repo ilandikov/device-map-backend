@@ -7,7 +7,7 @@ import { rejectingUsersClient, resolvingUsersClient } from '../../users/__mocks_
 // The real events the queue contain the eventSourceARN since it is configured in the infrastructure
 type DynamoDBStreamEvent = EventBridgeEvent<string, DynamoDBStreams.Record & { eventSourceARN: string }>;
 
-function buildDynamoDBStreamTestEvent(userId: string): DynamoDBStreamEvent {
+function buildDynamoDBStreamTestEvent(userId: string, eventSourceARNDate: string): DynamoDBStreamEvent {
     return {
         version: '0',
         id: '47ea6075-b891-a377-391d-4a1c6a79d091',
@@ -55,12 +55,16 @@ function buildDynamoDBStreamTestEvent(userId: string): DynamoDBStreamEvent {
                 StreamViewType: 'NEW_IMAGE',
             },
             eventSourceARN:
-                'arn:aws:dynamodb:us-west-2:996818757183:table/betaT22FinikMapsDeviceEvents/stream/2025-01-29T13:43:24.556',
+                'arn:aws:dynamodb:us-west-2:996818757183:table/betaT22FinikMapsDeviceEvents/stream/' +
+                eventSourceARNDate,
         },
     };
 }
 
-const approveEvent: DynamoDBStreamEvent = buildDynamoDBStreamTestEvent('user-id-from-approve-device-event');
+const approveEvent: DynamoDBStreamEvent = buildDynamoDBStreamTestEvent(
+    'user-id-from-approve-device-event',
+    '2025-01-29T13:43:24.556',
+);
 
 function buildSQSTestRecord(messageId: string, dynamoDBStreamEvent: DynamoDBStreamEvent): SQSRecord {
     return {
