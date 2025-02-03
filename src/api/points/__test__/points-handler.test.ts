@@ -4,7 +4,10 @@ import { EventBridgeEvent } from 'aws-lambda/trigger/eventbridge';
 import { buildPointsHandler } from '../points-handler';
 import { rejectingUsersClient, resolvingUsersClient } from '../../users/__mocks__/users-client';
 
-const approveEvent = {
+// The real events the queue contain the eventSourceARN since it is configured in the infrastructure
+type DynamoDBStreamEvent = EventBridgeEvent<string, DynamoDBStreams.Record & { eventSourceARN: string }>;
+
+const approveEvent: DynamoDBStreamEvent = {
     version: '0',
     id: '47ea6075-b891-a377-391d-4a1c6a79d091',
     'detail-type': 'Event from aws:dynamodb',
@@ -55,8 +58,6 @@ const approveEvent = {
     },
 };
 
-type DynamoDBStreamEvent = EventBridgeEvent<string, DynamoDBStreams.Record>;
-
 function buildSQSTestRecord(messageId: string, dynamoDBStreamEvent: DynamoDBStreamEvent): SQSRecord {
     return {
         messageId: messageId,
@@ -75,7 +76,7 @@ const eventWithApproveDevice: SQSEvent = {
     Records: [buildSQSTestRecord('record-with-approve-device-event', approveEvent)],
 };
 
-const secondApproveEvent = {
+const secondApproveEvent: DynamoDBStreamEvent = {
     version: '0',
     id: 'second-approve-event-id',
     'detail-type': 'Event from aws:dynamodb',
