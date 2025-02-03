@@ -90,14 +90,16 @@ const eventWithApproveDevice: SQSEvent = {
 
 const eventWithTwoApproveDevices: SQSEvent = {
     Records: [
-        buildSQSTestRecord(
-            'record-with-first-approve-device-event',
-            buildDynamoDBStreamTestEvent('user-id-from-approve-device-event', '2025-01-29T13:43:24.556'),
-        ),
-        buildSQSTestRecord(
-            'record-with-second-approve-device-event',
-            buildDynamoDBStreamTestEvent('user-id-from-second-approve-device-event', '2025-01-29T14:44:25.556'),
-        ),
+        appleSauce({
+            messageId: 'record-with-first-approve-device-event',
+            userId: 'user-id-from-approve-device-event',
+            date: '2025-01-29T13:43:24.556',
+        }),
+        appleSauce({
+            messageId: 'record-with-second-approve-device-event',
+            userId: 'user-id-from-second-approve-device-event',
+            date: '2025-01-29T14:44:25.556',
+        }),
     ],
 };
 
