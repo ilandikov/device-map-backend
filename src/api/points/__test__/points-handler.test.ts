@@ -74,15 +74,18 @@ function buildSQSTestRecord(messageId: string, dynamoDBStreamEvent: DynamoDBStre
     };
 }
 
-function appleSauce({ messageId }: { messageId: string }) {
-    return buildSQSTestRecord(
-        messageId,
-        buildDynamoDBStreamTestEvent('user-id-from-approve-device-event', '2025-01-29T13:43:24.556'),
-    );
+function appleSauce({ messageId, userId, date }: { messageId: string; userId: string; date: string }) {
+    return buildSQSTestRecord(messageId, buildDynamoDBStreamTestEvent(userId, date));
 }
 
 const eventWithApproveDevice: SQSEvent = {
-    Records: [appleSauce({ messageId: 'record-with-approve-device-event' })],
+    Records: [
+        appleSauce({
+            messageId: 'record-with-approve-device-event',
+            userId: 'user-id-from-approve-device-event',
+            date: '2025-01-29T13:43:24.556',
+        }),
+    ],
 };
 
 const eventWithTwoApproveDevices: SQSEvent = {
