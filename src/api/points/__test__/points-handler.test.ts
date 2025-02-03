@@ -1,4 +1,5 @@
 import { SQSEvent } from 'aws-lambda';
+import { DynamoDBStreams } from 'aws-sdk';
 import { buildPointsHandler } from '../points-handler';
 import { rejectingUsersClient, resolvingUsersClient } from '../../users/__mocks__/users-client';
 
@@ -18,7 +19,10 @@ const approveEvent = {
         eventSource: 'aws:dynamodb',
         awsRegion: 'us-west-2',
         dynamodb: {
-            ApproximateCreationDateTime: 1738162595,
+            // TODO
+            // In the event from the queue this was a number
+            // ApproximateCreationDateTime: 1738162595,
+            // But in current types this is a Date, so omitting this for now, not used anyways
             Keys: {
                 userID: {
                     S: 'user-id-from-approve-device-event',
@@ -61,22 +65,7 @@ function buildSQSTestRecord(
         time: string;
         region: string;
         resources: any[];
-        detail: {
-            eventID: string;
-            eventName: string;
-            eventVersion: string;
-            eventSource: string;
-            awsRegion: string;
-            dynamodb: {
-                ApproximateCreationDateTime: number;
-                Keys: { userID: { S: string }; deviceID: { S: string } };
-                NewImage: { date: { N: string }; event: { S: string }; deviceID: { S: string }; userID: { S: string } };
-                SequenceNumber: string;
-                SizeBytes: number;
-                StreamViewType: string;
-            };
-            eventSourceARN: string;
-        };
+        detail: DynamoDBStreams.Record;
     },
 ) {
     return {
