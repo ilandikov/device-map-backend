@@ -7,56 +7,60 @@ import { rejectingUsersClient, resolvingUsersClient } from '../../users/__mocks_
 // The real events the queue contain the eventSourceARN since it is configured in the infrastructure
 type DynamoDBStreamEvent = EventBridgeEvent<string, DynamoDBStreams.Record & { eventSourceARN: string }>;
 
-const approveEvent: DynamoDBStreamEvent = {
-    version: '0',
-    id: '47ea6075-b891-a377-391d-4a1c6a79d091',
-    'detail-type': 'Event from aws:dynamodb',
-    source: 'Pipe betaT22FinikMapsDev-7X5tfVLacrrX',
-    account: '996818757183',
-    time: '2025-01-29T14:56:35Z',
-    region: 'us-west-2',
-    resources: [],
-    detail: {
-        eventID: 'c9c2f4a5ce23eee98d2ce9dc34242d29',
-        eventName: 'INSERT',
-        eventVersion: '1.1',
-        eventSource: 'aws:dynamodb',
-        awsRegion: 'us-west-2',
-        dynamodb: {
-            // TODO
-            // In the event from the queue this was a number
-            // ApproximateCreationDateTime: 1738162595,
-            // But in current types this is a Date, so omitting this for now, not used anyways
-            Keys: {
-                userID: {
-                    S: 'user-id-from-approve-device-event',
+function buildDynamoDBStreamTestEvent() {
+    return {
+        version: '0',
+        id: '47ea6075-b891-a377-391d-4a1c6a79d091',
+        'detail-type': 'Event from aws:dynamodb',
+        source: 'Pipe betaT22FinikMapsDev-7X5tfVLacrrX',
+        account: '996818757183',
+        time: '2025-01-29T14:56:35Z',
+        region: 'us-west-2',
+        resources: [],
+        detail: {
+            eventID: 'c9c2f4a5ce23eee98d2ce9dc34242d29',
+            eventName: 'INSERT',
+            eventVersion: '1.1',
+            eventSource: 'aws:dynamodb',
+            awsRegion: 'us-west-2',
+            dynamodb: {
+                // TODO
+                // In the event from the queue this was a number
+                // ApproximateCreationDateTime: 1738162595,
+                // But in current types this is a Date, so omitting this for now, not used anyways
+                Keys: {
+                    userID: {
+                        S: 'user-id-from-approve-device-event',
+                    },
+                    deviceID: {
+                        S: '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
+                    },
                 },
-                deviceID: {
-                    S: '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
+                NewImage: {
+                    date: {
+                        N: '1738162595015',
+                    },
+                    event: {
+                        S: 'APPROVE',
+                    },
+                    deviceID: {
+                        S: '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
+                    },
+                    userID: {
+                        S: 'user-id-from-approve-device-event',
+                    },
                 },
+                SequenceNumber: '23327600000000010030733946',
+                SizeBytes: 196,
+                StreamViewType: 'NEW_IMAGE',
             },
-            NewImage: {
-                date: {
-                    N: '1738162595015',
-                },
-                event: {
-                    S: 'APPROVE',
-                },
-                deviceID: {
-                    S: '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
-                },
-                userID: {
-                    S: 'user-id-from-approve-device-event',
-                },
-            },
-            SequenceNumber: '23327600000000010030733946',
-            SizeBytes: 196,
-            StreamViewType: 'NEW_IMAGE',
+            eventSourceARN:
+                'arn:aws:dynamodb:us-west-2:996818757183:table/betaT22FinikMapsDeviceEvents/stream/2025-01-29T13:43:24.556',
         },
-        eventSourceARN:
-            'arn:aws:dynamodb:us-west-2:996818757183:table/betaT22FinikMapsDeviceEvents/stream/2025-01-29T13:43:24.556',
-    },
-};
+    };
+}
+
+const approveEvent: DynamoDBStreamEvent = buildDynamoDBStreamTestEvent();
 
 function buildSQSTestRecord(messageId: string, dynamoDBStreamEvent: DynamoDBStreamEvent): SQSRecord {
     return {
