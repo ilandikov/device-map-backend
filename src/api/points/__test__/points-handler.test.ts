@@ -106,27 +106,23 @@ describe('points handler tests', () => {
     });
 
     it('should handle one approve device event', async () => {
-        const pointsHandler = buildPointsHandler(resolvingUsersClient);
+        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient)(eventWithApproveDevice);
 
-        expect(await pointsHandler(eventWithApproveDevice)).toEqual({ batchItemFailures: [] });
+        expect(batchItemFailures).toEqual([]);
 
         expect(resolvingUsersClient.addPoints).toHaveBeenCalledTimes(1);
         expect(resolvingUsersClient.addPoints).toHaveBeenCalledWith('6c79b870-dda5-4fbf-95c8-51b900a39f28', 10);
     });
 
     it('should report failed approve device event', async () => {
-        const pointsHandler = buildPointsHandler(rejectingUsersClient);
+        const { batchItemFailures } = await buildPointsHandler(rejectingUsersClient)(eventWithApproveDevice);
 
-        expect(await pointsHandler(eventWithApproveDevice)).toEqual({
-            batchItemFailures: [{ itemIdentifier: 'record-with-approve-device-event' }],
-        });
+        expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-approve-device-event' }]);
     });
 
     it('should report unknown event', async () => {
-        const pointsHandler = buildPointsHandler(resolvingUsersClient);
+        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient)(SQSEventWithoutDetail);
 
-        expect(await pointsHandler(SQSEventWithoutDetail)).toEqual({
-            batchItemFailures: [{ itemIdentifier: 'record-with-body-without-detail' }],
-        });
+        expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
     });
 });
