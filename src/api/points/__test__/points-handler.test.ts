@@ -1,4 +1,4 @@
-import { SQSEvent, SQSRecord } from 'aws-lambda';
+import { SQSEvent } from 'aws-lambda';
 import { DynamoDBStreams } from 'aws-sdk';
 import { EventBridgeEvent } from 'aws-lambda/trigger/eventbridge';
 import { buildPointsHandler } from '../points-handler';
@@ -60,11 +60,11 @@ function buildDynamoDBStreamTestEvent(userId: string, eventSourceARNDate: string
     };
 }
 
-function buildSQSTestRecord(messageId: string, dynamoDBStreamEvent: DynamoDBStreamEvent): SQSRecord {
+function appleSauce({ messageId, userId, date }: { messageId: string; userId: string; date: string }) {
     return {
         messageId: messageId,
         receiptHandle: 'xyz-789',
-        body: JSON.stringify(dynamoDBStreamEvent),
+        body: JSON.stringify(buildDynamoDBStreamTestEvent(userId, date)),
         attributes: {} as any,
         messageAttributes: {},
         md5OfBody: '',
@@ -72,10 +72,6 @@ function buildSQSTestRecord(messageId: string, dynamoDBStreamEvent: DynamoDBStre
         eventSourceARN: 'arn:aws:sqs:us-west-2:123456789012:queue',
         awsRegion: 'us-west-2',
     };
-}
-
-function appleSauce({ messageId, userId, date }: { messageId: string; userId: string; date: string }) {
-    return buildSQSTestRecord(messageId, buildDynamoDBStreamTestEvent(userId, date));
 }
 
 const eventWithApproveDevice: SQSEvent = {
@@ -116,7 +112,19 @@ const eventWithoutDetail = {
 };
 
 const SQSEventWithoutDetail: SQSEvent = {
-    Records: [buildSQSTestRecord('record-with-body-without-detail', eventWithoutDetail as any)],
+    Records: [
+        {
+            messageId: 'record-with-body-without-detail',
+            receiptHandle: 'xyz-789',
+            body: JSON.stringify(eventWithoutDetail as any),
+            attributes: {} as any,
+            messageAttributes: {},
+            md5OfBody: '',
+            eventSource: 'aws:sqs',
+            eventSourceARN: 'arn:aws:sqs:us-west-2:123456789012:queue',
+            awsRegion: 'us-west-2',
+        },
+    ],
 };
 
 describe('points handler tests', () => {
