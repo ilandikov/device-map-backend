@@ -7,7 +7,7 @@ import { rejectingUsersClient, resolvingUsersClient } from '../../users/__mocks_
 // The real events the queue contain the eventSourceARN since it is configured in the infrastructure
 type DynamoDBStreamEvent = EventBridgeEvent<string, DynamoDBStreams.Record & { eventSourceARN: string }>;
 
-function buildDynamoDBStreamTestEvent() {
+function buildDynamoDBStreamTestEvent(): DynamoDBStreamEvent {
     return {
         version: '0',
         id: '47ea6075-b891-a377-391d-4a1c6a79d091',
