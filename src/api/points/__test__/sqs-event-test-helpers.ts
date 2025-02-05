@@ -5,7 +5,11 @@ import { DynamoDBStreams } from 'aws-sdk';
 
 type DynamoDBStreamEvent = EventBridgeEvent<string, DynamoDBStreams.Record & { eventSourceARN: string }>;
 
-function buildDynamoDBStreamTestEvent(userId: string, eventSourceARNDate: string): DynamoDBStreamEvent {
+function buildDynamoDBStreamTestEvent(
+    userId: string,
+    eventSourceARNDate: string,
+    deviceID: string,
+): DynamoDBStreamEvent {
     return {
         version: '0',
         id: '47ea6075-b891-a377-391d-4a1c6a79d091',
@@ -30,7 +34,7 @@ function buildDynamoDBStreamTestEvent(userId: string, eventSourceARNDate: string
                         S: userId,
                     },
                     deviceID: {
-                        S: '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
+                        S: deviceID,
                     },
                 },
                 NewImage: {
@@ -41,7 +45,7 @@ function buildDynamoDBStreamTestEvent(userId: string, eventSourceARNDate: string
                         S: 'APPROVE',
                     },
                     deviceID: {
-                        S: '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
+                        S: deviceID,
                     },
                     userID: {
                         S: userId,
@@ -62,7 +66,7 @@ function buildSQSRecord({ messageId, userId, date }: { messageId: string; userId
     return {
         messageId: messageId,
         receiptHandle: 'xyz-789',
-        body: JSON.stringify(buildDynamoDBStreamTestEvent(userId, date)),
+        body: JSON.stringify(buildDynamoDBStreamTestEvent(userId, date, '8da602b4-56ce-494a-a1f5-9ee81c9ac30e')),
         attributes: {} as any,
         messageAttributes: {},
         md5OfBody: '',
