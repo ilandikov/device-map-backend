@@ -20,7 +20,7 @@ export const usersClient: UsersClient = {
                 id,
                 points: output.Item?.points ?? 0,
             })),
-    addPointsForDeviceApproval: (deviceID, userID, award) =>
+    addPointsForDeviceApproval: (deviceID, userID, points) =>
         new DocumentClient()
             .transactWrite({
                 TransactItems: [
@@ -38,8 +38,8 @@ export const usersClient: UsersClient = {
                         Update: {
                             TableName: `${USERS_TABLE_NAME}`,
                             Key: { id: userID },
-                            UpdateExpression: 'ADD points :award',
-                            ExpressionAttributeValues: { ':award': award },
+                            UpdateExpression: 'ADD points :points',
+                            ExpressionAttributeValues: { ':points': points },
                         },
                     },
                 ],
