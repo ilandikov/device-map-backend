@@ -18,8 +18,12 @@ describe('points handler tests', () => {
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingUsersClient.addPoints).toHaveBeenCalledTimes(1);
-        expect(resolvingUsersClient.addPoints).toHaveBeenCalledWith('user-id-from-approve-device-event', 10);
+        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenCalledTimes(1);
+        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenCalledWith(
+            'device-id-from-approve-device-event',
+            'user-id-from-approve-device-event',
+            10,
+        );
     });
 
     it('should report failed approve device event', async () => {
@@ -39,10 +43,16 @@ describe('points handler tests', () => {
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingUsersClient.addPoints).toHaveBeenCalledTimes(2);
-        expect(resolvingUsersClient.addPoints).toHaveBeenNthCalledWith(1, 'user-id-from-approve-device-event', 10);
-        expect(resolvingUsersClient.addPoints).toHaveBeenNthCalledWith(
+        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenCalledTimes(2);
+        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
+            1,
+            'device-id-from-approve-device-event',
+            'user-id-from-approve-device-event',
+            10,
+        );
+        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
             2,
+            'device-id-from-second-approve-device-event',
             'user-id-from-second-approve-device-event',
             10,
         );

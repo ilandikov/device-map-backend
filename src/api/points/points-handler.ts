@@ -16,7 +16,7 @@ export function buildPointsHandler(users: UsersClient): SQSHandler {
                 const dynamoRecord = message.detail.dynamodb;
                 const newImage = dynamoRecord.NewImage;
 
-                await users.addPoints(newImage.userID.S, 10);
+                await users.addPointsForDeviceApproval(newImage.deviceID.S, newImage.userID.S, 10);
             } catch (error) {
                 batchItemFailures.push({ itemIdentifier: record.messageId });
             }

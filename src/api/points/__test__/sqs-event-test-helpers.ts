@@ -5,7 +5,11 @@ import { DynamoDBStreams } from 'aws-sdk';
 
 type DynamoDBStreamEvent = EventBridgeEvent<string, DynamoDBStreams.Record & { eventSourceARN: string }>;
 
-function buildDynamoDBStreamTestEvent(userId: string, eventSourceARNDate: string): DynamoDBStreamEvent {
+function buildDynamoDBStreamTestEvent(
+    userID: string,
+    eventSourceARNDate: string,
+    deviceID: string,
+): DynamoDBStreamEvent {
     return {
         version: '0',
         id: '47ea6075-b891-a377-391d-4a1c6a79d091',
@@ -27,10 +31,10 @@ function buildDynamoDBStreamTestEvent(userId: string, eventSourceARNDate: string
                 // But in current types this is a Date, so omitting this for now, not used anyways
                 Keys: {
                     userID: {
-                        S: userId,
+                        S: userID,
                     },
                     deviceID: {
-                        S: '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
+                        S: deviceID,
                     },
                 },
                 NewImage: {
@@ -41,10 +45,10 @@ function buildDynamoDBStreamTestEvent(userId: string, eventSourceARNDate: string
                         S: 'APPROVE',
                     },
                     deviceID: {
-                        S: '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
+                        S: deviceID,
                     },
                     userID: {
-                        S: userId,
+                        S: userID,
                     },
                 },
                 SequenceNumber: '23327600000000010030733946',
@@ -58,11 +62,21 @@ function buildDynamoDBStreamTestEvent(userId: string, eventSourceARNDate: string
     };
 }
 
-function buildSQSRecord({ messageId, userId, date }: { messageId: string; userId: string; date: string }): SQSRecord {
+function buildSQSRecord({
+    messageId,
+    deviceID,
+    userID,
+    date,
+}: {
+    messageId: string;
+    deviceID: string;
+    userID: string;
+    date: string;
+}): SQSRecord {
     return {
         messageId: messageId,
         receiptHandle: 'xyz-789',
-        body: JSON.stringify(buildDynamoDBStreamTestEvent(userId, date)),
+        body: JSON.stringify(buildDynamoDBStreamTestEvent(userID, date, deviceID)),
         attributes: {} as any,
         messageAttributes: {},
         md5OfBody: '',
@@ -76,7 +90,8 @@ export const approveDevice: SQSEvent = {
     Records: [
         buildSQSRecord({
             messageId: 'record-with-approve-device-event',
-            userId: 'user-id-from-approve-device-event',
+            deviceID: 'device-id-from-approve-device-event',
+            userID: 'user-id-from-approve-device-event',
             date: '2025-01-29T13:43:24.556',
         }),
     ],
@@ -87,7 +102,8 @@ export const twoApproveDevices: SQSEvent = {
         ...approveDevice.Records,
         buildSQSRecord({
             messageId: 'record-with-second-approve-device-event',
-            userId: 'user-id-from-second-approve-device-event',
+            deviceID: 'device-id-from-second-approve-device-event',
+            userID: 'user-id-from-second-approve-device-event',
             date: '2025-01-29T14:44:25.556',
         }),
     ],
