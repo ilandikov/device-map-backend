@@ -20,9 +20,9 @@ describe('points handler tests', () => {
 
         expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenCalledTimes(1);
         expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenCalledWith(
+            'device-id-from-approve-device-event',
             'user-id-from-approve-device-event',
             10,
-            'device-id-from-approve-device-event',
         );
     });
 
@@ -46,15 +46,15 @@ describe('points handler tests', () => {
         expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenCalledTimes(2);
         expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
             1,
+            'device-id-from-approve-device-event',
             'user-id-from-approve-device-event',
             10,
-            'device-id-from-approve-device-event',
         );
         expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
             2,
+            'device-id-from-second-approve-device-event',
             'user-id-from-second-approve-device-event',
             10,
-            'device-id-from-second-approve-device-event',
         );
     });
 });

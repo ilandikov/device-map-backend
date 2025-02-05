@@ -8,7 +8,7 @@ const { USERS_TABLE_NAME, DEVICE_EVENTS_TABLE_NAME } = process.env;
 
 export interface UsersClient {
     getUser: (id: string) => Promise<T22GetUserResponse>;
-    addPointsForDeviceApproval: (userID: string, points: number, deviceID: string) => Promise<void>;
+    addPointsForDeviceApproval: (deviceID: string, userID: string, points: number) => Promise<void>;
 }
 
 export const usersClient: UsersClient = {
