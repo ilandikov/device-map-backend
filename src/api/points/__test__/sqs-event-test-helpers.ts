@@ -65,18 +65,18 @@ function buildDynamoDBStreamTestEvent(
 function buildSQSRecord({
     messageId,
     deviceID,
-    userId,
+    userID,
     date,
 }: {
     messageId: string;
     deviceID: string;
-    userId: string;
+    userID: string;
     date: string;
 }): SQSRecord {
     return {
         messageId: messageId,
         receiptHandle: 'xyz-789',
-        body: JSON.stringify(buildDynamoDBStreamTestEvent(userId, date, deviceID)),
+        body: JSON.stringify(buildDynamoDBStreamTestEvent(userID, date, deviceID)),
         attributes: {} as any,
         messageAttributes: {},
         md5OfBody: '',
@@ -91,7 +91,7 @@ export const approveDevice: SQSEvent = {
         buildSQSRecord({
             messageId: 'record-with-approve-device-event',
             deviceID: 'device-id-from-approve-device-event',
-            userId: 'user-id-from-approve-device-event',
+            userID: 'user-id-from-approve-device-event',
             date: '2025-01-29T13:43:24.556',
         }),
     ],
@@ -103,7 +103,7 @@ export const twoApproveDevices: SQSEvent = {
         buildSQSRecord({
             messageId: 'record-with-second-approve-device-event',
             deviceID: 'device-id-from-second-approve-device-event',
-            userId: 'user-id-from-second-approve-device-event',
+            userID: 'user-id-from-second-approve-device-event',
             date: '2025-01-29T14:44:25.556',
         }),
     ],
