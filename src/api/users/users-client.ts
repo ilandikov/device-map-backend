@@ -20,14 +20,14 @@ export const usersClient: UsersClient = {
                 id,
                 points: output.Item?.points ?? 0,
             })),
-    addPointsForDeviceApproval: (userID, award) =>
+    addPointsForDeviceApproval: (userID, award, deviceID) =>
         new DocumentClient()
             .transactWrite({
                 TransactItems: [
                     {
                         Update: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Key: { userID },
+                            Key: { deviceID, userID },
                             // This restricts event processing more than one time
                             ConditionExpression: 'attribute_not_exists(processedDate)',
                             UpdateExpression: 'SET processedDate = :timestamp',
