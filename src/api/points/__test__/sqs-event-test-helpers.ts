@@ -6,7 +6,7 @@ import { DynamoDBStreams } from 'aws-sdk';
 type DynamoDBStreamEvent = EventBridgeEvent<string, DynamoDBStreams.Record & { eventSourceARN: string }>;
 
 function buildDynamoDBStreamTestEvent(
-    userId: string,
+    userID: string,
     eventSourceARNDate: string,
     deviceID: string,
 ): DynamoDBStreamEvent {
@@ -31,7 +31,7 @@ function buildDynamoDBStreamTestEvent(
                 // But in current types this is a Date, so omitting this for now, not used anyways
                 Keys: {
                     userID: {
-                        S: userId,
+                        S: userID,
                     },
                     deviceID: {
                         S: deviceID,
@@ -48,7 +48,7 @@ function buildDynamoDBStreamTestEvent(
                         S: deviceID,
                     },
                     userID: {
-                        S: userId,
+                        S: userID,
                     },
                 },
                 SequenceNumber: '23327600000000010030733946',
