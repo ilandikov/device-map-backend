@@ -20,7 +20,7 @@ export const usersClient: UsersClient = {
                 id,
                 points: output.Item?.points ?? 0,
             })),
-    addPointsForDeviceApproval: (userID, award, deviceID) =>
+    addPointsForDeviceApproval: (deviceID, userID, award) =>
         new DocumentClient()
             .transactWrite({
                 TransactItems: [
