@@ -22,7 +22,7 @@ describe('points handler tests', () => {
         expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenCalledWith(
             'user-id-from-approve-device-event',
             10,
-            '',
+            '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
         );
     });
 
@@ -48,13 +48,13 @@ describe('points handler tests', () => {
             1,
             'user-id-from-approve-device-event',
             10,
-            '',
+            '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
         );
         expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
             2,
             'user-id-from-second-approve-device-event',
             10,
-            '',
+            '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
         );
     });
 });
