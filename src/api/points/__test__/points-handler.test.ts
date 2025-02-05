@@ -22,6 +22,7 @@ describe('points handler tests', () => {
         expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenCalledWith(
             'user-id-from-approve-device-event',
             10,
+            '',
         );
     });
 
@@ -47,11 +48,13 @@ describe('points handler tests', () => {
             1,
             'user-id-from-approve-device-event',
             10,
+            '',
         );
         expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
             2,
             'user-id-from-second-approve-device-event',
             10,
+            '',
         );
     });
 });
