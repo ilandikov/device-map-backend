@@ -87,7 +87,7 @@ export const approveDevice: SQSEvent = {
                 userId: 'user-id-from-approve-device-event',
                 date: '2025-01-29T13:43:24.556',
             },
-            '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
+            'device-id-from-approve-device-event',
         ),
     ],
 };
@@ -101,7 +101,7 @@ export const twoApproveDevices: SQSEvent = {
                 userId: 'user-id-from-second-approve-device-event',
                 date: '2025-01-29T14:44:25.556',
             },
-            '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
+            'device-id-from-second-approve-device-event',
         ),
     ],
 };
