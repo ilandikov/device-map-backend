@@ -26,6 +26,8 @@ export const devicesClient: DevicesClient = {
         new DocumentClient()
             .transactWrite({
                 TransactItems: [
+                    // TODO
+                    // Add condition check by approval count in a device
                     {
                         // This will create a CREATE event with PK=deviceID, SK=userID, so when an approval event
                         // from the same user will come, it will be rejected by ConditionExpression in the put()
