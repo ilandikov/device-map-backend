@@ -62,11 +62,14 @@ function buildDynamoDBStreamTestEvent(
     };
 }
 
-function buildSQSRecord({ messageId, userId, date }: { messageId: string; userId: string; date: string }): SQSRecord {
+function buildSQSRecord(
+    { messageId, userId, date }: { messageId: string; userId: string; date: string },
+    deviceID: string,
+): SQSRecord {
     return {
         messageId: messageId,
         receiptHandle: 'xyz-789',
-        body: JSON.stringify(buildDynamoDBStreamTestEvent(userId, date, '8da602b4-56ce-494a-a1f5-9ee81c9ac30e')),
+        body: JSON.stringify(buildDynamoDBStreamTestEvent(userId, date, deviceID)),
         attributes: {} as any,
         messageAttributes: {},
         md5OfBody: '',
@@ -78,22 +81,28 @@ function buildSQSRecord({ messageId, userId, date }: { messageId: string; userId
 
 export const approveDevice: SQSEvent = {
     Records: [
-        buildSQSRecord({
-            messageId: 'record-with-approve-device-event',
-            userId: 'user-id-from-approve-device-event',
-            date: '2025-01-29T13:43:24.556',
-        }),
+        buildSQSRecord(
+            {
+                messageId: 'record-with-approve-device-event',
+                userId: 'user-id-from-approve-device-event',
+                date: '2025-01-29T13:43:24.556',
+            },
+            '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
+        ),
     ],
 };
 
 export const twoApproveDevices: SQSEvent = {
     Records: [
         ...approveDevice.Records,
-        buildSQSRecord({
-            messageId: 'record-with-second-approve-device-event',
-            userId: 'user-id-from-second-approve-device-event',
-            date: '2025-01-29T14:44:25.556',
-        }),
+        buildSQSRecord(
+            {
+                messageId: 'record-with-second-approve-device-event',
+                userId: 'user-id-from-second-approve-device-event',
+                date: '2025-01-29T14:44:25.556',
+            },
+            '8da602b4-56ce-494a-a1f5-9ee81c9ac30e',
+        ),
     ],
 };
 
