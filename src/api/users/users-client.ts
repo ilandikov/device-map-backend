@@ -8,7 +8,7 @@ const { USERS_TABLE_NAME, DEVICE_EVENTS_TABLE_NAME } = process.env;
 
 export interface UsersClient {
     getUser: (id: string) => Promise<T22GetUserResponse>;
-    addPoints: (id: string, points: number) => Promise<void>;
+    addPoints: (userID: string, points: number) => Promise<void>;
 }
 
 export const usersClient: UsersClient = {
@@ -20,14 +20,14 @@ export const usersClient: UsersClient = {
                 id,
                 points: output.Item?.points ?? 0,
             })),
-    addPoints: (id, award) =>
+    addPoints: (userID, award) =>
         new DocumentClient()
             .transactWrite({
                 TransactItems: [
                     {
                         Update: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Key: { userID: id },
+                            Key: { userID },
                             // This restricts event processing more than one time
                             ConditionExpression: 'attribute_not_exists(processedDate)',
                             UpdateExpression: 'SET processedDate = :timestamp',
@@ -37,7 +37,7 @@ export const usersClient: UsersClient = {
                     {
                         Update: {
                             TableName: `${USERS_TABLE_NAME}`,
-                            Key: { id },
+                            Key: { id: userID },
                             UpdateExpression: 'ADD points :award',
                             ExpressionAttributeValues: { ':award': award },
                         },
