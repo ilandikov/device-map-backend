@@ -89,8 +89,8 @@ export const devicesClient: DevicesClient = {
             })
             .promise()
             .then(() => ({ id, lastUpdate })),
-    delete: (id) => {
-        return new DocumentClient()
+    delete: (id) =>
+        new DocumentClient()
             .transactWrite({
                 TransactItems: [
                     {
@@ -112,6 +112,5 @@ export const devicesClient: DevicesClient = {
                 ],
             })
             .promise()
-            .then();
-    },
+            .then(),
 };
