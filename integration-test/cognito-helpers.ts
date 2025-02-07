@@ -77,7 +77,3 @@ export async function signHttpRequestByUser(request: HttpRequest, user: User) {
     const httpRequestAsInterface = await signer.sign(request);
     return new HttpRequest({ ...httpRequestAsInterface });
 }
-
-export async function signHttpRequestByAnotherTestUser(request: HttpRequest) {
-    return await signHttpRequestByUser(request, anotherTestUser);
-}
