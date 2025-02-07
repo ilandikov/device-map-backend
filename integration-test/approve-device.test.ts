@@ -1,10 +1,6 @@
 import { approveDeviceMutation, createDeviceMutation, deleteDeviceMutation } from './query';
-import {
-    sendAppSyncRequestAsAnonymous,
-    sendAppSyncRequestAsAnotherTestUser,
-    sendAppSyncRequestAsTestUser,
-} from './app-sync-helpers';
-import { testUser } from './cognito-helpers';
+import { sendAppSyncRequestAsAnonymous, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
+import { anotherTestUser, testUser } from './cognito-helpers';
 
 describe('approve device - integration', () => {
     let createdDeviceId = '';
@@ -38,18 +34,24 @@ describe('approve device - integration', () => {
     it('should approve a new device for user other than the creator of the device but should reject the second approval', async () => {
         const testStartTime = Date.now();
 
-        const approveDeviceResponse = await sendAppSyncRequestAsAnotherTestUser({
-            query: approveDeviceMutation,
-            variables: { input: { id: createdDeviceId } },
-        });
+        const approveDeviceResponse = await sendAppSyncRequestAsTestUser(
+            {
+                query: approveDeviceMutation,
+                variables: { input: { id: createdDeviceId } },
+            },
+            anotherTestUser,
+        );
 
         expect(approveDeviceResponse.data.T22ApproveDevice.id).toEqual(createdDeviceId);
         expect(approveDeviceResponse.data.T22ApproveDevice.lastUpdate).toBeGreaterThan(testStartTime);
 
-        const secondApproveDeviceResponse = await sendAppSyncRequestAsAnotherTestUser({
-            query: approveDeviceMutation,
-            variables: { input: { id: createdDeviceId } },
-        });
+        const secondApproveDeviceResponse = await sendAppSyncRequestAsTestUser(
+            {
+                query: approveDeviceMutation,
+                variables: { input: { id: createdDeviceId } },
+            },
+            anotherTestUser,
+        );
 
         expect(secondApproveDeviceResponse).toEqual({
             data: null,

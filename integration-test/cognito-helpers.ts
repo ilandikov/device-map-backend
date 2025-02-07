@@ -14,7 +14,7 @@ export const testUser: User = {
     password: 'QWEasd123$',
 };
 
-const anotherTestUser: User = {
+export const anotherTestUser: User = {
     username: 'short.snake.peoz@flashpost.net',
     password: 'Qwer123$$#!',
 };
