@@ -8,13 +8,19 @@ describe('points handler tests', () => {
     });
 
     it('should handle event without records', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient)({ Records: [] });
+        const { batchItemFailures } = await buildPointsHandler(
+            resolvingUsersClient,
+            resolvingUsersClient.points,
+        )({ Records: [] });
 
         expect(batchItemFailures).toEqual([]);
     });
 
     it('should handle one approve device event and add points', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient)(approveDevice);
+        const { batchItemFailures } = await buildPointsHandler(
+            resolvingUsersClient,
+            resolvingUsersClient.points,
+        )(approveDevice);
 
         expect(batchItemFailures).toEqual([]);
 
@@ -27,19 +33,28 @@ describe('points handler tests', () => {
     });
 
     it('should report failed approve device event', async () => {
-        const { batchItemFailures } = await buildPointsHandler(rejectingUsersClient)(approveDevice);
+        const { batchItemFailures } = await buildPointsHandler(
+            rejectingUsersClient,
+            rejectingUsersClient.points,
+        )(approveDevice);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-approve-device-event' }]);
     });
 
     it('should report unknown event', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient)(noDetails);
+        const { batchItemFailures } = await buildPointsHandler(
+            resolvingUsersClient,
+            resolvingUsersClient.points,
+        )(noDetails);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
     });
 
     it('should handle approve device events', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient)(twoApproveDevices);
+        const { batchItemFailures } = await buildPointsHandler(
+            resolvingUsersClient,
+            resolvingUsersClient.points,
+        )(twoApproveDevices);
 
         expect(batchItemFailures).toEqual([]);
 
@@ -59,7 +74,10 @@ describe('points handler tests', () => {
     });
 
     it('should handle approve device event and skip delete device event', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient)(approveAndDeleteDevice);
+        const { batchItemFailures } = await buildPointsHandler(
+            resolvingUsersClient,
+            resolvingUsersClient.points,
+        )(approveAndDeleteDevice);
 
         expect(batchItemFailures).toEqual([]);
 
