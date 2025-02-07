@@ -18,8 +18,8 @@ describe('points handler tests', () => {
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenCalledTimes(1);
-        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenCalledWith(
+        expect(resolvingUsersClient.points.addPointsForDeviceApproval).toHaveBeenCalledTimes(1);
+        expect(resolvingUsersClient.points.addPointsForDeviceApproval).toHaveBeenCalledWith(
             'device-id-from-approve-device-event',
             'user-id-from-approve-device-event',
             10,
@@ -43,14 +43,14 @@ describe('points handler tests', () => {
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenCalledTimes(2);
-        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
+        expect(resolvingUsersClient.points.addPointsForDeviceApproval).toHaveBeenCalledTimes(2);
+        expect(resolvingUsersClient.points.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
             1,
             'device-id-from-approve-device-event',
             'user-id-from-approve-device-event',
             10,
         );
-        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
+        expect(resolvingUsersClient.points.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
             2,
             'device-id-from-second-approve-device-event',
             'user-id-from-second-approve-device-event',
@@ -63,8 +63,8 @@ describe('points handler tests', () => {
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenCalledTimes(1);
-        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
+        expect(resolvingUsersClient.points.addPointsForDeviceApproval).toHaveBeenCalledTimes(1);
+        expect(resolvingUsersClient.points.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
             1,
             'device-id-from-approve-device-event',
             'user-id-from-approve-device-event',
