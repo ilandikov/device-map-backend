@@ -1,9 +1,10 @@
 import { T22ListDevicesResponse } from '@mancho-school-t22/graphql-types';
 import { deleteDeviceMutation, listDevicesRequest } from './query';
 import { sendAppSyncRequestAsAnonymous, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
+import { testUser } from './cognito-helpers';
 
 async function getDevicesFromDB(): Promise<T22ListDevicesResponse> {
-    const response = await sendAppSyncRequestAsTestUser(listDevicesRequest);
+    const response = await sendAppSyncRequestAsTestUser(listDevicesRequest, testUser);
 
     expect(response.data.T22ListDevices).toBeTruthy();
     return response.data.T22ListDevices;
@@ -17,10 +18,13 @@ describe('delete device - integration', () => {
         const randomIndex = Math.floor(Math.random() * devicesBeforeDeletion.devices.length);
         const deviceToDelete = devicesBeforeDeletion.devices[randomIndex];
 
-        const response = await sendAppSyncRequestAsTestUser({
-            query: deleteDeviceMutation,
-            variables: { input: { id: deviceToDelete.id } },
-        });
+        const response = await sendAppSyncRequestAsTestUser(
+            {
+                query: deleteDeviceMutation,
+                variables: { input: { id: deviceToDelete.id } },
+            },
+            testUser,
+        );
 
         expect(response.data.T22DeleteDevice).toBeTruthy();
         expect(response.data.T22DeleteDevice.id).toEqual(deviceToDelete.id);

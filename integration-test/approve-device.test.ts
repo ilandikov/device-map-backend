@@ -4,25 +4,32 @@ import {
     sendAppSyncRequestAsAnotherTestUser,
     sendAppSyncRequestAsTestUser,
 } from './app-sync-helpers';
+import { testUser } from './cognito-helpers';
 
 describe('approve device - integration', () => {
     let createdDeviceId = '';
 
     beforeEach(async () => {
-        const createDeviceResponse = await sendAppSyncRequestAsTestUser({
-            query: createDeviceMutation,
-            variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
-        });
+        const createDeviceResponse = await sendAppSyncRequestAsTestUser(
+            {
+                query: createDeviceMutation,
+                variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
+            },
+            testUser,
+        );
 
         expect(createDeviceResponse.data.T22CreateDevice.device.id).toBeTruthy();
         createdDeviceId = createDeviceResponse.data.T22CreateDevice.device.id;
     });
 
     afterEach(async () => {
-        const deleteDeviceResponse = await sendAppSyncRequestAsTestUser({
-            query: deleteDeviceMutation,
-            variables: { input: { id: createdDeviceId } },
-        });
+        const deleteDeviceResponse = await sendAppSyncRequestAsTestUser(
+            {
+                query: deleteDeviceMutation,
+                variables: { input: { id: createdDeviceId } },
+            },
+            testUser,
+        );
 
         expect(deleteDeviceResponse.data.T22DeleteDevice).toBeTruthy();
         expect(deleteDeviceResponse.data.T22DeleteDevice.id).toEqual(createdDeviceId);
@@ -61,10 +68,13 @@ describe('approve device - integration', () => {
     });
 
     it('should reject approval by same user as the creator of the device', async () => {
-        const approveDeviceResponse = await sendAppSyncRequestAsTestUser({
-            query: approveDeviceMutation,
-            variables: { input: { id: createdDeviceId } },
-        });
+        const approveDeviceResponse = await sendAppSyncRequestAsTestUser(
+            {
+                query: approveDeviceMutation,
+                variables: { input: { id: createdDeviceId } },
+            },
+            testUser,
+        );
 
         expect(approveDeviceResponse).toEqual({
             data: null,

@@ -1,4 +1,5 @@
 import { sendAppSyncRequestAsTestUser } from './app-sync-helpers';
+import { testUser } from './cognito-helpers';
 
 describe('get device - integration', () => {
     it('should answer to a get device query', async () => {
@@ -18,7 +19,7 @@ describe('get device - integration', () => {
                 },
             },
         };
-        const response = await sendAppSyncRequestAsTestUser(getDeviceRequest);
+        const response = await sendAppSyncRequestAsTestUser(getDeviceRequest, testUser);
 
         expect(response).toEqual({
             data: null,
