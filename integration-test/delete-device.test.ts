@@ -21,7 +21,7 @@ describe('delete device - integration', () => {
         const response = await sendAppSyncRequest(
             {
                 query: deleteDeviceMutation,
-                variables: { id: deviceToDelete.id },
+                input: { id: deviceToDelete.id },
                 user: testUser,
             },
             {},
@@ -40,7 +40,7 @@ describe('delete device - integration', () => {
         const response = await sendAppSyncRequest(
             {
                 query: deleteDeviceMutation,
-                variables: { id: 'this should not be authorised' },
+                input: { id: 'this should not be authorised' },
                 user: null,
             },
             {},

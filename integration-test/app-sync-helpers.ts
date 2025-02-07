@@ -3,7 +3,7 @@ import { User, signHttpRequestByUser } from './cognito-helpers';
 
 interface AppSyncQuery {
     query: string;
-    variables: any;
+    input: any;
     user: User | null;
 }
 
@@ -22,7 +22,7 @@ async function buildHttpRequest(request: AppSyncQuery, url: URL): Promise<HttpRe
                 'Content-Type': 'application/json',
                 host: url.host,
             },
-            body: JSON.stringify({ query: request.query, variables: { input: request.variables } }),
+            body: JSON.stringify({ query: request.query, variables: { input: request.input } }),
         });
 
         return await signHttpRequestByUser(httpRequest, request.user);
@@ -36,7 +36,7 @@ async function buildHttpRequest(request: AppSyncQuery, url: URL): Promise<HttpRe
             'x-api-key': process.env.X_API_KEY!,
             host: url.host,
         },
-        body: JSON.stringify({ query: request.query, variables: { input: request.variables } }),
+        body: JSON.stringify({ query: request.query, variables: { input: request.input } }),
     });
 }
 

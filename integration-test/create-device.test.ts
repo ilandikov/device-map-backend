@@ -25,7 +25,7 @@ describe('create device - integration', () => {
         const response = await sendAppSyncRequest(
             {
                 query: createDeviceMutation,
-                variables: { location: { lat: 12.65432, lon: 8.860304 } },
+                input: { location: { lat: 12.65432, lon: 8.860304 } },
                 user: testUser,
             },
             {},
@@ -38,7 +38,7 @@ describe('create device - integration', () => {
         const response = await sendAppSyncRequest(
             {
                 query: createDeviceMutation,
-                variables: { location: { lat: 12.65432, lon: 8.860304 } },
+                input: { location: { lat: 12.65432, lon: 8.860304 } },
                 user: null,
             },
             {},

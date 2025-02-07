@@ -43,7 +43,7 @@ query {
         count
     }
 }`,
-    variables: {},
+    input: {},
     user: testUser,
 };
 
@@ -55,7 +55,7 @@ query {
         points
     }
 }`,
-    variables: {},
+    input: {},
     user: testUser,
 };
 
@@ -80,7 +80,7 @@ export const introspectOperations = {
     }
   }
 }`,
-    variables: {},
+    input: {},
 };
 
 export const introspectTypes = {
@@ -94,5 +94,5 @@ export const introspectTypes = {
     }
   }
 }`,
-    variables: {},
+    input: {},
 };

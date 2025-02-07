@@ -13,10 +13,8 @@ describe('get device - integration', () => {
 
         const getDeviceRequest = {
             query: getDeviceQuery,
-            variables: {
-                input: {
-                    id: 0,
-                },
+            input: {
+                id: 0,
             },
             user: testUser,
         };
