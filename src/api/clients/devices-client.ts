@@ -89,23 +89,29 @@ export const devicesClient: DevicesClient = {
             })
             .promise()
             .then(() => ({ id, lastUpdate })),
-    delete: (id) =>
+    delete: (id, date, userID) =>
         new DocumentClient()
             .transactWrite({
                 TransactItems: [
                     {
+                        Put: {
+                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
+                            Item: { deviceID: id, userID: `DELETE#${userID}`, date, event: 'DELETE' },
+                            // Check device not deleted already
+                            ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
+                        },
+                    },
+                    {
                         Update: {
                             TableName: `${DEVICES_TABLE_NAME}`,
                             Key: { id },
-                            // TODO this has to be checked in the events table
-                            ConditionExpression: '#status <> :newStatus',
                             UpdateExpression: 'SET #status = :newStatus, lastUpdate = :lastUpdate',
                             ExpressionAttributeNames: {
                                 '#status': 'status',
                             },
                             ExpressionAttributeValues: {
                                 ':newStatus': 'DELETED',
-                                ':lastUpdate': Date.now(),
+                                ':lastUpdate': date,
                             },
                         },
                     },
