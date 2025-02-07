@@ -10,8 +10,8 @@ describe('get user - integration', () => {
             user: testUser,
         });
 
-        expect(response).toBeTruthy();
-        expect(response.id).toEqual('6c79b870-dda5-4fbf-95c8-51b900a39f28');
-        expect(response.points).toBeGreaterThanOrEqual(0);
+        expect(response.data.T22GetUser).toBeTruthy();
+        expect(response.data.T22GetUser.id).toEqual('6c79b870-dda5-4fbf-95c8-51b900a39f28');
+        expect(response.data.T22GetUser.points).toBeGreaterThanOrEqual(0);
     });
 });
