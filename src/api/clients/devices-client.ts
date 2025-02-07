@@ -26,17 +26,13 @@ export const devicesClient: DevicesClient = {
         new DocumentClient()
             .transactWrite({
                 TransactItems: [
-                    // TODO
-                    // Add condition check by approval count in a device
                     {
-                        // This will create a CREATE event with PK=deviceID, SK=userID, so when an approval event
-                        // from the same user will come, it will be rejected by ConditionExpression in the put()
                         Put: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
                             // TODO extract function to create events, test it and move event field to enum generated from infrastructure
                             Item: {
                                 deviceID: device.id,
-                                userID: device.creatorID,
+                                userID: `CREATE#${device.creatorID}`,
                                 date: device.createdDate,
                                 event: 'CREATE',
                             },
@@ -60,12 +56,19 @@ export const devicesClient: DevicesClient = {
             .transactWrite({
                 TransactItems: [
                     {
+                        ConditionCheck: {
+                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
+                            Key: { deviceID: id, userID: `CREATE#${approverID}` },
+                            // Restrict approval by user who created the device
+                            ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
+                        },
+                    },
+                    {
                         Put: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Item: { deviceID: id, userID: approverID, date: lastUpdate, event: 'APPROVE' },
-                            // This restricts approval by user who created the device - they will already have a CREATE event
-                            // with same PK (deviceID) and SK (userID).
-                            ConditionExpression: 'attribute_not_exists(userID) AND attribute_not_exists(deviceID)',
+                            Item: { deviceID: id, userID: `APPROVE#${approverID}`, date: lastUpdate, event: 'APPROVE' },
+                            // Restrict a user to approve a device only once
+                            ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
                         },
                     },
                     {
