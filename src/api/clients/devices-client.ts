@@ -2,16 +2,16 @@ import { T22ApproveDeviceResponse, T22Device, T22ListDevicesResponse } from '@ma
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 
+validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME']);
+
+const { DEVICES_TABLE_NAME, DEVICE_EVENTS_TABLE_NAME } = process.env;
+
 export interface DevicesClient {
     list: () => Promise<T22ListDevicesResponse>;
     create: (device: T22Device) => Promise<void>;
     approve: (id: string, lastUpdate: number, approverID: string) => Promise<T22ApproveDeviceResponse>;
     delete: (id: string, date: number, userID: string) => Promise<void>;
 }
-
-validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME']);
-
-const { DEVICES_TABLE_NAME, DEVICE_EVENTS_TABLE_NAME } = process.env;
 
 export const devicesClient: DevicesClient = {
     list: () =>
@@ -29,13 +29,7 @@ export const devicesClient: DevicesClient = {
                     {
                         Put: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            // TODO extract function to create events, test it and move event field to enum generated from infrastructure
-                            Item: {
-                                deviceID: device.id,
-                                userID: `CREATE#${device.creatorID}`,
-                                date: device.createdDate,
-                                event: 'CREATE',
-                            },
+                            Item: deviceEventItem(device.id, device.creatorID, device.createdDate, 'CREATE'),
                         },
                     },
                     {
@@ -58,7 +52,7 @@ export const devicesClient: DevicesClient = {
                     {
                         ConditionCheck: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Key: { deviceID: id, userID: `CREATE#${approverID}` },
+                            Key: deviceEventKey(id, approverID, 'CREATE'),
                             // Restrict approval by user who created the device
                             ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
                         },
@@ -66,7 +60,7 @@ export const devicesClient: DevicesClient = {
                     {
                         Put: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Item: { deviceID: id, userID: `APPROVE#${approverID}`, date: lastUpdate, event: 'APPROVE' },
+                            Item: deviceEventItem(id, approverID, lastUpdate, 'APPROVE'),
                             // Restrict a user to approve a device only once
                             ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
                         },
@@ -96,7 +90,7 @@ export const devicesClient: DevicesClient = {
                     {
                         ConditionCheck: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Key: { deviceID: id, userID: `CREATE#${userID}` },
+                            Key: deviceEventKey(id, userID, 'CREATE'),
                             // Restrict deletion by user who created the device
                             ConditionExpression: 'attribute_exists(deviceID) AND attribute_exists(userID)',
                         },
@@ -104,7 +98,7 @@ export const devicesClient: DevicesClient = {
                     {
                         Put: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Item: { deviceID: id, userID: `DELETE#${userID}`, date, event: 'DELETE' },
+                            Item: deviceEventItem(id, userID, date, 'DELETE'),
                             // Check device not deleted already
                             ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
                         },
@@ -128,3 +122,11 @@ export const devicesClient: DevicesClient = {
             .promise()
             .then(),
 };
+
+function deviceEventKey(deviceID: string, userID: string, event: string) {
+    return { deviceID, userID: `${event}#${userID}` };
+}
+
+function deviceEventItem(deviceID: string, userID: string, date: number, event: string) {
+    return { ...deviceEventKey(deviceID, userID, event), date, event };
+}
