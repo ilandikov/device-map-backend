@@ -28,10 +28,7 @@ describe('AppSync helpers tests - authorised user', () => {
     }
     `;
 
-        const response = await sendAppSyncRequest(
-            { query: helloWorldQuery, variables: { input: {} }, user: testUser },
-            {},
-        );
+        const response = await sendAppSyncRequest({ query: helloWorldQuery, variables: {}, user: testUser }, {});
 
         expect(response).toEqual({
             errors: [{ errorType: 'UnauthorizedException', message: 'Permission denied' }],
@@ -41,7 +38,7 @@ describe('AppSync helpers tests - authorised user', () => {
     it('should reject request without query field', async () => {
         const badQuery = 'thisIsNotAQuery!!!';
 
-        const response = await sendAppSyncRequest({ query: badQuery, variables: { input: {} }, user: testUser }, {});
+        const response = await sendAppSyncRequest({ query: badQuery, variables: {}, user: testUser }, {});
 
         expect(response).toEqual({
             errors: [{ errorType: 'MalformedHttpRequestException', message: 'Unable to parse GraphQL query.' }],
@@ -57,8 +54,7 @@ describe('AppSync helpers tests - anonymous user', () => {
     }
     `;
 
-        // @ts-expect-error
-        const response = await sendAppSyncRequest({ query: helloWorldQuery }, {});
+        const response = await sendAppSyncRequest({ query: helloWorldQuery, variables: {}, user: null }, {});
 
         expect(response).toEqual({
             data: null,
@@ -82,8 +78,7 @@ describe('AppSync helpers tests - anonymous user', () => {
     it('should reject request without query field', async () => {
         const badQuery = 'thisIsNotAQuery!!!';
 
-        // @ts-expect-error
-        const response = await sendAppSyncRequest({ query: badQuery }, {});
+        const response = await sendAppSyncRequest({ query: badQuery, variables: {}, user: null }, {});
 
         expect(response).toEqual({
             errors: [{ errorType: 'MalformedHttpRequestException', message: 'Unable to parse GraphQL query.' }],

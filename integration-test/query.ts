@@ -80,7 +80,7 @@ export const introspectOperations = {
     }
   }
 }`,
-    variables: { input: {} },
+    variables: {},
 };
 
 export const introspectTypes = {
@@ -94,5 +94,5 @@ export const introspectTypes = {
     }
   }
 }`,
-    variables: { input: {} },
+    variables: {},
 };

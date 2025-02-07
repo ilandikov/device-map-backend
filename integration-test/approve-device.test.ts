@@ -9,7 +9,7 @@ describe('approve device - integration', () => {
         const createDeviceResponse = await sendAppSyncRequest(
             {
                 query: createDeviceMutation,
-                variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
+                variables: { location: { lat: 12.65432, lon: 8.860304 } },
                 user: testUser,
             },
             {},
@@ -23,7 +23,7 @@ describe('approve device - integration', () => {
         const deleteDeviceResponse = await sendAppSyncRequest(
             {
                 query: deleteDeviceMutation,
-                variables: { input: { id: createdDeviceId } },
+                variables: { id: createdDeviceId },
                 user: testUser,
             },
             {},
@@ -39,7 +39,7 @@ describe('approve device - integration', () => {
         const approveDeviceResponse = await sendAppSyncRequest(
             {
                 query: approveDeviceMutation,
-                variables: { input: { id: createdDeviceId } },
+                variables: { id: createdDeviceId },
                 user: anotherTestUser,
             },
             {},
@@ -51,7 +51,7 @@ describe('approve device - integration', () => {
         const secondApproveDeviceResponse = await sendAppSyncRequest(
             {
                 query: approveDeviceMutation,
-                variables: { input: { id: createdDeviceId } },
+                variables: { id: createdDeviceId },
                 user: anotherTestUser,
             },
             {},
@@ -77,7 +77,7 @@ describe('approve device - integration', () => {
         const approveDeviceResponse = await sendAppSyncRequest(
             {
                 query: approveDeviceMutation,
-                variables: { input: { id: createdDeviceId } },
+                variables: { id: createdDeviceId },
                 user: testUser,
             },
             {},
@@ -103,7 +103,7 @@ describe('approve device - integration', () => {
         const response = await sendAppSyncRequest(
             {
                 query: approveDeviceMutation,
-                variables: { input: { id: 'wont be approved' } },
+                variables: { id: 'wont be approved' },
                 user: null,
             },
             {},

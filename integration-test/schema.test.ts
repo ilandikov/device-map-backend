@@ -1,7 +1,7 @@
 import { sendAppSyncRequest } from './app-sync-helpers';
 import { introspectOperations, introspectTypes } from './query';
 
-async function getSchema(request: { variables: { input: {} }; query: string }) {
+async function getSchema(request: { variables: {}; query: string }) {
     const response = await sendAppSyncRequest({ ...request, user: null }, {});
 
     expect(response.data.__schema).toBeTruthy();
