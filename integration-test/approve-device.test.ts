@@ -6,28 +6,22 @@ describe('approve device - integration', () => {
     let createdDeviceId = '';
 
     beforeEach(async () => {
-        const createDeviceResponse = await sendAppSyncRequest(
-            {
-                query: createDeviceMutation,
-                input: { location: { lat: 12.65432, lon: 8.860304 } },
-                user: testUser,
-            },
-            {},
-        );
+        const createDeviceResponse = await sendAppSyncRequest({
+            query: createDeviceMutation,
+            input: { location: { lat: 12.65432, lon: 8.860304 } },
+            user: testUser,
+        });
 
         expect(createDeviceResponse.data.T22CreateDevice.device.id).toBeTruthy();
         createdDeviceId = createDeviceResponse.data.T22CreateDevice.device.id;
     });
 
     afterEach(async () => {
-        const deleteDeviceResponse = await sendAppSyncRequest(
-            {
-                query: deleteDeviceMutation,
-                input: { id: createdDeviceId },
-                user: testUser,
-            },
-            {},
-        );
+        const deleteDeviceResponse = await sendAppSyncRequest({
+            query: deleteDeviceMutation,
+            input: { id: createdDeviceId },
+            user: testUser,
+        });
 
         expect(deleteDeviceResponse.data.T22DeleteDevice).toBeTruthy();
         expect(deleteDeviceResponse.data.T22DeleteDevice.id).toEqual(createdDeviceId);
@@ -36,26 +30,20 @@ describe('approve device - integration', () => {
     it('should approve a new device for user other than the creator of the device but should reject the second approval', async () => {
         const testStartTime = Date.now();
 
-        const approveDeviceResponse = await sendAppSyncRequest(
-            {
-                query: approveDeviceMutation,
-                input: { id: createdDeviceId },
-                user: anotherTestUser,
-            },
-            {},
-        );
+        const approveDeviceResponse = await sendAppSyncRequest({
+            query: approveDeviceMutation,
+            input: { id: createdDeviceId },
+            user: anotherTestUser,
+        });
 
         expect(approveDeviceResponse.data.T22ApproveDevice.id).toEqual(createdDeviceId);
         expect(approveDeviceResponse.data.T22ApproveDevice.lastUpdate).toBeGreaterThan(testStartTime);
 
-        const secondApproveDeviceResponse = await sendAppSyncRequest(
-            {
-                query: approveDeviceMutation,
-                input: { id: createdDeviceId },
-                user: anotherTestUser,
-            },
-            {},
-        );
+        const secondApproveDeviceResponse = await sendAppSyncRequest({
+            query: approveDeviceMutation,
+            input: { id: createdDeviceId },
+            user: anotherTestUser,
+        });
 
         expect(secondApproveDeviceResponse).toEqual({
             data: null,
@@ -74,14 +62,11 @@ describe('approve device - integration', () => {
     });
 
     it('should reject approval by same user as the creator of the device', async () => {
-        const approveDeviceResponse = await sendAppSyncRequest(
-            {
-                query: approveDeviceMutation,
-                input: { id: createdDeviceId },
-                user: testUser,
-            },
-            {},
-        );
+        const approveDeviceResponse = await sendAppSyncRequest({
+            query: approveDeviceMutation,
+            input: { id: createdDeviceId },
+            user: testUser,
+        });
 
         expect(approveDeviceResponse).toEqual({
             data: null,
@@ -100,14 +85,11 @@ describe('approve device - integration', () => {
     });
 
     it('should reject a request from unauthorised user', async () => {
-        const response = await sendAppSyncRequest(
-            {
-                query: approveDeviceMutation,
-                input: { id: 'wont be approved' },
-                user: null,
-            },
-            {},
-        );
+        const response = await sendAppSyncRequest({
+            query: approveDeviceMutation,
+            input: { id: 'wont be approved' },
+            user: null,
+        });
 
         expect(response).toEqual({
             data: null,

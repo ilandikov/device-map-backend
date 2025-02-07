@@ -4,7 +4,7 @@ import { sendAppSyncRequest } from './app-sync-helpers';
 import { testUser } from './cognito-helpers';
 
 async function getDevicesFromDB(): Promise<T22ListDevicesResponse> {
-    const response = await sendAppSyncRequest(listDevicesRequest, {});
+    const response = await sendAppSyncRequest(listDevicesRequest);
 
     expect(response.data.T22ListDevices).toBeTruthy();
     return response.data.T22ListDevices;
@@ -18,14 +18,11 @@ describe('delete device - integration', () => {
         const randomIndex = Math.floor(Math.random() * devicesBeforeDeletion.devices.length);
         const deviceToDelete = devicesBeforeDeletion.devices[randomIndex];
 
-        const response = await sendAppSyncRequest(
-            {
-                query: deleteDeviceMutation,
-                input: { id: deviceToDelete.id },
-                user: testUser,
-            },
-            {},
-        );
+        const response = await sendAppSyncRequest({
+            query: deleteDeviceMutation,
+            input: { id: deviceToDelete.id },
+            user: testUser,
+        });
 
         expect(response.data.T22DeleteDevice).toBeTruthy();
         expect(response.data.T22DeleteDevice.id).toEqual(deviceToDelete.id);
@@ -37,14 +34,11 @@ describe('delete device - integration', () => {
     });
 
     it('should reject a request from unauthorised user', async () => {
-        const response = await sendAppSyncRequest(
-            {
-                query: deleteDeviceMutation,
-                input: { id: 'this should not be authorised' },
-                user: null,
-            },
-            {},
-        );
+        const response = await sendAppSyncRequest({
+            query: deleteDeviceMutation,
+            input: { id: 'this should not be authorised' },
+            user: null,
+        });
 
         expect(response).toEqual({
             data: null,

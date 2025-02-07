@@ -40,7 +40,7 @@ async function buildHttpRequest(request: AppSyncRequest, url: URL): Promise<Http
     });
 }
 
-export async function sendAppSyncRequest(request: AppSyncRequest, _input: any) {
+export async function sendAppSyncRequest(request: AppSyncRequest) {
     const url = new URL(process.env.APPSYNC_ENDPOINT!);
 
     const httpRequest = await buildHttpRequest(request, url);

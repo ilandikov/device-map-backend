@@ -22,27 +22,21 @@ describe('create device - integration', () => {
     it('should create a new device for authorised user', async () => {
         const testStartTime = Date.now();
 
-        const response = await sendAppSyncRequest(
-            {
-                query: createDeviceMutation,
-                input: { location: { lat: 12.65432, lon: 8.860304 } },
-                user: testUser,
-            },
-            {},
-        );
+        const response = await sendAppSyncRequest({
+            query: createDeviceMutation,
+            input: { location: { lat: 12.65432, lon: 8.860304 } },
+            user: testUser,
+        });
 
         testT22Device(response.data.T22CreateDevice.device, testStartTime);
     });
 
     it('should reject a request from unauthorised user', async () => {
-        const response = await sendAppSyncRequest(
-            {
-                query: createDeviceMutation,
-                input: { location: { lat: 12.65432, lon: 8.860304 } },
-                user: null,
-            },
-            {},
-        );
+        const response = await sendAppSyncRequest({
+            query: createDeviceMutation,
+            input: { location: { lat: 12.65432, lon: 8.860304 } },
+            user: null,
+        });
 
         expect(response).toEqual({
             data: null,
