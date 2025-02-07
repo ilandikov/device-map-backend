@@ -13,9 +13,7 @@ export async function sendHttpRequest(request: HttpRequest) {
     return await response.json();
 }
 
-export async function sendAppSyncRequest(request: AppSyncQuery, _input: any) {
-    const url = new URL(process.env.APPSYNC_ENDPOINT!);
-
+function buildHttpRequest(request: AppSyncQuery, url: URL) {
     const httpRequest = new HttpRequest({
         path: url.pathname,
         method: 'POST',
@@ -26,7 +24,13 @@ export async function sendAppSyncRequest(request: AppSyncQuery, _input: any) {
         body: JSON.stringify({ query: request.query, variables: { input: request.variables.input } }),
     });
 
-    const signedHttpRequest = await signHttpRequestByUser(httpRequest, request.user!);
+    return signHttpRequestByUser(httpRequest, request.user!);
+}
+
+export async function sendAppSyncRequest(request: AppSyncQuery, _input: any) {
+    const url = new URL(process.env.APPSYNC_ENDPOINT!);
+
+    const signedHttpRequest = await buildHttpRequest(request, url);
 
     return await sendHttpRequest(signedHttpRequest);
 }
