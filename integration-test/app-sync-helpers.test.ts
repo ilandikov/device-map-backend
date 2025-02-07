@@ -1,5 +1,5 @@
 import { HttpRequest } from '@smithy/protocol-http';
-import { sendAppSyncRequest, sendAppSyncRequestAsAnonymous, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
+import { sendAppSyncRequest, sendAppSyncRequestAsAnonymous, sendHttpRequest } from './app-sync-helpers';
 import { testUser } from './cognito-helpers';
 
 describe('AppSync helpers tests - basic request', () => {
@@ -12,7 +12,7 @@ describe('AppSync helpers tests - basic request', () => {
             body: JSON.stringify({ query: 'query' }),
         });
 
-        const response = await sendAppSyncRequest(withoutAuthHeader);
+        const response = await sendHttpRequest(withoutAuthHeader);
 
         expect(response).toEqual({
             errors: [{ errorType: 'UnauthorizedException', message: 'Valid authorization header not provided.' }],
@@ -29,7 +29,7 @@ describe('AppSync helpers tests - authorised user', () => {
     `;
 
         // @ts-expect-error
-        const response = await sendAppSyncRequestAsTestUser({ query: helloWorldQuery }, testUser);
+        const response = await sendAppSyncRequest({ query: helloWorldQuery }, testUser);
 
         expect(response).toEqual({
             errors: [{ errorType: 'UnauthorizedException', message: 'Permission denied' }],
@@ -40,7 +40,7 @@ describe('AppSync helpers tests - authorised user', () => {
         const badQuery = 'thisIsNotAQuery!!!';
 
         // @ts-expect-error
-        const response = await sendAppSyncRequestAsTestUser({ query: badQuery }, testUser);
+        const response = await sendAppSyncRequest({ query: badQuery }, testUser);
 
         expect(response).toEqual({
             errors: [{ errorType: 'MalformedHttpRequestException', message: 'Unable to parse GraphQL query.' }],

@@ -6,13 +6,13 @@ interface AppSyncQuery {
     variables: any;
 }
 
-export async function sendAppSyncRequest(request: HttpRequest) {
+export async function sendHttpRequest(request: HttpRequest) {
     const response = await fetch(process.env.APPSYNC_ENDPOINT!, request);
 
     return await response.json();
 }
 
-export async function sendAppSyncRequestAsTestUser(request: AppSyncQuery, user: User) {
+export async function sendAppSyncRequest(request: AppSyncQuery, user: User) {
     const url = new URL(process.env.APPSYNC_ENDPOINT!);
 
     const httpRequest = new HttpRequest({
@@ -27,7 +27,7 @@ export async function sendAppSyncRequestAsTestUser(request: AppSyncQuery, user: 
 
     const signedHttpRequest = await signHttpRequestByUser(httpRequest, user);
 
-    return await sendAppSyncRequest(signedHttpRequest);
+    return await sendHttpRequest(signedHttpRequest);
 }
 
 export async function sendAppSyncRequestAsAnonymous(request: AppSyncQuery) {
@@ -44,5 +44,5 @@ export async function sendAppSyncRequestAsAnonymous(request: AppSyncQuery) {
         body: JSON.stringify(request),
     });
 
-    return await sendAppSyncRequest(httpRequest);
+    return await sendHttpRequest(httpRequest);
 }
