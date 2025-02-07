@@ -17,7 +17,7 @@ export function buildPointsHandler(points: PointsClient): SQSHandler {
                 const newImage = dynamoRecord.NewImage;
 
                 if (newImage.event.S === 'APPROVE') {
-                    await points.addPointsForDeviceApproval(newImage.deviceID.S, newImage.userID.S, 10);
+                    await points.forDeviceApproval(newImage.deviceID.S, newImage.userID.S, 10);
                 }
             } catch (error) {
                 batchItemFailures.push({ itemIdentifier: record.messageId });

@@ -18,8 +18,8 @@ describe('points handler tests', () => {
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingPointsClient.addPointsForDeviceApproval).toHaveBeenCalledTimes(1);
-        expect(resolvingPointsClient.addPointsForDeviceApproval).toHaveBeenCalledWith(
+        expect(resolvingPointsClient.forDeviceApproval).toHaveBeenCalledTimes(1);
+        expect(resolvingPointsClient.forDeviceApproval).toHaveBeenCalledWith(
             'device-id-from-approve-device-event',
             'user-id-from-approve-device-event',
             10,
@@ -43,14 +43,14 @@ describe('points handler tests', () => {
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingPointsClient.addPointsForDeviceApproval).toHaveBeenCalledTimes(2);
-        expect(resolvingPointsClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
+        expect(resolvingPointsClient.forDeviceApproval).toHaveBeenCalledTimes(2);
+        expect(resolvingPointsClient.forDeviceApproval).toHaveBeenNthCalledWith(
             1,
             'device-id-from-approve-device-event',
             'user-id-from-approve-device-event',
             10,
         );
-        expect(resolvingPointsClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
+        expect(resolvingPointsClient.forDeviceApproval).toHaveBeenNthCalledWith(
             2,
             'device-id-from-second-approve-device-event',
             'user-id-from-second-approve-device-event',
@@ -63,8 +63,8 @@ describe('points handler tests', () => {
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingPointsClient.addPointsForDeviceApproval).toHaveBeenCalledTimes(1);
-        expect(resolvingPointsClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
+        expect(resolvingPointsClient.forDeviceApproval).toHaveBeenCalledTimes(1);
+        expect(resolvingPointsClient.forDeviceApproval).toHaveBeenNthCalledWith(
             1,
             'device-id-from-approve-device-event',
             'user-id-from-approve-device-event',
