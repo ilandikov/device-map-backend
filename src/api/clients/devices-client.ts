@@ -4,9 +4,9 @@ import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 
 export interface DevicesClient {
     list: () => Promise<T22ListDevicesResponse>;
-    create: (device: T22Device) => Promise<null>;
+    create: (device: T22Device) => Promise<void>;
     approve: (id: string, lastUpdate: number, approverID: string) => Promise<T22ApproveDeviceResponse>;
-    delete: (id: string) => Promise<null>;
+    delete: (id: string) => Promise<void>;
 }
 
 validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME']);
