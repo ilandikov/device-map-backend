@@ -1,7 +1,7 @@
 import { HttpRequest } from '@smithy/protocol-http';
 import { User, signHttpRequestByUser } from './cognito-helpers';
 
-interface AppSyncQuery {
+interface AppSyncRequest {
     query: string;
     input: any;
     user: User | null;
@@ -13,7 +13,7 @@ export async function sendHttpRequest(request: HttpRequest) {
     return await response.json();
 }
 
-async function buildHttpRequest(request: AppSyncQuery, url: URL): Promise<HttpRequest> {
+async function buildHttpRequest(request: AppSyncRequest, url: URL): Promise<HttpRequest> {
     if (request.user) {
         const httpRequest = new HttpRequest({
             path: url.pathname,
@@ -40,7 +40,7 @@ async function buildHttpRequest(request: AppSyncQuery, url: URL): Promise<HttpRe
     });
 }
 
-export async function sendAppSyncRequest(request: AppSyncQuery, _input: any) {
+export async function sendAppSyncRequest(request: AppSyncRequest, _input: any) {
     const url = new URL(process.env.APPSYNC_ENDPOINT!);
 
     const signedHttpRequest = await buildHttpRequest(request, url);
@@ -48,7 +48,7 @@ export async function sendAppSyncRequest(request: AppSyncQuery, _input: any) {
     return await sendHttpRequest(signedHttpRequest);
 }
 
-export async function getSchema(request: AppSyncQuery) {
+export async function getSchema(request: AppSyncRequest) {
     const response = await sendAppSyncRequest(request, {});
 
     expect(response.data.__schema).toBeTruthy();
