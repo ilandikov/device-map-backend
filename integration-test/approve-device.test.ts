@@ -1,6 +1,20 @@
-import { approveDeviceMutation, createDeviceMutation, deleteDeviceMutation } from './query';
+import { approveDeviceMutation, createDeviceMutation, deleteDeviceMutation, getUserQuery } from './query';
 import { sendAppSyncRequest } from './app-sync-helpers';
-import { anotherTestUser, testUser } from './cognito-helpers';
+import { User, anotherTestUser, testUser } from './cognito-helpers';
+
+async function getUserPoints(user: User) {
+    const testUserData = await sendAppSyncRequest({
+        query: getUserQuery,
+        input: {},
+        user: user,
+    });
+
+    return testUserData.data.T22GetUser.points;
+}
+
+async function waitSeconds(seconds: number) {
+    await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+}
 
 describe('approve device - integration', () => {
     let createdDeviceId = '';
@@ -29,6 +43,9 @@ describe('approve device - integration', () => {
 
     it('should approve a new device for user other than the creator of the device but should reject the second approval', async () => {
         const testStartTime = Date.now();
+
+        const userPointsBeforeApproval = await getUserPoints(testUser);
+        const anotherUserPointsBeforeApproval = await getUserPoints(anotherTestUser);
 
         const approveDeviceResponse = await sendAppSyncRequest({
             query: approveDeviceMutation,
@@ -59,9 +76,19 @@ describe('approve device - integration', () => {
                 },
             ],
         });
+
+        await waitSeconds(5);
+
+        const userPointsAfterApproval = await getUserPoints(testUser);
+        expect(userPointsBeforeApproval).toEqual(userPointsAfterApproval);
+
+        const anotherUserPointsAfterApproval = await getUserPoints(anotherTestUser);
+        expect(anotherUserPointsAfterApproval).toEqual(anotherUserPointsBeforeApproval + 10);
     });
 
     it('should reject approval by same user as the creator of the device', async () => {
+        const userPointsBeforeApproval = await getUserPoints(testUser);
+
         const approveDeviceResponse = await sendAppSyncRequest({
             query: approveDeviceMutation,
             input: { id: createdDeviceId },
@@ -82,6 +109,11 @@ describe('approve device - integration', () => {
                 },
             ],
         });
+
+        await waitSeconds(5);
+
+        const userPointsAfterApproval = await getUserPoints(testUser);
+        expect(userPointsBeforeApproval).toEqual(userPointsAfterApproval);
     });
 
     it('should reject a request from unauthorised user', async () => {
