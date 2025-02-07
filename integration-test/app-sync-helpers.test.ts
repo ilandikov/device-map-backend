@@ -1,5 +1,5 @@
 import { HttpRequest } from '@smithy/protocol-http';
-import { sendAppSyncRequest, sendAppSyncRequestAsAnonymous, sendHttpRequest } from './app-sync-helpers';
+import { sendAppSyncRequest, sendHttpRequest } from './app-sync-helpers';
 import { testUser } from './cognito-helpers';
 
 describe('AppSync helpers tests - basic request', () => {
@@ -58,7 +58,7 @@ describe('AppSync helpers tests - anonymous user', () => {
     `;
 
         // @ts-expect-error
-        const response = await sendAppSyncRequestAsAnonymous({ query: helloWorldQuery });
+        const response = await sendAppSyncRequest({ query: helloWorldQuery }, {});
 
         expect(response).toEqual({
             data: null,
@@ -83,7 +83,7 @@ describe('AppSync helpers tests - anonymous user', () => {
         const badQuery = 'thisIsNotAQuery!!!';
 
         // @ts-expect-error
-        const response = await sendAppSyncRequestAsAnonymous({ query: badQuery });
+        const response = await sendAppSyncRequest({ query: badQuery }, {});
 
         expect(response).toEqual({
             errors: [{ errorType: 'MalformedHttpRequestException', message: 'Unable to parse GraphQL query.' }],

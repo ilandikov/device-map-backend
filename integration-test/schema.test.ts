@@ -1,8 +1,8 @@
-import { sendAppSyncRequestAsAnonymous } from './app-sync-helpers';
+import { sendAppSyncRequest } from './app-sync-helpers';
 import { introspectOperations, introspectTypes } from './query';
 
 async function getSchema(request: { variables: { input: {} }; query: string }) {
-    const response = await sendAppSyncRequestAsAnonymous(request);
+    const response = await sendAppSyncRequest(request, {});
 
     expect(response.data.__schema).toBeTruthy();
 

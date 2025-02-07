@@ -1,6 +1,6 @@
 import { T22ListDevicesResponse } from '@mancho-school-t22/graphql-types';
 import { deleteDeviceMutation, listDevicesRequest } from './query';
-import { sendAppSyncRequest, sendAppSyncRequestAsAnonymous } from './app-sync-helpers';
+import { sendAppSyncRequest } from './app-sync-helpers';
 import { testUser } from './cognito-helpers';
 
 async function getDevicesFromDB(): Promise<T22ListDevicesResponse> {
@@ -37,10 +37,13 @@ describe('delete device - integration', () => {
     });
 
     it('should reject a request from unauthorised user', async () => {
-        const response = await sendAppSyncRequestAsAnonymous({
-            query: deleteDeviceMutation,
-            variables: { input: { id: 'this should not be authorised' } },
-        });
+        const response = await sendAppSyncRequest(
+            {
+                query: deleteDeviceMutation,
+                variables: { input: { id: 'this should not be authorised' } },
+            },
+            {},
+        );
 
         expect(response).toEqual({
             data: null,

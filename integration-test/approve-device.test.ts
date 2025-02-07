@@ -1,5 +1,5 @@
 import { approveDeviceMutation, createDeviceMutation, deleteDeviceMutation } from './query';
-import { sendAppSyncRequest, sendAppSyncRequestAsAnonymous } from './app-sync-helpers';
+import { sendAppSyncRequest } from './app-sync-helpers';
 import { anotherTestUser, testUser } from './cognito-helpers';
 
 describe('approve device - integration', () => {
@@ -100,10 +100,13 @@ describe('approve device - integration', () => {
     });
 
     it('should reject a request from unauthorised user', async () => {
-        const response = await sendAppSyncRequestAsAnonymous({
-            query: approveDeviceMutation,
-            variables: { input: { id: 'wont be approved' } },
-        });
+        const response = await sendAppSyncRequest(
+            {
+                query: approveDeviceMutation,
+                variables: { input: { id: 'wont be approved' } },
+            },
+            {},
+        );
 
         expect(response).toEqual({
             data: null,

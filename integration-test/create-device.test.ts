@@ -1,6 +1,6 @@
 import { T22Device } from '@mancho-school-t22/graphql-types';
 import { createDeviceMutation } from './query';
-import { sendAppSyncRequest, sendAppSyncRequestAsAnonymous } from './app-sync-helpers';
+import { sendAppSyncRequest } from './app-sync-helpers';
 import { testUser } from './cognito-helpers';
 
 function testT22Device(device: T22Device, testStartTime: number) {
@@ -35,10 +35,13 @@ describe('create device - integration', () => {
     });
 
     it('should reject a request from unauthorised user', async () => {
-        const response = await sendAppSyncRequestAsAnonymous({
-            query: createDeviceMutation,
-            variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
-        });
+        const response = await sendAppSyncRequest(
+            {
+                query: createDeviceMutation,
+                variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
+            },
+            {},
+        );
 
         expect(response).toEqual({
             data: null,

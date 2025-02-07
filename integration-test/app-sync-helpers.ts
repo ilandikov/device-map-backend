@@ -47,7 +47,3 @@ export async function sendAppSyncRequest(request: AppSyncQuery, _input: any) {
 
     return await sendHttpRequest(signedHttpRequest);
 }
-
-export async function sendAppSyncRequestAsAnonymous(request: AppSyncQuery) {
-    return await sendAppSyncRequest(request, {});
-}
