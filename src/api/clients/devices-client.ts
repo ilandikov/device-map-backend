@@ -2,19 +2,15 @@ import { T22ApproveDeviceResponse, T22Device, T22ListDevicesResponse } from '@ma
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 
+validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME']);
+
+const { DEVICES_TABLE_NAME, DEVICE_EVENTS_TABLE_NAME } = process.env;
+
 export interface DevicesClient {
     list: () => Promise<T22ListDevicesResponse>;
     create: (device: T22Device) => Promise<void>;
     approve: (id: string, lastUpdate: number, approverID: string) => Promise<T22ApproveDeviceResponse>;
     delete: (id: string, date: number, userID: string) => Promise<void>;
-}
-
-validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME']);
-
-const { DEVICES_TABLE_NAME, DEVICE_EVENTS_TABLE_NAME } = process.env;
-
-function deviceEvent(deviceID: string, userID: string, date: number, event: string) {
-    return { deviceID, userID: `${event}#${userID}`, date, event };
 }
 
 export const devicesClient: DevicesClient = {
@@ -126,3 +122,7 @@ export const devicesClient: DevicesClient = {
             .promise()
             .then(),
 };
+
+function deviceEvent(deviceID: string, userID: string, date: number, event: string) {
+    return { deviceID, userID: `${event}#${userID}`, date, event };
+}
