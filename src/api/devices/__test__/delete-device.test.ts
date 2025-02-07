@@ -8,6 +8,8 @@ describe('deleteDevice tests', () => {
         const deleteDeviceResult = await deleteDevice(resolvingClient, deleteDeviceInput);
 
         expect(deleteDeviceResult).toEqual({ id: 'deleteMe' });
+        expect(resolvingClient.delete).toHaveBeenCalledTimes(1);
+        expect(resolvingClient.delete).toHaveBeenNthCalledWith(1, 'deleteMe');
     });
 
     it('should throw error', async () => {
