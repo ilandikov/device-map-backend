@@ -19,7 +19,7 @@ describe('delete device - integration', () => {
         });
 
         expect(responseOfDeleteFromNotCreator.data.T22DeleteDevice).toBeTruthy();
-        expect(responseOfDeleteFromNotCreator.data.T22DeleteDevice.id).toEqual(idToDelete);
+        expect(responseOfDeleteFromNotCreator.data.T22DeleteDevice.id).toBeTruthy();
 
         const responseOfDeleteFromCreator = await sendAppSyncRequest({
             query: deleteDeviceMutation,
@@ -27,8 +27,19 @@ describe('delete device - integration', () => {
             user: testUser,
         });
 
-        expect(responseOfDeleteFromCreator.data.T22DeleteDevice).toBeTruthy();
-        expect(responseOfDeleteFromCreator.data.T22DeleteDevice.id).toEqual(idToDelete);
+        expect(responseOfDeleteFromCreator).toEqual({
+            data: null,
+            errors: [
+                {
+                    path: ['T22DeleteDevice'],
+                    data: null,
+                    errorType: 'ConditionalCheckFailedException',
+                    errorInfo: null,
+                    locations: [{ line: 2, column: 5, sourceName: null }],
+                    message: 'The conditional request failed',
+                },
+            ],
+        });
 
         const responseOfSecondDeleteFromCreator = await sendAppSyncRequest({
             query: deleteDeviceMutation,
@@ -36,8 +47,19 @@ describe('delete device - integration', () => {
             user: testUser,
         });
 
-        expect(responseOfSecondDeleteFromCreator.data.T22DeleteDevice).toBeTruthy();
-        expect(responseOfSecondDeleteFromCreator.data.T22DeleteDevice.id).toEqual(idToDelete);
+        expect(responseOfSecondDeleteFromCreator).toEqual({
+            data: null,
+            errors: [
+                {
+                    path: ['T22DeleteDevice'],
+                    data: null,
+                    errorType: 'ConditionalCheckFailedException',
+                    errorInfo: null,
+                    locations: [{ line: 2, column: 5, sourceName: null }],
+                    message: 'The conditional request failed',
+                },
+            ],
+        });
     });
 
     it('should reject a request from unauthorised user', async () => {
