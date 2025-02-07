@@ -13,11 +13,12 @@ export function buildPointsHandler(points: PointsClient): SQSHandler {
         for (const record of event.Records) {
             try {
                 const message = JSON.parse(record.body);
-                const dynamoRecord = message.detail.dynamodb;
-                const newImage = dynamoRecord.NewImage;
+                const newImage = message.detail.dynamodb.NewImage;
+                const deviceID = newImage.deviceID.S;
+                const userID = (newImage.userID.S as string).split('#')[1];
 
                 if (newImage.event.S === 'APPROVE') {
-                    await points.forDeviceApproval(newImage.deviceID.S, newImage.userID.S, 10);
+                    await points.forDeviceApproval(deviceID, userID, 10);
                 }
             } catch (error) {
                 batchItemFailures.push({ itemIdentifier: record.messageId });

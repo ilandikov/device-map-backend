@@ -96,7 +96,7 @@ export const approveDevice: SQSEvent = {
             {
                 messageId: 'record-with-approve-device-event',
                 deviceID: 'device-id-from-approve-device-event',
-                userID: 'user-id-from-approve-device-event',
+                userID: 'APPROVE#user-id-from-approve-device-event',
                 date: '2025-01-29T13:43:24.556',
             },
             'APPROVE',
@@ -111,7 +111,7 @@ export const twoApproveDevices: SQSEvent = {
             {
                 messageId: 'record-with-second-approve-device-event',
                 deviceID: 'device-id-from-second-approve-device-event',
-                userID: 'user-id-from-second-approve-device-event',
+                userID: 'APPROVE#user-id-from-second-approve-device-event',
                 date: '2025-01-29T14:44:25.556',
             },
             'APPROVE',
@@ -126,7 +126,7 @@ export const approveAndDeleteDevice: SQSEvent = {
             {
                 messageId: 'record-with-from-delete-device-event',
                 deviceID: 'device-id-from-delete-device-event',
-                userID: 'user-id-from-delete-device-event',
+                userID: 'DELETE#user-id-from-delete-device-event',
                 date: '2025-01-29T14:44:25.556',
             },
             'DELETE',
