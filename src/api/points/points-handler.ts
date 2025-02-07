@@ -1,10 +1,9 @@
 import { SQSBatchResponse, SQSEvent } from 'aws-lambda';
 import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
-import { usersClient } from '../users/users-client';
-import { PointsClient } from './points-client';
+import { PointsClient, pointsClient } from './points-client';
 
-export const handler = chainHandlers(defaultHandler, buildPointsHandler(usersClient.points));
+export const handler = chainHandlers(defaultHandler, buildPointsHandler(pointsClient));
 
 type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
