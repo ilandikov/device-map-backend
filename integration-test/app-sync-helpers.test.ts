@@ -28,7 +28,10 @@ describe('AppSync helpers tests - authorised user', () => {
     }
     `;
 
-        const response = await sendAppSyncRequest({ query: helloWorldQuery, variables: { input: {} } }, testUser, {});
+        const response = await sendAppSyncRequest(
+            { query: helloWorldQuery, variables: { input: {} }, user: testUser },
+            {},
+        );
 
         expect(response).toEqual({
             errors: [{ errorType: 'UnauthorizedException', message: 'Permission denied' }],
@@ -38,7 +41,7 @@ describe('AppSync helpers tests - authorised user', () => {
     it('should reject request without query field', async () => {
         const badQuery = 'thisIsNotAQuery!!!';
 
-        const response = await sendAppSyncRequest({ query: badQuery, variables: { input: {} } }, testUser, {});
+        const response = await sendAppSyncRequest({ query: badQuery, variables: { input: {} }, user: testUser }, {});
 
         expect(response).toEqual({
             errors: [{ errorType: 'MalformedHttpRequestException', message: 'Unable to parse GraphQL query.' }],

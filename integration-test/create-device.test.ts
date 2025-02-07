@@ -26,8 +26,8 @@ describe('create device - integration', () => {
             {
                 query: createDeviceMutation,
                 variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
+                user: testUser,
             },
-            testUser,
             {},
         );
 

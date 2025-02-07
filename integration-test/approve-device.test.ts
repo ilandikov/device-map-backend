@@ -10,8 +10,8 @@ describe('approve device - integration', () => {
             {
                 query: createDeviceMutation,
                 variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
+                user: testUser,
             },
-            testUser,
             {},
         );
 
@@ -24,8 +24,8 @@ describe('approve device - integration', () => {
             {
                 query: deleteDeviceMutation,
                 variables: { input: { id: createdDeviceId } },
+                user: testUser,
             },
-            testUser,
             {},
         );
 
@@ -40,8 +40,8 @@ describe('approve device - integration', () => {
             {
                 query: approveDeviceMutation,
                 variables: { input: { id: createdDeviceId } },
+                user: anotherTestUser,
             },
-            anotherTestUser,
             {},
         );
 
@@ -52,8 +52,8 @@ describe('approve device - integration', () => {
             {
                 query: approveDeviceMutation,
                 variables: { input: { id: createdDeviceId } },
+                user: anotherTestUser,
             },
-            anotherTestUser,
             {},
         );
 
@@ -78,8 +78,8 @@ describe('approve device - integration', () => {
             {
                 query: approveDeviceMutation,
                 variables: { input: { id: createdDeviceId } },
+                user: testUser,
             },
-            testUser,
             {},
         );
 

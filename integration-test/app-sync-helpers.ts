@@ -4,6 +4,7 @@ import { User, signHttpRequestByUser } from './cognito-helpers';
 interface AppSyncQuery {
     query: string;
     variables: any;
+    user?: User;
 }
 
 export async function sendHttpRequest(request: HttpRequest) {
@@ -12,7 +13,7 @@ export async function sendHttpRequest(request: HttpRequest) {
     return await response.json();
 }
 
-export async function sendAppSyncRequest(request: AppSyncQuery, user: User, _input: any) {
+export async function sendAppSyncRequest(request: AppSyncQuery, _input: any) {
     const url = new URL(process.env.APPSYNC_ENDPOINT!);
 
     const httpRequest = new HttpRequest({
@@ -25,7 +26,7 @@ export async function sendAppSyncRequest(request: AppSyncQuery, user: User, _inp
         body: JSON.stringify({ query: request.query, variables: { input: request.variables.input } }),
     });
 
-    const signedHttpRequest = await signHttpRequestByUser(httpRequest, user);
+    const signedHttpRequest = await signHttpRequestByUser(httpRequest, request.user!);
 
     return await sendHttpRequest(signedHttpRequest);
 }

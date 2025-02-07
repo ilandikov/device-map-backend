@@ -1,10 +1,9 @@
 import { sendAppSyncRequest, sendAppSyncRequestAsAnonymous } from './app-sync-helpers';
 import { listDevicesRequest } from './query';
-import { testUser } from './cognito-helpers';
 
 describe('list devices - integration', () => {
     it('should answer to a list devices query from a user', async () => {
-        const response = await sendAppSyncRequest(listDevicesRequest, testUser, {});
+        const response = await sendAppSyncRequest(listDevicesRequest, {});
 
         expect(response.errors).toBe(undefined);
         expect(response.data.T22ListDevices.devices).toBeTruthy();

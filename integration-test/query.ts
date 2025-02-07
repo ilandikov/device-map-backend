@@ -1,3 +1,5 @@
+import { testUser } from './cognito-helpers';
+
 const T22DeviceFields = `
     id
     location {
@@ -42,6 +44,7 @@ query {
     }
 }`,
     variables: {},
+    user: testUser,
 };
 
 export const getUserQuery = {
@@ -53,6 +56,7 @@ query {
     }
 }`,
     variables: {},
+    user: testUser,
 };
 
 export const introspectOperations = {

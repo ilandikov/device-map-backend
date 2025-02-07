@@ -18,8 +18,9 @@ describe('get device - integration', () => {
                     id: 0,
                 },
             },
+            user: testUser,
         };
-        const response = await sendAppSyncRequest(getDeviceRequest, testUser, {});
+        const response = await sendAppSyncRequest(getDeviceRequest, {});
 
         expect(response).toEqual({
             data: null,
