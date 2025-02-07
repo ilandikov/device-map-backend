@@ -1,57 +1,34 @@
 import { HttpRequest } from '@smithy/protocol-http';
-import { signHttpRequestByAnotherTestUser, signHttpRequestByTestUser } from './cognito-helpers';
+import { User, signHttpRequestByUser } from './cognito-helpers';
 
-interface AppSyncQuery {
+interface AppSyncRequest {
     query: string;
-    variables: any;
+    input: any;
+    user: User | null;
 }
 
-export async function sendAppSyncRequest(request: HttpRequest) {
+export async function sendHttpRequest(request: HttpRequest) {
     const response = await fetch(process.env.APPSYNC_ENDPOINT!, request);
 
     return await response.json();
 }
 
-export async function sendAppSyncRequestAsTestUser(request: AppSyncQuery) {
-    const url = new URL(process.env.APPSYNC_ENDPOINT!);
+async function buildHttpRequest(request: AppSyncRequest, url: URL): Promise<HttpRequest> {
+    if (request.user) {
+        const httpRequest = new HttpRequest({
+            path: url.pathname,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                host: url.host,
+            },
+            body: JSON.stringify({ query: request.query, variables: { input: request.input } }),
+        });
 
-    const httpRequest = new HttpRequest({
-        path: url.pathname,
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            host: url.host,
-        },
-        body: JSON.stringify(request),
-    });
+        return await signHttpRequestByUser(httpRequest, request.user);
+    }
 
-    const signedHttpRequest = await signHttpRequestByTestUser(httpRequest);
-
-    return await sendAppSyncRequest(signedHttpRequest);
-}
-
-export async function sendAppSyncRequestAsAnotherTestUser(request: AppSyncQuery) {
-    const url = new URL(process.env.APPSYNC_ENDPOINT!);
-
-    const httpRequest = new HttpRequest({
-        path: url.pathname,
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            host: url.host,
-        },
-        body: JSON.stringify(request),
-    });
-
-    const signedHttpRequest = await signHttpRequestByAnotherTestUser(httpRequest);
-
-    return await sendAppSyncRequest(signedHttpRequest);
-}
-
-export async function sendAppSyncRequestAsAnonymous(request: AppSyncQuery) {
-    const url = new URL(process.env.APPSYNC_ENDPOINT!);
-
-    const httpRequest = new HttpRequest({
+    return new HttpRequest({
         path: url.pathname,
         method: 'POST',
         headers: {
@@ -59,8 +36,14 @@ export async function sendAppSyncRequestAsAnonymous(request: AppSyncQuery) {
             'x-api-key': process.env.X_API_KEY!,
             host: url.host,
         },
-        body: JSON.stringify(request),
+        body: JSON.stringify({ query: request.query, variables: { input: request.input } }),
     });
+}
 
-    return await sendAppSyncRequest(httpRequest);
+export async function sendAppSyncRequest(request: AppSyncRequest) {
+    const url = new URL(process.env.APPSYNC_ENDPOINT!);
+
+    const httpRequest = await buildHttpRequest(request, url);
+
+    return await sendHttpRequest(httpRequest);
 }

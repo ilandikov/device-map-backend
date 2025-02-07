@@ -9,12 +9,12 @@ export interface User {
     password: string;
 }
 
-const testUser: User = {
+export const testUser: User = {
     username: '8qzli5ph46@mailcurity.com',
     password: 'QWEasd123$',
 };
 
-const anotherTestUser: User = {
+export const anotherTestUser: User = {
     username: 'short.snake.peoz@flashpost.net',
     password: 'Qwer123$$#!',
 };
@@ -63,7 +63,7 @@ async function getCognitoIdentityCredentials(username: string, password: string)
     return cognitoIdentityCredentials;
 }
 
-async function signHttpRequestByUser(request: HttpRequest, user: User) {
+export async function signHttpRequestByUser(request: HttpRequest, user: User) {
     const cognitoIdentityCredentials = await getCognitoIdentityCredentials(user.username, user.password);
 
     const signer = new SignatureV4({
@@ -76,12 +76,4 @@ async function signHttpRequestByUser(request: HttpRequest, user: User) {
     // sign() returns an interface and not the HttpRequest class, so we need this dirty trick
     const httpRequestAsInterface = await signer.sign(request);
     return new HttpRequest({ ...httpRequestAsInterface });
-}
-
-export async function signHttpRequestByTestUser(request: HttpRequest) {
-    return await signHttpRequestByUser(request, testUser);
-}
-
-export async function signHttpRequestByAnotherTestUser(request: HttpRequest) {
-    return await signHttpRequestByUser(request, anotherTestUser);
 }

@@ -1,6 +1,7 @@
 import { T22Device } from '@mancho-school-t22/graphql-types';
 import { createDeviceMutation } from './query';
-import { sendAppSyncRequestAsAnonymous, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
+import { sendAppSyncRequest } from './app-sync-helpers';
+import { testUser } from './cognito-helpers';
 
 function testT22Device(device: T22Device, testStartTime: number) {
     expect(device.createdDate).toBeGreaterThan(testStartTime);
@@ -21,18 +22,20 @@ describe('create device - integration', () => {
     it('should create a new device for authorised user', async () => {
         const testStartTime = Date.now();
 
-        const response = await sendAppSyncRequestAsTestUser({
+        const response = await sendAppSyncRequest({
             query: createDeviceMutation,
-            variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
+            input: { location: { lat: 12.65432, lon: 8.860304 } },
+            user: testUser,
         });
 
         testT22Device(response.data.T22CreateDevice.device, testStartTime);
     });
 
     it('should reject a request from unauthorised user', async () => {
-        const response = await sendAppSyncRequestAsAnonymous({
+        const response = await sendAppSyncRequest({
             query: createDeviceMutation,
-            variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
+            input: { location: { lat: 12.65432, lon: 8.860304 } },
+            user: null,
         });
 
         expect(response).toEqual({

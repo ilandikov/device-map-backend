@@ -1,5 +1,5 @@
 import { HttpRequest } from '@smithy/protocol-http';
-import { signHttpRequestByTestUser } from './cognito-helpers';
+import { signHttpRequestByUser, testUser } from './cognito-helpers';
 
 describe('cognito helpers tests', () => {
     it('should sign a request and keep its fields', async () => {
@@ -13,7 +13,7 @@ describe('cognito helpers tests', () => {
             body: 'bodyData',
         });
 
-        const signedRequest = await signHttpRequestByTestUser(request);
+        const signedRequest = await signHttpRequestByUser(request, testUser);
 
         expect(signedRequest.method).toEqual('POST');
         expect(signedRequest.path).toEqual('/somePath');

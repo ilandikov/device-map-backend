@@ -1,9 +1,14 @@
 import { T22ListDevicesResponse } from '@mancho-school-t22/graphql-types';
-import { deleteDeviceMutation, listDevicesRequest } from './query';
-import { sendAppSyncRequestAsAnonymous, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
+import { deleteDeviceMutation, listDevicesQuery } from './query';
+import { sendAppSyncRequest } from './app-sync-helpers';
+import { testUser } from './cognito-helpers';
 
 async function getDevicesFromDB(): Promise<T22ListDevicesResponse> {
-    const response = await sendAppSyncRequestAsTestUser(listDevicesRequest);
+    const response = await sendAppSyncRequest({
+        query: listDevicesQuery,
+        input: {},
+        user: testUser,
+    });
 
     expect(response.data.T22ListDevices).toBeTruthy();
     return response.data.T22ListDevices;
@@ -17,9 +22,10 @@ describe('delete device - integration', () => {
         const randomIndex = Math.floor(Math.random() * devicesBeforeDeletion.devices.length);
         const deviceToDelete = devicesBeforeDeletion.devices[randomIndex];
 
-        const response = await sendAppSyncRequestAsTestUser({
+        const response = await sendAppSyncRequest({
             query: deleteDeviceMutation,
-            variables: { input: { id: deviceToDelete.id } },
+            input: { id: deviceToDelete.id },
+            user: testUser,
         });
 
         expect(response.data.T22DeleteDevice).toBeTruthy();
@@ -32,9 +38,10 @@ describe('delete device - integration', () => {
     });
 
     it('should reject a request from unauthorised user', async () => {
-        const response = await sendAppSyncRequestAsAnonymous({
+        const response = await sendAppSyncRequest({
             query: deleteDeviceMutation,
-            variables: { input: { id: 'this should not be authorised' } },
+            input: { id: 'this should not be authorised' },
+            user: null,
         });
 
         expect(response).toEqual({
