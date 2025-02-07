@@ -90,25 +90,24 @@ export const devicesClient: DevicesClient = {
             .promise()
             .then(() => ({ id, lastUpdate })),
     delete: (id) => {
-        const updateParams = {
-            TableName: `${DEVICES_TABLE_NAME}`,
-            Key: { id },
-            // TODO this has to be checked in the events table
-            ConditionExpression: '#status <> :newStatus',
-            UpdateExpression: 'SET #status = :newStatus, lastUpdate = :lastUpdate',
-            ExpressionAttributeNames: {
-                '#status': 'status',
-            },
-            ExpressionAttributeValues: {
-                ':newStatus': 'DELETED',
-                ':lastUpdate': Date.now(),
-            },
-        };
         return new DocumentClient()
             .transactWrite({
                 TransactItems: [
                     {
-                        Update: updateParams,
+                        Update: {
+                            TableName: `${DEVICES_TABLE_NAME}`,
+                            Key: { id },
+                            // TODO this has to be checked in the events table
+                            ConditionExpression: '#status <> :newStatus',
+                            UpdateExpression: 'SET #status = :newStatus, lastUpdate = :lastUpdate',
+                            ExpressionAttributeNames: {
+                                '#status': 'status',
+                            },
+                            ExpressionAttributeValues: {
+                                ':newStatus': 'DELETED',
+                                ':lastUpdate': Date.now(),
+                            },
+                        },
                     },
                 ],
             })
