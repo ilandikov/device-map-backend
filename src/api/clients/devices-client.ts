@@ -88,7 +88,17 @@ export const devicesClient: DevicesClient = {
             .then(() => ({ id, lastUpdate })),
     delete: (id) =>
         new DocumentClient()
-            .delete({ TableName: `${DEVICES_TABLE_NAME}`, Key: { id } })
+            .update({
+                TableName: `${DEVICES_TABLE_NAME}`,
+                Key: { id },
+                // TODO this has to be checked in the events table
+                ConditionExpression: 'status <> :newStatus',
+                UpdateExpression: 'SET status = :newStatus, lastUpdate = :lastUpdate',
+                ExpressionAttributeValues: {
+                    ':newStatus': 'DELETED',
+                    ':lastUpdate': Date.now(),
+                },
+            })
             .promise()
             .then(),
 };
