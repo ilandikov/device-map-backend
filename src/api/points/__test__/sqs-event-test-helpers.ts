@@ -119,6 +119,21 @@ export const twoApproveDevices: SQSEvent = {
     ],
 };
 
+export const approveAndDeleteDevice: SQSEvent = {
+    Records: [
+        ...approveDevice.Records,
+        buildSQSRecord(
+            {
+                messageId: 'record-with-from-delete-device-event',
+                deviceID: 'device-id-from-delete-device-event',
+                userID: 'user-id-from-delete-device-event',
+                date: '2025-01-29T14:44:25.556',
+            },
+            'DELETE',
+        ),
+    ],
+};
+
 export const noDetails: SQSEvent = {
     Records: [
         {

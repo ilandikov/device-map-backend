@@ -1,6 +1,6 @@
 import { buildPointsHandler } from '../points-handler';
 import { rejectingUsersClient, resolvingUsersClient } from '../../users/__mocks__/users-client';
-import { approveDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
+import { approveAndDeleteDevice, approveDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
 
 describe('points handler tests', () => {
     beforeEach(() => {
@@ -54,6 +54,26 @@ describe('points handler tests', () => {
             2,
             'device-id-from-second-approve-device-event',
             'user-id-from-second-approve-device-event',
+            10,
+        );
+    });
+
+    it('should handle approve device event and skip delete device event', async () => {
+        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient)(approveAndDeleteDevice);
+
+        expect(batchItemFailures).toEqual([]);
+
+        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenCalledTimes(2);
+        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
+            1,
+            'device-id-from-approve-device-event',
+            'user-id-from-approve-device-event',
+            10,
+        );
+        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
+            2,
+            'device-id-from-delete-device-event',
+            'user-id-from-delete-device-event',
             10,
         );
     });
