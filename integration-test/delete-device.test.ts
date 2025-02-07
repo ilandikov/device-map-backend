@@ -1,10 +1,14 @@
 import { T22ListDevicesResponse } from '@mancho-school-t22/graphql-types';
-import { deleteDeviceMutation, listDevicesRequest } from './query';
+import { deleteDeviceMutation, listDevicesQuery } from './query';
 import { sendAppSyncRequest } from './app-sync-helpers';
 import { testUser } from './cognito-helpers';
 
 async function getDevicesFromDB(): Promise<T22ListDevicesResponse> {
-    const response = await sendAppSyncRequest(listDevicesRequest);
+    const response = await sendAppSyncRequest({
+        query: listDevicesQuery,
+        input: {},
+        user: testUser,
+    });
 
     expect(response.data.T22ListDevices).toBeTruthy();
     return response.data.T22ListDevices;

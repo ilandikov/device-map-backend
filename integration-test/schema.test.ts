@@ -6,7 +6,11 @@ describe('schema tests', () => {
     const byName = (field: any) => field.name;
 
     it.each(['query', 'mutation', 'subscription'])('should verify %s operations', async (operation) => {
-        const response = await sendAppSyncRequest(introspectOperations);
+        const response = await sendAppSyncRequest({
+            query: introspectOperations,
+            input: {},
+            user: null,
+        });
 
         const schema = response.data.__schema;
 
@@ -17,7 +21,11 @@ describe('schema tests', () => {
     });
 
     it('should verify types', async () => {
-        const response = await sendAppSyncRequest(introspectTypes);
+        const response = await sendAppSyncRequest({
+            query: introspectTypes,
+            input: {},
+            user: null,
+        });
 
         const schema = response.data.__schema;
 

@@ -1,5 +1,3 @@
-import { testUser } from './cognito-helpers';
-
 const T22DeviceFields = `
     id
     location {
@@ -33,68 +31,49 @@ export const deleteDeviceMutation = `mutation ($input: T22DeleteDeviceInput!) {
     }
 }`;
 
-export const listDevicesRequest = {
-    query: `
-query {
+export const listDevicesQuery = `query {
     T22ListDevices {
         devices {
             ${T22DeviceFields}
         }
         count
     }
-}`,
-    input: {},
-    user: testUser,
-};
+}`;
 
-export const getUserQuery = {
-    query: `
-query {
+export const getUserQuery = `query {
     T22GetUser {
         id
         points
     }
-}`,
-    input: {},
-    user: testUser,
-};
+}`;
 
-export const introspectOperations = {
-    query: `
-{
-  __schema {
-    queryType {
-      fields {
-        name
-      }
+export const introspectOperations = `{
+    __schema {
+        queryType {
+          fields {
+            name
+          }
+        }
+        mutationType {
+          fields {
+            name
+          }
+        }
+        subscriptionType {
+          fields {
+            name
+          }
+        }
     }
-    mutationType {
-      fields {
-        name
-      }
-    }
-    subscriptionType {
-      fields {
-        name
-      }
-    }
-  }
-}`,
-    input: {},
-    user: null,
-};
+}`;
 
-export const introspectTypes = {
-    query: `{
-  __schema {
-    types {
-      name
-      fields {
-        name
-      }
+export const introspectTypes = `{
+    __schema {
+        types {
+          name
+          fields {
+            name
+          }
+        }
     }
-  }
-}`,
-    input: {},
-    user: null,
-};
+}`;
