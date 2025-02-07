@@ -6,11 +6,13 @@ validateEnvironmentVariables(['USERS_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME']);
 
 const { USERS_TABLE_NAME, DEVICE_EVENTS_TABLE_NAME } = process.env;
 
+interface PointsClient {
+    addPointsForDeviceApproval: (deviceID: string, userID: string, points: number) => Promise<void>;
+}
+
 export interface UsersClient {
     getUser: (id: string) => Promise<T22GetUserResponse>;
-    points: {
-        addPointsForDeviceApproval: (deviceID: string, userID: string, points: number) => Promise<void>;
-    };
+    points: PointsClient;
 }
 
 export const usersClient: UsersClient = {
