@@ -94,6 +94,14 @@ export const devicesClient: DevicesClient = {
             .transactWrite({
                 TransactItems: [
                     {
+                        ConditionCheck: {
+                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
+                            Key: { deviceID: id, userID: `CREATE#${userID}` },
+                            // Restrict deletion by user who created the device
+                            ConditionExpression: 'attribute_exists(deviceID) AND attribute_exists(userID)',
+                        },
+                    },
+                    {
                         Put: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
                             Item: { deviceID: id, userID: `DELETE#${userID}`, date, event: 'DELETE' },
