@@ -33,13 +33,7 @@ export const devicesClient: DevicesClient = {
                     {
                         Put: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            // TODO extract function to create events, test it and move event field to enum generated from infrastructure
-                            Item: {
-                                deviceID: device.id,
-                                userID: `CREATE#${device.creatorID}`,
-                                date: device.createdDate,
-                                event: 'CREATE',
-                            },
+                            Item: deviceEvent(device.id, device.creatorID, device.createdDate, 'CREATE'),
                         },
                     },
                     {
@@ -62,7 +56,7 @@ export const devicesClient: DevicesClient = {
                     {
                         ConditionCheck: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Key: { deviceID: id, userID: `CREATE#${approverID}` },
+                            Key: deviceEvent(id, approverID, lastUpdate, 'CREATE'),
                             // Restrict approval by user who created the device
                             ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
                         },
@@ -100,7 +94,7 @@ export const devicesClient: DevicesClient = {
                     {
                         ConditionCheck: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Key: { deviceID: id, userID: `CREATE#${userID}` },
+                            Key: deviceEvent(id, userID, date, 'CREATE'),
                             // Restrict deletion by user who created the device
                             ConditionExpression: 'attribute_exists(deviceID) AND attribute_exists(userID)',
                         },
@@ -108,7 +102,7 @@ export const devicesClient: DevicesClient = {
                     {
                         Put: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Item: { deviceID: id, userID: `DELETE#${userID}`, date, event: 'DELETE' },
+                            Item: deviceEvent(id, userID, date, 'DELETE'),
                             // Check device not deleted already
                             ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
                         },
