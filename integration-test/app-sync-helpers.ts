@@ -13,7 +13,7 @@ export async function sendHttpRequest(request: HttpRequest) {
     return await response.json();
 }
 
-function buildHttpRequest(request: AppSyncQuery, url: URL) {
+async function buildHttpRequest(request: AppSyncQuery, url: URL): Promise<HttpRequest> {
     if (request.user) {
         const httpRequest = new HttpRequest({
             path: url.pathname,
@@ -25,7 +25,7 @@ function buildHttpRequest(request: AppSyncQuery, url: URL) {
             body: JSON.stringify({ query: request.query, variables: { input: request.variables.input } }),
         });
 
-        return signHttpRequestByUser(httpRequest, request.user!);
+        return await signHttpRequestByUser(httpRequest, request.user!);
     }
 
     return new HttpRequest({
