@@ -124,5 +124,6 @@ export const devicesClient: DevicesClient = {
 };
 
 function deviceEvent(deviceID: string, userID: string, date: number, event: string) {
-    return { deviceID, userID: `${event}#${userID}`, date, event };
+    const deviceEventKey = { deviceID, userID: `${event}#${userID}` };
+    return { ...deviceEventKey, date, event };
 }
