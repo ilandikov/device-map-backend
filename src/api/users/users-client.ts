@@ -15,6 +15,35 @@ export interface UsersClient {
     points: PointsClient;
 }
 
+const pointsClient: PointsClient = {
+    addPointsForDeviceApproval: (deviceID, userID, points) =>
+        new DocumentClient()
+            .transactWrite({
+                TransactItems: [
+                    {
+                        Update: {
+                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
+                            Key: { deviceID, userID },
+                            // This restricts event processing more than one time
+                            ConditionExpression: 'attribute_not_exists(processedDate)',
+                            UpdateExpression: 'SET processedDate = :timestamp',
+                            ExpressionAttributeValues: { ':timestamp': Date.now() },
+                        },
+                    },
+                    {
+                        Update: {
+                            TableName: `${USERS_TABLE_NAME}`,
+                            Key: { id: userID },
+                            UpdateExpression: 'ADD points :points',
+                            ExpressionAttributeValues: { ':points': points },
+                        },
+                    },
+                ],
+            })
+            .promise()
+            .then(),
+};
+
 export const usersClient: UsersClient = {
     getUser: (id: string) =>
         new DocumentClient()
@@ -24,32 +53,5 @@ export const usersClient: UsersClient = {
                 id,
                 points: output.Item?.points ?? 0,
             })),
-    points: {
-        addPointsForDeviceApproval: (deviceID, userID, points) =>
-            new DocumentClient()
-                .transactWrite({
-                    TransactItems: [
-                        {
-                            Update: {
-                                TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                                Key: { deviceID, userID },
-                                // This restricts event processing more than one time
-                                ConditionExpression: 'attribute_not_exists(processedDate)',
-                                UpdateExpression: 'SET processedDate = :timestamp',
-                                ExpressionAttributeValues: { ':timestamp': Date.now() },
-                            },
-                        },
-                        {
-                            Update: {
-                                TableName: `${USERS_TABLE_NAME}`,
-                                Key: { id: userID },
-                                UpdateExpression: 'ADD points :points',
-                                ExpressionAttributeValues: { ':points': points },
-                            },
-                        },
-                    ],
-                })
-                .promise()
-                .then(),
-    },
+    points: pointsClient,
 };
