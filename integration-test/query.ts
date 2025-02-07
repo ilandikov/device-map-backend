@@ -81,6 +81,7 @@ export const introspectOperations = {
   }
 }`,
     input: {},
+    user: null,
 };
 
 export const introspectTypes = {
@@ -95,4 +96,5 @@ export const introspectTypes = {
   }
 }`,
     input: {},
+    user: null,
 };

@@ -48,8 +48,8 @@ export async function sendAppSyncRequest(request: AppSyncQuery, _input: any) {
     return await sendHttpRequest(signedHttpRequest);
 }
 
-export async function getSchema(request: { input: {}; query: string }) {
-    const response = await sendAppSyncRequest({ ...request, user: null }, {});
+export async function getSchema(request: AppSyncQuery) {
+    const response = await sendAppSyncRequest(request, {});
 
     expect(response.data.__schema).toBeTruthy();
 
