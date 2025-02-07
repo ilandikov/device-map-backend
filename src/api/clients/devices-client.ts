@@ -6,7 +6,7 @@ export interface DevicesClient {
     list: () => Promise<T22ListDevicesResponse>;
     create: (device: T22Device) => Promise<void>;
     approve: (id: string, lastUpdate: number, approverID: string) => Promise<T22ApproveDeviceResponse>;
-    delete: (id: string) => Promise<void>;
+    delete: (id: string, date: number, userID: string) => Promise<void>;
 }
 
 validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME']);
@@ -89,21 +89,33 @@ export const devicesClient: DevicesClient = {
             })
             .promise()
             .then(() => ({ id, lastUpdate })),
-    delete: (id) =>
+    delete: (id, date, userID) =>
         new DocumentClient()
-            .update({
-                TableName: `${DEVICES_TABLE_NAME}`,
-                Key: { id },
-                // TODO this has to be checked in the events table
-                ConditionExpression: '#status <> :newStatus',
-                UpdateExpression: 'SET #status = :newStatus, lastUpdate = :lastUpdate',
-                ExpressionAttributeNames: {
-                    '#status': 'status',
-                },
-                ExpressionAttributeValues: {
-                    ':newStatus': 'DELETED',
-                    ':lastUpdate': Date.now(),
-                },
+            .transactWrite({
+                TransactItems: [
+                    {
+                        Put: {
+                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
+                            Item: { deviceID: id, userID: `DELETE#${userID}`, date, event: 'DELETE' },
+                            // Check device not deleted already
+                            ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
+                        },
+                    },
+                    {
+                        Update: {
+                            TableName: `${DEVICES_TABLE_NAME}`,
+                            Key: { id },
+                            UpdateExpression: 'SET #status = :newStatus, lastUpdate = :lastUpdate',
+                            ExpressionAttributeNames: {
+                                '#status': 'status',
+                            },
+                            ExpressionAttributeValues: {
+                                ':newStatus': 'DELETED',
+                                ':lastUpdate': date,
+                            },
+                        },
+                    },
+                ],
             })
             .promise()
             .then(),

@@ -21,7 +21,7 @@ export const resolvingClient: DevicesClient = {
         }),
     create: (_) => Promise.resolve(),
     approve: jest.fn().mockImplementation((id, lastUpdate) => Promise.resolve({ id, lastUpdate })),
-    delete: (_) => Promise.resolve(),
+    delete: jest.fn().mockImplementation((_) => Promise.resolve()),
 };
 
 export const rejectingClient: DevicesClient = {
