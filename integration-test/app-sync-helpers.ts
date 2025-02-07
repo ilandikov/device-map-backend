@@ -25,7 +25,7 @@ async function buildHttpRequest(request: AppSyncQuery, url: URL): Promise<HttpRe
             body: JSON.stringify({ query: request.query, variables: { input: request.variables.input } }),
         });
 
-        return await signHttpRequestByUser(httpRequest, request.user!);
+        return await signHttpRequestByUser(httpRequest, request.user);
     }
 
     return new HttpRequest({
