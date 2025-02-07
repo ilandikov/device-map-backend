@@ -22,7 +22,7 @@ export async function sendAppSyncRequest(request: AppSyncQuery, user: User) {
             'Content-Type': 'application/json',
             host: url.host,
         },
-        body: JSON.stringify(request),
+        body: JSON.stringify({ query: request.query, variables: request.variables }),
     });
 
     const signedHttpRequest = await signHttpRequestByUser(httpRequest, user);
