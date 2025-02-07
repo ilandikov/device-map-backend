@@ -52,7 +52,7 @@ export const devicesClient: DevicesClient = {
                     {
                         ConditionCheck: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Key: deviceEventItem(id, approverID, lastUpdate, 'CREATE'),
+                            Key: deviceEventKey(id, approverID, 'CREATE'),
                             // Restrict approval by user who created the device
                             ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
                         },
@@ -90,7 +90,7 @@ export const devicesClient: DevicesClient = {
                     {
                         ConditionCheck: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Key: deviceEventItem(id, userID, date, 'CREATE'),
+                            Key: deviceEventKey(id, userID, 'CREATE'),
                             // Restrict deletion by user who created the device
                             ConditionExpression: 'attribute_exists(deviceID) AND attribute_exists(userID)',
                         },
