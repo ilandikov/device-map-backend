@@ -104,6 +104,15 @@ export const devicesClient: DevicesClient = {
                 ':lastUpdate': Date.now(),
             },
         };
-        return new DocumentClient().update(updateParams).promise().then();
+        return new DocumentClient()
+            .transactWrite({
+                TransactItems: [
+                    {
+                        Update: updateParams,
+                    },
+                ],
+            })
+            .promise()
+            .then();
     },
 };
