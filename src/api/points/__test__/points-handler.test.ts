@@ -1,5 +1,5 @@
 import { buildPointsHandler } from '../points-handler';
-import { rejectingUsersClient, resolvingUsersClient } from '../../users/__mocks__/users-client';
+import { rejectingPointsClient, resolvingPointsClient } from '../__mocks__/points-client';
 import { approveAndDeleteDevice, approveDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
 
 describe('points handler tests', () => {
@@ -8,18 +8,18 @@ describe('points handler tests', () => {
     });
 
     it('should handle event without records', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient.points)({ Records: [] });
+        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient)({ Records: [] });
 
         expect(batchItemFailures).toEqual([]);
     });
 
     it('should handle one approve device event and add points', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient.points)(approveDevice);
+        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient)(approveDevice);
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingUsersClient.points.addPointsForDeviceApproval).toHaveBeenCalledTimes(1);
-        expect(resolvingUsersClient.points.addPointsForDeviceApproval).toHaveBeenCalledWith(
+        expect(resolvingPointsClient.addPointsForDeviceApproval).toHaveBeenCalledTimes(1);
+        expect(resolvingPointsClient.addPointsForDeviceApproval).toHaveBeenCalledWith(
             'device-id-from-approve-device-event',
             'user-id-from-approve-device-event',
             10,
@@ -27,30 +27,30 @@ describe('points handler tests', () => {
     });
 
     it('should report failed approve device event', async () => {
-        const { batchItemFailures } = await buildPointsHandler(rejectingUsersClient.points)(approveDevice);
+        const { batchItemFailures } = await buildPointsHandler(rejectingPointsClient)(approveDevice);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-approve-device-event' }]);
     });
 
     it('should report unknown event', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient.points)(noDetails);
+        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient)(noDetails);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
     });
 
     it('should handle approve device events', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient.points)(twoApproveDevices);
+        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient)(twoApproveDevices);
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingUsersClient.points.addPointsForDeviceApproval).toHaveBeenCalledTimes(2);
-        expect(resolvingUsersClient.points.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
+        expect(resolvingPointsClient.addPointsForDeviceApproval).toHaveBeenCalledTimes(2);
+        expect(resolvingPointsClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
             1,
             'device-id-from-approve-device-event',
             'user-id-from-approve-device-event',
             10,
         );
-        expect(resolvingUsersClient.points.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
+        expect(resolvingPointsClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
             2,
             'device-id-from-second-approve-device-event',
             'user-id-from-second-approve-device-event',
@@ -59,12 +59,12 @@ describe('points handler tests', () => {
     });
 
     it('should handle approve device event and skip delete device event', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingUsersClient.points)(approveAndDeleteDevice);
+        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient)(approveAndDeleteDevice);
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingUsersClient.points.addPointsForDeviceApproval).toHaveBeenCalledTimes(1);
-        expect(resolvingUsersClient.points.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
+        expect(resolvingPointsClient.addPointsForDeviceApproval).toHaveBeenCalledTimes(1);
+        expect(resolvingPointsClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
             1,
             'device-id-from-approve-device-event',
             'user-id-from-approve-device-event',
