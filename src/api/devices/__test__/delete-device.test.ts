@@ -3,6 +3,14 @@ import { deleteDevice } from '../delete-device';
 import { testIdentity } from './testHelpers';
 
 describe('deleteDevice tests', () => {
+    beforeAll(() => {
+        jest.useFakeTimers().setSystemTime(new Date(15318936795672));
+    });
+
+    afterAll(() => {
+        jest.useRealTimers();
+    });
+
     it('should report the number of deleted devices', async () => {
         const deleteDeviceInput = { id: 'deleteMe' };
 
@@ -10,7 +18,12 @@ describe('deleteDevice tests', () => {
 
         expect(deleteDeviceResult).toEqual({ id: 'deleteMe' });
         expect(resolvingClient.delete).toHaveBeenCalledTimes(1);
-        expect(resolvingClient.delete).toHaveBeenNthCalledWith(1, 'deleteMe', 'd63b43e5-b1d7-4574-b612-bb692135b820');
+        expect(resolvingClient.delete).toHaveBeenNthCalledWith(
+            1,
+            'deleteMe',
+            15318936795672,
+            'd63b43e5-b1d7-4574-b612-bb692135b820',
+        );
     });
 
     it('should throw error', async () => {
