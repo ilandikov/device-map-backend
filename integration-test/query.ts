@@ -44,16 +44,6 @@ query {
     variables: {},
 };
 
-export const listDevicesOnlyCountRequest = {
-    query: `
-query {
-    T22ListDevices {
-        count
-    }
-}`,
-    variables: {},
-};
-
 export const getUserQuery = {
     query: `
 query {

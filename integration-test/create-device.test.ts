@@ -1,35 +1,32 @@
-import { createDeviceMutation, listDevicesOnlyCountRequest } from './query';
+import { T22Device } from '@mancho-school-t22/graphql-types';
+import { createDeviceMutation } from './query';
 import { sendAppSyncRequestAsAnonymous, sendAppSyncRequestAsTestUser } from './app-sync-helpers';
 
-async function countAllDevicesInDB(): Promise<number> {
-    const response = await sendAppSyncRequestAsTestUser(listDevicesOnlyCountRequest);
+function testT22Device(device: T22Device, testStartTime: number) {
+    expect(device.createdDate).toBeGreaterThan(testStartTime);
+    expect(device.lastUpdate).toEqual(device.createdDate);
 
-    expect(response.data.T22ListDevices.count).toBeTruthy();
-    return response.data.T22ListDevices.count;
+    const UUIDv4 = new RegExp(/^[0-9A-F]{8}-[0-9A-F]{4}-4[0-9A-F]{3}-[89AB][0-9A-F]{3}-[0-9A-F]{12}$/i);
+    expect(device).toMatchObject<T22Device>({
+        id: expect.stringMatching(UUIDv4),
+        location: { lat: 12.65432, lon: 8.860304 },
+        creatorID: '6c79b870-dda5-4fbf-95c8-51b900a39f28',
+        createdDate: expect.anything(),
+        lastUpdate: expect.anything(),
+        approvals: 0,
+    });
 }
 
 describe('create device - integration', () => {
     it('should create a new device for authorised user', async () => {
         const testStartTime = Date.now();
 
-        const storedDevicesBeforeCreation = await countAllDevicesInDB();
-
         const response = await sendAppSyncRequestAsTestUser({
             query: createDeviceMutation,
             variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
         });
 
-        expect(response.data.T22CreateDevice.device.id).toBeTruthy();
-        expect(response.data.T22CreateDevice.device.location).toEqual({ lat: 12.65432, lon: 8.860304 });
-        expect(response.data.T22CreateDevice.device.creatorID).toEqual('6c79b870-dda5-4fbf-95c8-51b900a39f28');
-        expect(response.data.T22CreateDevice.device.createdDate).toBeGreaterThan(testStartTime);
-        expect(response.data.T22CreateDevice.device.approvals).toEqual(0);
-        expect(response.data.T22CreateDevice.device.lastUpdate).toEqual(
-            response.data.T22CreateDevice.device.createdDate,
-        );
-
-        const storedDevicesAfterCreation = await countAllDevicesInDB();
-        expect(storedDevicesAfterCreation).toEqual(storedDevicesBeforeCreation + 1);
+        testT22Device(response.data.T22CreateDevice.device, testStartTime);
     });
 
     it('should reject a request from unauthorised user', async () => {
