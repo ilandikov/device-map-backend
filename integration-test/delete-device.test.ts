@@ -1,40 +1,65 @@
-import { T22ListDevicesResponse } from '@mancho-school-t22/graphql-types';
-import { deleteDeviceMutation, listDevicesQuery } from './query';
+import { createDeviceMutation, deleteDeviceMutation } from './query';
 import { sendAppSyncRequest } from './app-sync-helpers';
-import { testUser } from './cognito-helpers';
-
-async function getDevicesFromDB(): Promise<T22ListDevicesResponse> {
-    const response = await sendAppSyncRequest({
-        query: listDevicesQuery,
-        input: {},
-        user: testUser,
-    });
-
-    expect(response.data.T22ListDevices).toBeTruthy();
-    return response.data.T22ListDevices;
-}
+import { anotherTestUser, testUser } from './cognito-helpers';
 
 describe('delete device - integration', () => {
     it('should delete a device', async () => {
-        const devicesBeforeDeletion = await getDevicesFromDB();
-        expect(devicesBeforeDeletion.count).toBeGreaterThan(0);
-
-        const randomIndex = Math.floor(Math.random() * devicesBeforeDeletion.devices.length);
-        const deviceToDelete = devicesBeforeDeletion.devices[randomIndex];
-
-        const response = await sendAppSyncRequest({
-            query: deleteDeviceMutation,
-            input: { id: deviceToDelete.id },
+        const createDeviceResponse = await sendAppSyncRequest({
+            query: createDeviceMutation,
+            input: { location: { lat: 12.65432, lon: 8.860304 } },
             user: testUser,
         });
 
-        expect(response.data.T22DeleteDevice).toBeTruthy();
-        expect(response.data.T22DeleteDevice.id).toEqual(deviceToDelete.id);
+        const idToDelete = createDeviceResponse.data.T22CreateDevice.device.id;
 
-        const devicesAfterDeletion = await getDevicesFromDB();
-        expect(devicesAfterDeletion.devices.filter((device) => device.id === deviceToDelete.id).length).toBe(0);
+        const responseOfDeleteFromNotCreator = await sendAppSyncRequest({
+            query: deleteDeviceMutation,
+            input: { id: idToDelete },
+            user: anotherTestUser,
+        });
 
-        expect(devicesAfterDeletion.count).toEqual(devicesBeforeDeletion.count - 1);
+        expect(responseOfDeleteFromNotCreator.data.T22DeleteDevice).toBeTruthy();
+        expect(responseOfDeleteFromNotCreator.data.T22DeleteDevice.id).toBeTruthy();
+
+        const responseOfDeleteFromCreator = await sendAppSyncRequest({
+            query: deleteDeviceMutation,
+            input: { id: idToDelete },
+            user: testUser,
+        });
+
+        expect(responseOfDeleteFromCreator).toEqual({
+            data: null,
+            errors: [
+                {
+                    path: ['T22DeleteDevice'],
+                    data: null,
+                    errorType: 'ConditionalCheckFailedException',
+                    errorInfo: null,
+                    locations: [{ line: 2, column: 5, sourceName: null }],
+                    message: 'The conditional request failed',
+                },
+            ],
+        });
+
+        const responseOfSecondDeleteFromCreator = await sendAppSyncRequest({
+            query: deleteDeviceMutation,
+            input: { id: idToDelete },
+            user: testUser,
+        });
+
+        expect(responseOfSecondDeleteFromCreator).toEqual({
+            data: null,
+            errors: [
+                {
+                    path: ['T22DeleteDevice'],
+                    data: null,
+                    errorType: 'ConditionalCheckFailedException',
+                    errorInfo: null,
+                    locations: [{ line: 2, column: 5, sourceName: null }],
+                    message: 'The conditional request failed',
+                },
+            ],
+        });
     });
 
     it('should reject a request from unauthorised user', async () => {
