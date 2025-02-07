@@ -13,6 +13,10 @@ validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME'])
 
 const { DEVICES_TABLE_NAME, DEVICE_EVENTS_TABLE_NAME } = process.env;
 
+function deviceEvent(deviceID: string, userID: string, date: number) {
+    return { deviceID, userID: `APPROVE#${userID}`, date, event: 'APPROVE' };
+}
+
 export const devicesClient: DevicesClient = {
     list: () =>
         new DocumentClient()
@@ -66,7 +70,7 @@ export const devicesClient: DevicesClient = {
                     {
                         Put: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Item: { deviceID: id, userID: `APPROVE#${approverID}`, date: lastUpdate, event: 'APPROVE' },
+                            Item: deviceEvent(id, approverID, lastUpdate),
                             // Restrict a user to approve a device only once
                             ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
                         },
