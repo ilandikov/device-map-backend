@@ -41,6 +41,7 @@ describe('delete device - integration', () => {
             {
                 query: deleteDeviceMutation,
                 variables: { input: { id: 'this should not be authorised' } },
+                user: null,
             },
             {},
         );

@@ -104,6 +104,7 @@ describe('approve device - integration', () => {
             {
                 query: approveDeviceMutation,
                 variables: { input: { id: 'wont be approved' } },
+                user: null,
             },
             {},
         );
