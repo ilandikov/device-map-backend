@@ -10,7 +10,7 @@ describe('deleteDevice tests', () => {
 
         expect(deleteDeviceResult).toEqual({ id: 'deleteMe' });
         expect(resolvingClient.delete).toHaveBeenCalledTimes(1);
-        expect(resolvingClient.delete).toHaveBeenNthCalledWith(1, 'deleteMe');
+        expect(resolvingClient.delete).toHaveBeenNthCalledWith(1, 'deleteMe', 'd63b43e5-b1d7-4574-b612-bb692135b820');
     });
 
     it('should throw error', async () => {
