@@ -14,17 +14,30 @@ export async function sendHttpRequest(request: HttpRequest) {
 }
 
 function buildHttpRequest(request: AppSyncQuery, url: URL) {
-    const httpRequest = new HttpRequest({
+    if (request.user) {
+        const httpRequest = new HttpRequest({
+            path: url.pathname,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                host: url.host,
+            },
+            body: JSON.stringify({ query: request.query, variables: { input: request.variables.input } }),
+        });
+
+        return signHttpRequestByUser(httpRequest, request.user!);
+    }
+
+    return new HttpRequest({
         path: url.pathname,
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
+            'x-api-key': process.env.X_API_KEY!,
             host: url.host,
         },
-        body: JSON.stringify({ query: request.query, variables: { input: request.variables.input } }),
+        body: JSON.stringify(request),
     });
-
-    return signHttpRequestByUser(httpRequest, request.user!);
 }
 
 export async function sendAppSyncRequest(request: AppSyncQuery, _input: any) {
@@ -38,16 +51,7 @@ export async function sendAppSyncRequest(request: AppSyncQuery, _input: any) {
 export async function sendAppSyncRequestAsAnonymous(request: AppSyncQuery) {
     const url = new URL(process.env.APPSYNC_ENDPOINT!);
 
-    const httpRequest = new HttpRequest({
-        path: url.pathname,
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'x-api-key': process.env.X_API_KEY!,
-            host: url.host,
-        },
-        body: JSON.stringify(request),
-    });
+    const httpRequest = await buildHttpRequest(request, url);
 
     return await sendHttpRequest(httpRequest);
 }
