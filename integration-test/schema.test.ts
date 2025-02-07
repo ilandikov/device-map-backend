@@ -1,4 +1,4 @@
-import { getSchema } from './app-sync-helpers';
+import { sendAppSyncRequest } from './app-sync-helpers';
 import { introspectOperations, introspectTypes } from './query';
 
 describe('schema tests', () => {
@@ -6,14 +6,22 @@ describe('schema tests', () => {
     const byName = (field: any) => field.name;
 
     it.each(['query', 'mutation', 'subscription'])('should verify %s operations', async (operation) => {
-        const schema = await getSchema(introspectOperations);
+        const response = await sendAppSyncRequest(introspectOperations, {});
+
+        const schema = response.data.__schema;
+
+        expect(schema).toBeTruthy();
 
         const T22Queries = schema[`${operation}Type`].fields.filter(T22).sort(byName);
         expect(T22Queries).toMatchSnapshot();
     });
 
     it('should verify types', async () => {
-        const schema = await getSchema(introspectTypes);
+        const response = await sendAppSyncRequest(introspectTypes, {});
+
+        const schema = response.data.__schema;
+
+        expect(schema).toBeTruthy();
 
         const T22Types = schema.types.filter(T22).sort(byName);
         expect(T22Types).toMatchSnapshot();

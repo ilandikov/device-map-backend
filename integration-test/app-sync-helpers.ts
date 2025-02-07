@@ -47,11 +47,3 @@ export async function sendAppSyncRequest(request: AppSyncRequest, _input: any) {
 
     return await sendHttpRequest(httpRequest);
 }
-
-export async function getSchema(request: AppSyncRequest) {
-    const response = await sendAppSyncRequest(request, {});
-
-    expect(response.data.__schema).toBeTruthy();
-
-    return response.data.__schema;
-}
