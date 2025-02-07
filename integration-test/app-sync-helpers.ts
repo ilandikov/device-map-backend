@@ -43,9 +43,9 @@ async function buildHttpRequest(request: AppSyncRequest, url: URL): Promise<Http
 export async function sendAppSyncRequest(request: AppSyncRequest, _input: any) {
     const url = new URL(process.env.APPSYNC_ENDPOINT!);
 
-    const signedHttpRequest = await buildHttpRequest(request, url);
+    const httpRequest = await buildHttpRequest(request, url);
 
-    return await sendHttpRequest(signedHttpRequest);
+    return await sendHttpRequest(httpRequest);
 }
 
 export async function getSchema(request: AppSyncRequest) {
