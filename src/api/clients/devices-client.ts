@@ -92,8 +92,11 @@ export const devicesClient: DevicesClient = {
                 TableName: `${DEVICES_TABLE_NAME}`,
                 Key: { id },
                 // TODO this has to be checked in the events table
-                ConditionExpression: 'status <> :newStatus',
-                UpdateExpression: 'SET status = :newStatus, lastUpdate = :lastUpdate',
+                ConditionExpression: '#status <> :newStatus',
+                UpdateExpression: 'SET #status = :newStatus, lastUpdate = :lastUpdate',
+                ExpressionAttributeNames: {
+                    '#status': 'status',
+                },
                 ExpressionAttributeValues: {
                     ':newStatus': 'DELETED',
                     ':lastUpdate': Date.now(),
