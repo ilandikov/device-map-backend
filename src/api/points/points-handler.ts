@@ -1,14 +1,14 @@
 import { SQSBatchResponse, SQSEvent } from 'aws-lambda';
 import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
-import { UsersClient, usersClient } from '../users/users-client';
+import { usersClient } from '../users/users-client';
 import { PointsClient } from './points-client';
 
-export const handler = chainHandlers(defaultHandler, buildPointsHandler(usersClient, usersClient.points));
+export const handler = chainHandlers(defaultHandler, buildPointsHandler(usersClient.points));
 
 type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
-export function buildPointsHandler(_users: UsersClient, points: PointsClient): SQSHandler {
+export function buildPointsHandler(points: PointsClient): SQSHandler {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
         for (const record of event.Records) {
