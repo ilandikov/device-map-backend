@@ -35,8 +35,8 @@ export const devicesClient: DevicesClient = {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
                             // TODO extract function to create events, test it and move event field to enum generated from infrastructure
                             Item: {
-                                userID: device.creatorID,
                                 deviceID: device.id,
+                                userID: device.creatorID,
                                 date: device.createdDate,
                                 event: 'CREATE',
                             },
@@ -62,7 +62,7 @@ export const devicesClient: DevicesClient = {
                     {
                         Put: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Item: { userID: approverID, deviceID: id, date: lastUpdate, event: 'APPROVE' },
+                            Item: { deviceID: id, userID: approverID, date: lastUpdate, event: 'APPROVE' },
                             // This restricts approval by user who created the device - they will already have a CREATE event
                             // with same PK (deviceID) and SK (userID).
                             ConditionExpression: 'attribute_not_exists(userID) AND attribute_not_exists(deviceID)',
