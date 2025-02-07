@@ -49,9 +49,5 @@ export async function sendAppSyncRequest(request: AppSyncQuery, _input: any) {
 }
 
 export async function sendAppSyncRequestAsAnonymous(request: AppSyncQuery) {
-    const url = new URL(process.env.APPSYNC_ENDPOINT!);
-
-    const httpRequest = await buildHttpRequest(request, url);
-
-    return await sendHttpRequest(httpRequest);
+    return await sendAppSyncRequest(request, {});
 }
