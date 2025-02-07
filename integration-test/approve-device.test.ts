@@ -12,6 +12,7 @@ describe('approve device - integration', () => {
                 variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
             },
             testUser,
+            {},
         );
 
         expect(createDeviceResponse.data.T22CreateDevice.device.id).toBeTruthy();
@@ -25,6 +26,7 @@ describe('approve device - integration', () => {
                 variables: { input: { id: createdDeviceId } },
             },
             testUser,
+            {},
         );
 
         expect(deleteDeviceResponse.data.T22DeleteDevice).toBeTruthy();
@@ -40,6 +42,7 @@ describe('approve device - integration', () => {
                 variables: { input: { id: createdDeviceId } },
             },
             anotherTestUser,
+            {},
         );
 
         expect(approveDeviceResponse.data.T22ApproveDevice.id).toEqual(createdDeviceId);
@@ -51,6 +54,7 @@ describe('approve device - integration', () => {
                 variables: { input: { id: createdDeviceId } },
             },
             anotherTestUser,
+            {},
         );
 
         expect(secondApproveDeviceResponse).toEqual({
@@ -76,6 +80,7 @@ describe('approve device - integration', () => {
                 variables: { input: { id: createdDeviceId } },
             },
             testUser,
+            {},
         );
 
         expect(approveDeviceResponse).toEqual({

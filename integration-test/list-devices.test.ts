@@ -4,7 +4,7 @@ import { testUser } from './cognito-helpers';
 
 describe('list devices - integration', () => {
     it('should answer to a list devices query from a user', async () => {
-        const response = await sendAppSyncRequest(listDevicesRequest, testUser);
+        const response = await sendAppSyncRequest(listDevicesRequest, testUser, {});
 
         expect(response.errors).toBe(undefined);
         expect(response.data.T22ListDevices.devices).toBeTruthy();

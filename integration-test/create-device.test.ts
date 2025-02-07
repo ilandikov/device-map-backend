@@ -28,6 +28,7 @@ describe('create device - integration', () => {
                 variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
             },
             testUser,
+            {},
         );
 
         testT22Device(response.data.T22CreateDevice.device, testStartTime);

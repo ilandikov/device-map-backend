@@ -4,7 +4,7 @@ import { sendAppSyncRequest, sendAppSyncRequestAsAnonymous } from './app-sync-he
 import { testUser } from './cognito-helpers';
 
 async function getDevicesFromDB(): Promise<T22ListDevicesResponse> {
-    const response = await sendAppSyncRequest(listDevicesRequest, testUser);
+    const response = await sendAppSyncRequest(listDevicesRequest, testUser, {});
 
     expect(response.data.T22ListDevices).toBeTruthy();
     return response.data.T22ListDevices;
@@ -24,6 +24,7 @@ describe('delete device - integration', () => {
                 variables: { input: { id: deviceToDelete.id } },
             },
             testUser,
+            {},
         );
 
         expect(response.data.T22DeleteDevice).toBeTruthy();

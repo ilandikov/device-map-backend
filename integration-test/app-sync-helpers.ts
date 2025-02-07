@@ -12,7 +12,7 @@ export async function sendHttpRequest(request: HttpRequest) {
     return await response.json();
 }
 
-export async function sendAppSyncRequest(request: AppSyncQuery, user: User) {
+export async function sendAppSyncRequest(request: AppSyncQuery, user: User, _input: any) {
     const url = new URL(process.env.APPSYNC_ENDPOINT!);
 
     const httpRequest = new HttpRequest({
