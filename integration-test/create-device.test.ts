@@ -10,14 +10,13 @@ describe('create device - integration', () => {
             variables: { input: { location: { lat: 12.65432, lon: 8.860304 } } },
         });
 
-        expect(response.data.T22CreateDevice.device.id).toBeTruthy();
-        expect(response.data.T22CreateDevice.device.location).toEqual({ lat: 12.65432, lon: 8.860304 });
-        expect(response.data.T22CreateDevice.device.creatorID).toEqual('6c79b870-dda5-4fbf-95c8-51b900a39f28');
-        expect(response.data.T22CreateDevice.device.createdDate).toBeGreaterThan(testStartTime);
-        expect(response.data.T22CreateDevice.device.approvals).toEqual(0);
-        expect(response.data.T22CreateDevice.device.lastUpdate).toEqual(
-            response.data.T22CreateDevice.device.createdDate,
-        );
+        const device = response.data.T22CreateDevice.device;
+        expect(device.id).toBeTruthy();
+        expect(device.location).toEqual({ lat: 12.65432, lon: 8.860304 });
+        expect(device.creatorID).toEqual('6c79b870-dda5-4fbf-95c8-51b900a39f28');
+        expect(device.createdDate).toBeGreaterThan(testStartTime);
+        expect(device.approvals).toEqual(0);
+        expect(device.lastUpdate).toEqual(device.createdDate);
     });
 
     it('should reject a request from unauthorised user', async () => {
