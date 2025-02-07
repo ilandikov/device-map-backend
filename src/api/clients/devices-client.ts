@@ -14,7 +14,7 @@ validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME'])
 const { DEVICES_TABLE_NAME, DEVICE_EVENTS_TABLE_NAME } = process.env;
 
 function deviceEvent(deviceID: string, userID: string, date: number, event: string) {
-    return { deviceID, userID: `${event}#${userID}`, date, event: 'APPROVE' };
+    return { deviceID, userID: `${event}#${userID}`, date, event };
 }
 
 export const devicesClient: DevicesClient = {
