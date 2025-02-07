@@ -123,10 +123,10 @@ export const devicesClient: DevicesClient = {
             .then(),
 };
 
-function deviceEventKey(deviceID: string, event: string, userID: string) {
+function deviceEventKey(deviceID: string, userID: string, event: string) {
     return { deviceID, userID: `${event}#${userID}` };
 }
 
 function deviceEventItem(deviceID: string, userID: string, date: number, event: string) {
-    return { ...deviceEventKey(deviceID, event, userID), date, event };
+    return { ...deviceEventKey(deviceID, userID, event), date, event };
 }
