@@ -11,12 +11,12 @@ describe('create device - integration', () => {
         });
 
         const device = response.data.T22CreateDevice.device;
+        expect(device.createdDate).toBeGreaterThan(testStartTime);
+        expect(device.lastUpdate).toEqual(device.createdDate);
         expect(device.id).toBeTruthy();
         expect(device.location).toEqual({ lat: 12.65432, lon: 8.860304 });
         expect(device.creatorID).toEqual('6c79b870-dda5-4fbf-95c8-51b900a39f28');
-        expect(device.createdDate).toBeGreaterThan(testStartTime);
         expect(device.approvals).toEqual(0);
-        expect(device.lastUpdate).toEqual(device.createdDate);
     });
 
     it('should reject a request from unauthorised user', async () => {
