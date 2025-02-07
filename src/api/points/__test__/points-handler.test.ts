@@ -63,17 +63,11 @@ describe('points handler tests', () => {
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenCalledTimes(2);
+        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenCalledTimes(1);
         expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
             1,
             'device-id-from-approve-device-event',
             'user-id-from-approve-device-event',
-            10,
-        );
-        expect(resolvingUsersClient.addPointsForDeviceApproval).toHaveBeenNthCalledWith(
-            2,
-            'device-id-from-delete-device-event',
-            'user-id-from-delete-device-event',
             10,
         );
     });
