@@ -1,13 +1,5 @@
-import { sendAppSyncRequest } from './app-sync-helpers';
+import { getSchema } from './app-sync-helpers';
 import { introspectOperations, introspectTypes } from './query';
-
-async function getSchema(request: { input: {}; query: string }) {
-    const response = await sendAppSyncRequest({ ...request, user: null }, {});
-
-    expect(response.data.__schema).toBeTruthy();
-
-    return response.data.__schema;
-}
 
 describe('schema tests', () => {
     const T22 = (field: any) => field.name.startsWith('T22');
