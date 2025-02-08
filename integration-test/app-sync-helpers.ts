@@ -1,7 +1,7 @@
 import { HttpRequest } from '@smithy/protocol-http';
 import { User, signHttpRequestByUser } from './cognito-helpers';
 
-interface AppSyncRequest {
+export interface AppSyncRequest {
     query: string;
     input: any;
     user: User | null;

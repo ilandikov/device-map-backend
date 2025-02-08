@@ -1,6 +1,6 @@
-import { T22Device } from '@mancho-school-t22/graphql-types';
+import { T22CreateDeviceResponse, T22Device } from '@mancho-school-t22/graphql-types';
 import { createDeviceMutation } from './query';
-import { sendAppSyncRequest } from './app-sync-helpers';
+import { AppSyncRequest, sendAppSyncRequest } from './app-sync-helpers';
 import { testUser } from './cognito-helpers';
 
 function testT22Device(device: T22Device, testStartTime: number) {
@@ -18,17 +18,22 @@ function testT22Device(device: T22Device, testStartTime: number) {
     });
 }
 
+async function appleSauce(request: AppSyncRequest) {
+    const response = await sendAppSyncRequest(request);
+    return response.data.T22CreateDevice as T22CreateDeviceResponse;
+}
+
 describe('create device - integration', () => {
     it('should create a new device for authorised user', async () => {
         const testStartTime = Date.now();
 
-        const response = await sendAppSyncRequest({
+        const response = await appleSauce({
             query: createDeviceMutation,
             input: { location: { lat: 12.65432, lon: 8.860304 } },
             user: testUser,
         });
 
-        testT22Device(response.data.T22CreateDevice.device, testStartTime);
+        testT22Device(response.device, testStartTime);
     });
 
     it('should reject a request from unauthorised user', async () => {
