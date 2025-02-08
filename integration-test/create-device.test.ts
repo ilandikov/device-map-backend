@@ -51,21 +51,21 @@ describe('create device - integration', () => {
     });
 
     it('should reject a request from unauthorised user', async () => {
-        const response = await appleSauce2({
+        const request = {
             query: createDeviceMutation,
             input: { location: { lat: 12.65432, lon: 8.860304 } },
             user: null,
-        });
+        };
+        const error = {
+            path: ['T22CreateDevice'],
+            data: null,
+            errorType: 'Unauthorized',
+            errorInfo: null,
+            locations: [{ line: 2, column: 5, sourceName: null }],
+            message: 'Not Authorized to access T22CreateDevice on type Mutation',
+        };
 
-        expect(response).toEqual([
-            {
-                path: ['T22CreateDevice'],
-                data: null,
-                errorType: 'Unauthorized',
-                errorInfo: null,
-                locations: [{ line: 2, column: 5, sourceName: null }],
-                message: 'Not Authorized to access T22CreateDevice on type Mutation',
-            },
-        ]);
+        const response = await appleSauce2(request);
+        expect(response).toEqual([error]);
     });
 });
