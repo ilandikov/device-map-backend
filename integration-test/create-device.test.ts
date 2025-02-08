@@ -18,13 +18,23 @@ function testT22Device(device: T22Device, testStartTime: number) {
     });
 }
 
-async function appleSauce<TResolverResponse>(request: AppSyncRequest & { resolver: keyof Mutation | keyof Query }) {
+async function sendRequestAndValidateResponse<TResolverResponse>(
+    request: AppSyncRequest & { resolver: keyof Mutation | keyof Query },
+) {
     const response = await sendAppSyncRequest(request);
 
-    const expectedResolverResponse = response.data[request.resolver];
+    if (response.data && response.data[request.resolver]) {
+        return response.data[request.resolver] as TResolverResponse;
+    }
 
-    expect(expectedResolverResponse).toBeTruthy();
-    return expectedResolverResponse as TResolverResponse;
+    console.log(JSON.stringify(response));
+    expect(response).toEqual(
+        'expected to get valid data, but received something else. check resolver and/or the response data. ',
+    );
+
+    // This code should never be reached, just need this to have a proper return type
+    expect(1).toEqual(2);
+    return null as TResolverResponse;
 }
 
 async function testRequestToReturnError(request: AppSyncRequest, error: any) {
@@ -45,7 +55,7 @@ describe('create device - integration', () => {
     it('should create a new device for authorised user', async () => {
         const testStartTime = Date.now();
 
-        const response = await appleSauce<T22CreateDeviceResponse>({
+        const response = await sendRequestAndValidateResponse<T22CreateDeviceResponse>({
             query: createDeviceMutation,
             input: { location: { lat: 12.65432, lon: 8.860304 } },
             resolver: 'T22CreateDevice',
