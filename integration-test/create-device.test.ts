@@ -20,7 +20,7 @@ function testT22Device(device: T22Device, testStartTime: number) {
 
 async function appleSauce<TResponse>(request: AppSyncRequest) {
     const response = await sendAppSyncRequest(request);
-    return response.data.T22CreateDevice as TResponse;
+    return response.data['T22CreateDevice'] as TResponse;
 }
 
 describe('create device - integration', () => {
