@@ -20,7 +20,11 @@ function testT22Device(device: T22Device, testStartTime: number) {
 
 async function appleSauce<TResponse>(request: AppSyncRequest, resolver: keyof Mutation | keyof Query) {
     const response = await sendAppSyncRequest(request);
-    return response.data[resolver] as TResponse;
+    if (response.data) {
+        return response.data[resolver] as TResponse;
+    }
+
+    return response.errors;
 }
 
 describe('create device - integration', () => {
@@ -40,24 +44,24 @@ describe('create device - integration', () => {
     });
 
     it('should reject a request from unauthorised user', async () => {
-        const response = await sendAppSyncRequest({
-            query: createDeviceMutation,
-            input: { location: { lat: 12.65432, lon: 8.860304 } },
-            user: null,
-        });
+        const response = await appleSauce<T22CreateDeviceResponse>(
+            {
+                query: createDeviceMutation,
+                input: { location: { lat: 12.65432, lon: 8.860304 } },
+                user: null,
+            },
+            'T22CreateDevice',
+        );
 
-        expect(response).toEqual({
-            data: null,
-            errors: [
-                {
-                    path: ['T22CreateDevice'],
-                    data: null,
-                    errorType: 'Unauthorized',
-                    errorInfo: null,
-                    locations: [{ line: 2, column: 5, sourceName: null }],
-                    message: 'Not Authorized to access T22CreateDevice on type Mutation',
-                },
-            ],
-        });
+        expect(response).toEqual([
+            {
+                path: ['T22CreateDevice'],
+                data: null,
+                errorType: 'Unauthorized',
+                errorInfo: null,
+                locations: [{ line: 2, column: 5, sourceName: null }],
+                message: 'Not Authorized to access T22CreateDevice on type Mutation',
+            },
+        ]);
     });
 });
