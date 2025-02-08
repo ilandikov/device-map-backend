@@ -29,6 +29,17 @@ async function appleSauce<TResponse>(request: AppSyncRequest & { resolver: keyof
     return response.errors;
 }
 
+async function appleSauce2<TResponse>(request: AppSyncRequest & { resolver: keyof Mutation | keyof Query }) {
+    const response = await sendAppSyncRequest(request);
+
+    if (response.data) {
+        expect(response.data[request.resolver]).toBeTruthy();
+        return response.data[request.resolver] as TResponse;
+    }
+
+    return response.errors;
+}
+
 describe('create device - integration', () => {
     it('should create a new device for authorised user', async () => {
         const testStartTime = Date.now();
@@ -44,7 +55,7 @@ describe('create device - integration', () => {
     });
 
     it('should reject a request from unauthorised user', async () => {
-        const response = await appleSauce<T22CreateDeviceResponse>({
+        const response = await appleSauce2<T22CreateDeviceResponse>({
             query: createDeviceMutation,
             input: { location: { lat: 12.65432, lon: 8.860304 } },
             resolver: 'T22CreateDevice',
