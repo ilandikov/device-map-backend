@@ -18,10 +18,12 @@ function testT22Device(device: T22Device, testStartTime: number) {
     });
 }
 
-async function appleSauce<TResponse>(request: AppSyncRequest, resolver: keyof Mutation | keyof Query) {
+async function appleSauce<TResponse>(request: AppSyncRequest & { resolver: keyof Mutation | keyof Query }) {
     const response = await sendAppSyncRequest(request);
+
     if (response.data) {
-        return response.data[resolver] as TResponse;
+        expect(response.data[request.resolver]).toBeTruthy();
+        return response.data[request.resolver] as TResponse;
     }
 
     return response.errors;
@@ -31,27 +33,23 @@ describe('create device - integration', () => {
     it('should create a new device for authorised user', async () => {
         const testStartTime = Date.now();
 
-        const response = await appleSauce<T22CreateDeviceResponse>(
-            {
-                query: createDeviceMutation,
-                input: { location: { lat: 12.65432, lon: 8.860304 } },
-                user: testUser,
-            },
-            'T22CreateDevice',
-        );
+        const response = await appleSauce<T22CreateDeviceResponse>({
+            query: createDeviceMutation,
+            input: { location: { lat: 12.65432, lon: 8.860304 } },
+            resolver: 'T22CreateDevice',
+            user: testUser,
+        });
 
         testT22Device(response.device, testStartTime);
     });
 
     it('should reject a request from unauthorised user', async () => {
-        const response = await appleSauce<T22CreateDeviceResponse>(
-            {
-                query: createDeviceMutation,
-                input: { location: { lat: 12.65432, lon: 8.860304 } },
-                user: null,
-            },
-            'T22CreateDevice',
-        );
+        const response = await appleSauce<T22CreateDeviceResponse>({
+            query: createDeviceMutation,
+            input: { location: { lat: 12.65432, lon: 8.860304 } },
+            resolver: 'T22CreateDevice',
+            user: null,
+        });
 
         expect(response).toEqual([
             {
