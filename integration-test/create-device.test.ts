@@ -1,4 +1,4 @@
-import { T22CreateDeviceResponse, T22Device } from '@mancho-school-t22/graphql-types';
+import { Mutation, Query, T22CreateDeviceResponse, T22Device } from '@mancho-school-t22/graphql-types';
 import { createDeviceMutation } from './query';
 import { AppSyncRequest, sendAppSyncRequest } from './app-sync-helpers';
 import { testUser } from './cognito-helpers';
@@ -18,7 +18,7 @@ function testT22Device(device: T22Device, testStartTime: number) {
     });
 }
 
-async function appleSauce<TResponse>(request: AppSyncRequest, dataProperty: any) {
+async function appleSauce<TResponse>(request: AppSyncRequest, dataProperty: keyof Mutation | keyof Query) {
     const response = await sendAppSyncRequest(request);
     return response.data[dataProperty] as TResponse;
 }
