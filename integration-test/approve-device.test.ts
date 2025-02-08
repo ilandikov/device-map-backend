@@ -1,17 +1,22 @@
-import { T22ApproveDeviceResponse } from '@mancho-school-t22/graphql-types';
+import {
+    T22ApproveDeviceResponse,
+    T22CreateDeviceResponse,
+    T22DeleteDeviceResponse,
+    T22GetUserResponse,
+} from '@mancho-school-t22/graphql-types';
 import { approveDeviceMutation, createDeviceMutation, deleteDeviceMutation, getUserQuery } from './query';
-import { sendAppSyncRequest } from './app-sync-helpers';
 import { User, anotherTestUser, testUser } from './cognito-helpers';
 import { sendRequestAndExpectError, sendRequestAndExpectValidResponse } from './test-helpers';
 
 async function getUserPoints(user: User) {
-    const testUserData = await sendAppSyncRequest({
+    const testUserData = await sendRequestAndExpectValidResponse<T22GetUserResponse>({
         query: getUserQuery,
         input: {},
+        resolver: 'T22GetUser',
         user: user,
     });
 
-    return testUserData.data.T22GetUser.points;
+    return testUserData.points;
 }
 
 async function waitSeconds(seconds: number) {
@@ -22,25 +27,23 @@ describe('approve device - integration', () => {
     let createdDeviceId = '';
 
     beforeEach(async () => {
-        const createDeviceResponse = await sendAppSyncRequest({
+        const createDeviceResponse = await sendRequestAndExpectValidResponse<T22CreateDeviceResponse>({
             query: createDeviceMutation,
             input: { location: { lat: 12.65432, lon: 8.860304 } },
+            resolver: 'T22CreateDevice',
             user: testUser,
         });
 
-        expect(createDeviceResponse.data.T22CreateDevice.device.id).toBeTruthy();
-        createdDeviceId = createDeviceResponse.data.T22CreateDevice.device.id;
+        createdDeviceId = createDeviceResponse.device.id;
     });
 
     afterEach(async () => {
-        const deleteDeviceResponse = await sendAppSyncRequest({
+        await sendRequestAndExpectValidResponse<T22DeleteDeviceResponse>({
             query: deleteDeviceMutation,
             input: { id: createdDeviceId },
+            resolver: 'T22DeleteDevice',
             user: testUser,
         });
-
-        expect(deleteDeviceResponse.data.T22DeleteDevice).toBeTruthy();
-        expect(deleteDeviceResponse.data.T22DeleteDevice.id).toEqual(createdDeviceId);
     });
 
     it('should approve a new device for user other than the creator of the device but should reject the second approval', async () => {
