@@ -1,4 +1,4 @@
-import { Mutation, Query, T22CreateDeviceResponse, T22Device } from '@mancho-school-t22/graphql-types';
+import { T22CreateDeviceResponse, T22Device } from '@mancho-school-t22/graphql-types';
 import { createDeviceMutation } from './query';
 import { AppSyncRequest, sendAppSyncRequest } from './app-sync-helpers';
 import { testUser } from './cognito-helpers';
@@ -18,9 +18,7 @@ function testT22Device(device: T22Device, testStartTime: number) {
     });
 }
 
-async function sendRequestAndValidateResponse<TResolverResponse>(
-    request: AppSyncRequest & { resolver?: keyof Mutation | keyof Query },
-) {
+async function sendRequestAndValidateResponse<TResolverResponse>(request: AppSyncRequest) {
     const response = await sendAppSyncRequest(request);
 
     if (response.data && request.resolver && response.data[request.resolver]) {

@@ -1,10 +1,12 @@
 import { HttpRequest } from '@smithy/protocol-http';
+import { Mutation, Query } from '@mancho-school-t22/graphql-types';
 import { User, signHttpRequestByUser } from './cognito-helpers';
 
 export interface AppSyncRequest {
     query: string;
     input: any;
     user: User | null;
+    resolver?: keyof Mutation | keyof Query;
 }
 
 export async function sendHttpRequest(request: HttpRequest) {
