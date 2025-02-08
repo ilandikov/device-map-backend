@@ -18,9 +18,9 @@ function testT22Device(device: T22Device, testStartTime: number) {
     });
 }
 
-async function appleSauce<TResponse>(request: AppSyncRequest, dataProperty: keyof Mutation | keyof Query) {
+async function appleSauce<TResponse>(request: AppSyncRequest, resolver: keyof Mutation | keyof Query) {
     const response = await sendAppSyncRequest(request);
-    return response.data[dataProperty] as TResponse;
+    return response.data[resolver] as TResponse;
 }
 
 describe('create device - integration', () => {
