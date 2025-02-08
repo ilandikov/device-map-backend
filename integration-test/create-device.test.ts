@@ -32,8 +32,13 @@ async function testRequestToReturnError(request: AppSyncRequest, error: any) {
 
     const expectedError = response.errors;
 
-    expect(expectedError).toBeTruthy();
-    expect(expectedError).toEqual([error]);
+    if (expectedError) {
+        expect(expectedError).toEqual([error]);
+        return;
+    }
+
+    console.log(JSON.stringify(response));
+    expect(response).toEqual('expected request to fail, but it was processed well with the following answer');
 }
 
 describe('create device - integration', () => {
