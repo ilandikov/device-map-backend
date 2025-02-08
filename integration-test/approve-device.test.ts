@@ -1,6 +1,8 @@
+import { T22ApproveDeviceResponse } from '@mancho-school-t22/graphql-types';
 import { approveDeviceMutation, createDeviceMutation, deleteDeviceMutation, getUserQuery } from './query';
 import { sendAppSyncRequest } from './app-sync-helpers';
 import { User, anotherTestUser, testUser } from './cognito-helpers';
+import { sendRequestAndExpectError, sendRequestAndExpectValidResponse } from './test-helpers';
 
 async function getUserPoints(user: User) {
     const testUserData = await sendAppSyncRequest({
@@ -47,35 +49,32 @@ describe('approve device - integration', () => {
         const userPointsBeforeApproval = await getUserPoints(testUser);
         const anotherUserPointsBeforeApproval = await getUserPoints(anotherTestUser);
 
-        const approveDeviceResponse = await sendAppSyncRequest({
+        const approveDeviceResponse = await sendRequestAndExpectValidResponse<T22ApproveDeviceResponse>({
             query: approveDeviceMutation,
             input: { id: createdDeviceId },
+            resolver: 'T22ApproveDevice',
             user: anotherTestUser,
         });
 
-        expect(approveDeviceResponse.data.T22ApproveDevice.id).toEqual(createdDeviceId);
-        expect(approveDeviceResponse.data.T22ApproveDevice.lastUpdate).toBeGreaterThan(testStartTime);
+        expect(approveDeviceResponse.id).toEqual(createdDeviceId);
+        expect(approveDeviceResponse.lastUpdate).toBeGreaterThan(testStartTime);
 
-        const secondApproveDeviceResponse = await sendAppSyncRequest({
-            query: approveDeviceMutation,
-            input: { id: createdDeviceId },
-            user: anotherTestUser,
-        });
-
-        expect(secondApproveDeviceResponse).toEqual({
-            data: null,
-            errors: [
-                {
-                    path: ['T22ApproveDevice'],
-                    data: null,
-                    errorType: 'TransactionCanceledException',
-                    errorInfo: null,
-                    locations: [{ line: 2, column: 5, sourceName: null }],
-                    message:
-                        'Transaction cancelled, please refer cancellation reasons for specific reasons [None, ConditionalCheckFailed, None]',
-                },
-            ],
-        });
+        await sendRequestAndExpectError(
+            {
+                query: approveDeviceMutation,
+                input: { id: createdDeviceId },
+                user: anotherTestUser,
+            },
+            {
+                path: ['T22ApproveDevice'],
+                data: null,
+                errorType: 'TransactionCanceledException',
+                errorInfo: null,
+                locations: [{ line: 2, column: 5, sourceName: null }],
+                message:
+                    'Transaction cancelled, please refer cancellation reasons for specific reasons [None, ConditionalCheckFailed, None]',
+            },
+        );
 
         await waitSeconds(5);
 
@@ -89,26 +88,22 @@ describe('approve device - integration', () => {
     it('should reject approval by same user as the creator of the device', async () => {
         const userPointsBeforeApproval = await getUserPoints(testUser);
 
-        const approveDeviceResponse = await sendAppSyncRequest({
-            query: approveDeviceMutation,
-            input: { id: createdDeviceId },
-            user: testUser,
-        });
-
-        expect(approveDeviceResponse).toEqual({
-            data: null,
-            errors: [
-                {
-                    path: ['T22ApproveDevice'],
-                    data: null,
-                    errorType: 'TransactionCanceledException',
-                    errorInfo: null,
-                    locations: [{ line: 2, column: 5, sourceName: null }],
-                    message:
-                        'Transaction cancelled, please refer cancellation reasons for specific reasons [ConditionalCheckFailed, None, None]',
-                },
-            ],
-        });
+        await sendRequestAndExpectError(
+            {
+                query: approveDeviceMutation,
+                input: { id: createdDeviceId },
+                user: testUser,
+            },
+            {
+                path: ['T22ApproveDevice'],
+                data: null,
+                errorType: 'TransactionCanceledException',
+                errorInfo: null,
+                locations: [{ line: 2, column: 5, sourceName: null }],
+                message:
+                    'Transaction cancelled, please refer cancellation reasons for specific reasons [ConditionalCheckFailed, None, None]',
+            },
+        );
 
         await waitSeconds(5);
 
@@ -117,24 +112,20 @@ describe('approve device - integration', () => {
     });
 
     it('should reject a request from unauthorised user', async () => {
-        const response = await sendAppSyncRequest({
-            query: approveDeviceMutation,
-            input: { id: 'wont be approved' },
-            user: null,
-        });
-
-        expect(response).toEqual({
-            data: null,
-            errors: [
-                {
-                    path: ['T22ApproveDevice'],
-                    data: null,
-                    errorType: 'Unauthorized',
-                    errorInfo: null,
-                    locations: [{ line: 2, column: 5, sourceName: null }],
-                    message: 'Not Authorized to access T22ApproveDevice on type Mutation',
-                },
-            ],
-        });
+        await sendRequestAndExpectError(
+            {
+                query: approveDeviceMutation,
+                input: { id: 'wont be approved' },
+                user: null,
+            },
+            {
+                path: ['T22ApproveDevice'],
+                data: null,
+                errorType: 'Unauthorized',
+                errorInfo: null,
+                locations: [{ line: 2, column: 5, sourceName: null }],
+                message: 'Not Authorized to access T22ApproveDevice on type Mutation',
+            },
+        );
     });
 });
