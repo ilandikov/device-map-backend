@@ -27,18 +27,13 @@ async function appleSauce<TResolverResponse>(request: AppSyncRequest & { resolve
     return expectedResolverResponse as TResolverResponse;
 }
 
-async function appleSauce2(request: AppSyncRequest) {
+async function testRequestToReturnError(request: AppSyncRequest, error: any) {
     const response = await sendAppSyncRequest(request);
 
     const expectedError = response.errors;
 
     expect(expectedError).toBeTruthy();
-    return expectedError;
-}
-
-async function testRequestToReturnError(request: AppSyncRequest, error: any) {
-    const response = await appleSauce2(request);
-    expect(response).toEqual([error]);
+    expect(expectedError).toEqual([error]);
 }
 
 describe('create device - integration', () => {
