@@ -19,11 +19,11 @@ function testT22Device(device: T22Device, testStartTime: number) {
 }
 
 async function sendRequestAndValidateResponse<TResolverResponse>(
-    request: AppSyncRequest & { resolver: keyof Mutation | keyof Query },
+    request: AppSyncRequest & { resolver?: keyof Mutation | keyof Query },
 ) {
     const response = await sendAppSyncRequest(request);
 
-    if (response.data && response.data[request.resolver]) {
+    if (response.data && request.resolver && response.data[request.resolver]) {
         return response.data[request.resolver] as TResolverResponse;
     }
 
