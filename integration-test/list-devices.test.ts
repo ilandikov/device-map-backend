@@ -22,7 +22,7 @@ describe('list devices - integration', () => {
             query: listDevicesQuery,
             input: {},
             resolver: 'T22ListDevices',
-            user: testUser,
+            user: null,
         });
 
         expect(response.devices).toBeTruthy();
