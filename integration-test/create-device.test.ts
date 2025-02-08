@@ -18,16 +18,16 @@ function testT22Device(device: T22Device, testStartTime: number) {
     });
 }
 
-async function appleSauce(request: AppSyncRequest) {
+async function appleSauce<TResponse>(request: AppSyncRequest) {
     const response = await sendAppSyncRequest(request);
-    return response.data.T22CreateDevice as T22CreateDeviceResponse;
+    return response.data.T22CreateDevice as TResponse;
 }
 
 describe('create device - integration', () => {
     it('should create a new device for authorised user', async () => {
         const testStartTime = Date.now();
 
-        const response = await appleSauce({
+        const response = await appleSauce<T22CreateDeviceResponse>({
             query: createDeviceMutation,
             input: { location: { lat: 12.65432, lon: 8.860304 } },
             user: testUser,
