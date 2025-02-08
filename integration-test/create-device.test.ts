@@ -18,26 +18,22 @@ function testT22Device(device: T22Device, testStartTime: number) {
     });
 }
 
-async function appleSauce<TResponse>(request: AppSyncRequest & { resolver: keyof Mutation | keyof Query }) {
+async function appleSauce<TResolverResponse>(request: AppSyncRequest & { resolver: keyof Mutation | keyof Query }) {
     const response = await sendAppSyncRequest(request);
 
-    if (response.data) {
-        expect(response.data[request.resolver]).toBeTruthy();
-        return response.data[request.resolver] as TResponse;
-    }
+    const expectedResolverResponse = response.data[request.resolver];
 
-    return response.errors;
+    expect(expectedResolverResponse).toBeTruthy();
+    return expectedResolverResponse as TResolverResponse;
 }
 
-async function appleSauce2<TResponse>(request: AppSyncRequest & { resolver: keyof Mutation | keyof Query }) {
+async function appleSauce2(request: AppSyncRequest) {
     const response = await sendAppSyncRequest(request);
 
-    if (response.data) {
-        expect(response.data[request.resolver]).toBeTruthy();
-        return response.data[request.resolver] as TResponse;
-    }
+    const expectedError = response.errors;
 
-    return response.errors;
+    expect(expectedError).toBeTruthy();
+    return expectedError;
 }
 
 describe('create device - integration', () => {
@@ -55,10 +51,9 @@ describe('create device - integration', () => {
     });
 
     it('should reject a request from unauthorised user', async () => {
-        const response = await appleSauce2<T22CreateDeviceResponse>({
+        const response = await appleSauce2({
             query: createDeviceMutation,
             input: { location: { lat: 12.65432, lon: 8.860304 } },
-            resolver: 'T22CreateDevice',
             user: null,
         });
 
