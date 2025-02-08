@@ -3,7 +3,12 @@ import { AppSyncRequest, sendAppSyncRequest } from './app-sync-helpers';
 export async function sendRequestAndExpectValidResponse<TResolverResponse>(request: AppSyncRequest) {
     const response = await sendAppSyncRequest(request);
 
-    if (response.data && request.resolver && response.data[request.resolver]) {
+    if (!request.resolver) {
+        expect(0).toEqual('You have to specify a resolver in the parameters');
+        return null as TResolverResponse;
+    }
+
+    if (response.data && response.data[request.resolver]) {
         return response.data[request.resolver] as TResolverResponse;
     }
 
