@@ -18,7 +18,7 @@ function testT22Device(device: T22Device, testStartTime: number) {
     });
 }
 
-async function sendRequestAndValidateResponse<TResolverResponse>(request: AppSyncRequest) {
+async function sendRequestAndExpectValidResponse<TResolverResponse>(request: AppSyncRequest) {
     const response = await sendAppSyncRequest(request);
 
     if (response.data && request.resolver && response.data[request.resolver]) {
@@ -35,7 +35,7 @@ async function sendRequestAndValidateResponse<TResolverResponse>(request: AppSyn
     return null as TResolverResponse;
 }
 
-async function testRequestToReturnError(request: AppSyncRequest, error: any) {
+async function sendRequestAndExpectError(request: AppSyncRequest, error: any) {
     const response = await sendAppSyncRequest(request);
 
     const expectedError = response.errors;
@@ -53,7 +53,7 @@ describe('create device - integration', () => {
     it('should create a new device for authorised user', async () => {
         const testStartTime = Date.now();
 
-        const response = await sendRequestAndValidateResponse<T22CreateDeviceResponse>({
+        const response = await sendRequestAndExpectValidResponse<T22CreateDeviceResponse>({
             query: createDeviceMutation,
             input: { location: { lat: 12.65432, lon: 8.860304 } },
             resolver: 'T22CreateDevice',
@@ -64,7 +64,7 @@ describe('create device - integration', () => {
     });
 
     it('should reject a request from unauthorised user', async () => {
-        await testRequestToReturnError(
+        await sendRequestAndExpectError(
             {
                 query: createDeviceMutation,
                 input: { location: { lat: 12.65432, lon: 8.860304 } },
