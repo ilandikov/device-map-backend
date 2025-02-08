@@ -36,21 +36,7 @@ async function appleSauce2(request: AppSyncRequest) {
     return expectedError;
 }
 
-async function testRequestToReturnError(
-    request: {
-        query: string;
-        input: { location: { lat: number; lon: number } };
-        user: null;
-    },
-    error: {
-        path: string[];
-        data: null;
-        errorType: string;
-        errorInfo: null;
-        locations: { line: number; column: number; sourceName: null }[];
-        message: string;
-    },
-) {
+async function testRequestToReturnError(request: AppSyncRequest, error: any) {
     const response = await appleSauce2(request);
     expect(response).toEqual([error]);
 }
