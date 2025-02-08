@@ -36,6 +36,25 @@ async function appleSauce2(request: AppSyncRequest) {
     return expectedError;
 }
 
+async function testRequestToReturnError(
+    request: {
+        query: string;
+        input: { location: { lat: number; lon: number } };
+        user: null;
+    },
+    error: {
+        path: string[];
+        data: null;
+        errorType: string;
+        errorInfo: null;
+        locations: { line: number; column: number; sourceName: null }[];
+        message: string;
+    },
+) {
+    const response = await appleSauce2(request);
+    expect(response).toEqual([error]);
+}
+
 describe('create device - integration', () => {
     it('should create a new device for authorised user', async () => {
         const testStartTime = Date.now();
@@ -51,21 +70,20 @@ describe('create device - integration', () => {
     });
 
     it('should reject a request from unauthorised user', async () => {
-        const request = {
-            query: createDeviceMutation,
-            input: { location: { lat: 12.65432, lon: 8.860304 } },
-            user: null,
-        };
-        const error = {
-            path: ['T22CreateDevice'],
-            data: null,
-            errorType: 'Unauthorized',
-            errorInfo: null,
-            locations: [{ line: 2, column: 5, sourceName: null }],
-            message: 'Not Authorized to access T22CreateDevice on type Mutation',
-        };
-
-        const response = await appleSauce2(request);
-        expect(response).toEqual([error]);
+        await testRequestToReturnError(
+            {
+                query: createDeviceMutation,
+                input: { location: { lat: 12.65432, lon: 8.860304 } },
+                user: null,
+            },
+            {
+                path: ['T22CreateDevice'],
+                data: null,
+                errorType: 'Unauthorized',
+                errorInfo: null,
+                locations: [{ line: 2, column: 5, sourceName: null }],
+                message: 'Not Authorized to access T22CreateDevice on type Mutation',
+            },
+        );
     });
 });
