@@ -13,7 +13,7 @@ async function getUserPoints(user: User) {
         query: getUserQuery,
         input: {},
         resolver: 'T22GetUser',
-        user: user,
+        user,
     });
 
     return points;
