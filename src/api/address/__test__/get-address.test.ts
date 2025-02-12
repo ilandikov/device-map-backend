@@ -1,4 +1,5 @@
-import { GeoApifyResponse, MapAppAddress, buildMapAppAddress, getAddress } from '../get-address';
+import { MapAppAddress, buildMapAppAddress, getAddress } from '../get-address';
+import { GeoApifyResponse } from '../../clients/geoapify';
 
 const resolvingGeoApifyClient = () => Promise.resolve(chui120);
 const rejectingGeoApifyClient = () => Promise.reject(new Error('some weird reason from the client'));

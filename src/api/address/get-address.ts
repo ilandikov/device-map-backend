@@ -1,5 +1,5 @@
 import { T22Location } from '@mancho-school-t22/graphql-types';
-import { GeoApifyClient } from '../clients/geoapify';
+import { GeoApifyClient, GeoApifyResponse } from '../clients/geoapify';
 
 export async function getAddress(geoApifyClient: GeoApifyClient, location: T22Location) {
     try {
@@ -40,48 +40,5 @@ export function buildMapAppAddress(response: GeoApifyResponse): MapAppAddress {
     return {
         line1: `${street}${housenumber}`,
         line2: `${district}${city}`,
-    };
-}
-
-export interface GeoApifyProperties {
-    datasource?: any;
-    timezone?: any;
-    rank?: any;
-
-    state?: string;
-    name?: string;
-    housenumber?: string;
-    street?: string;
-    district?: string;
-    city?: string;
-    country?: string;
-    country_code?: string;
-    postcode?: string;
-    lon?: number;
-    lat?: number;
-    distance?: number;
-    result_type?: string;
-    formatted?: string;
-    address_line1?: string;
-    address_line2?: string;
-    category?: string;
-    plus_code?: string;
-    place_id?: string;
-}
-
-export interface GeoApifyFeature {
-    type?: 'Feature';
-    properties: GeoApifyProperties;
-    geometry?: any;
-    bbox?: any;
-}
-
-export interface GeoApifyResponse {
-    type?: 'FeatureCollection';
-    features: GeoApifyFeature[];
-    query?: {
-        lat?: number;
-        lon?: number;
-        plus_code?: string;
     };
 }
