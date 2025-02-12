@@ -1,3 +1,3 @@
 export function getAddress() {
-    return Promise.reject(new Error('Not implemented'));
+    return Promise.resolve({ line1: 'line1', line2: 'line2' });
 }
