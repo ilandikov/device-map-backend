@@ -11,8 +11,6 @@ interface AddressResolvers extends ResolverMap {
 export const handler = chainHandlers(
     defaultHandler,
     buildHandler<AddressResolvers>({
-        T22GetAddress: async (input) => {
-            return await getAddress(geoApifyClient, input.location);
-        },
+        T22GetAddress: async (input) => await getAddress(geoApifyClient, input.location),
     }),
 );
