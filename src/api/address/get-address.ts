@@ -1,4 +1,3 @@
-export function getAddress() {
-    const addressClient = () => Promise.resolve({ line1: 'line1', line2: 'line2' });
-    return addressClient();
+export function getAddress(geoApifyClient: () => Promise<{ line1: string; line2: string }>) {
+    return geoApifyClient();
 }
