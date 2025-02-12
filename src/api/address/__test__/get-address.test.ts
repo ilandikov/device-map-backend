@@ -1,8 +1,10 @@
 import { GeoApifyResponse, MapAppAddress, buildMapAppAddress, getAddress } from '../get-address';
 
+const resolvingGeoApifyClient = () => Promise.resolve(chui120);
+
 describe('get address resolver tests', () => {
     it('should provide an address', async () => {
-        const result = await getAddress(() => Promise.resolve(chui120));
+        const result = await getAddress(resolvingGeoApifyClient);
 
         expect(result).toEqual({ line1: 'Чуй, 120', line2: 'Первомайский, Бишкек' });
     });
