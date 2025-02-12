@@ -1,4 +1,6 @@
-export async function getAddress(geoApifyClient: () => Promise<GeoApifyResponse>) {
+type GeoApifyClient = () => Promise<GeoApifyResponse>;
+
+export async function getAddress(geoApifyClient: GeoApifyClient) {
     try {
         return buildMapAppAddress(await geoApifyClient());
     } catch (error) {
