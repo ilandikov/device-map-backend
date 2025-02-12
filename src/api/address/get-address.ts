@@ -1,5 +1,9 @@
 export async function getAddress(geoApifyClient: () => Promise<GeoApifyResponse>) {
-    return buildMapAppAddress(await geoApifyClient());
+    try {
+        return buildMapAppAddress(await geoApifyClient());
+    } catch (error) {
+        throw new Error('Could not get address');
+    }
 }
 
 // TODO this should be a T22... type
