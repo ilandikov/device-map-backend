@@ -1,5 +1,5 @@
-export function getAddress(geoApifyClient: () => Promise<{ line1: string; line2: string }>) {
-    return geoApifyClient();
+export async function getAddress(geoApifyClient: () => Promise<GeoApifyResponse>) {
+    return buildMapAppAddress(await geoApifyClient());
 }
 
 // TODO this should be a T22... type
