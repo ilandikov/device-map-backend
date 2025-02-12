@@ -10,6 +10,10 @@ interface AddressResolvers extends ResolverMap {
 export const handler = chainHandlers(
     defaultHandler,
     buildHandler<AddressResolvers>({
-        T22GetAddress: async () => await getAddress(() => Promise.resolve({ line1: 'line1', line2: 'line2' })),
+        T22GetAddress: async () =>
+            await getAddress(() => Promise.resolve({ line1: 'line1', line2: 'line2' }), {
+                lat: 0,
+                lon: 0,
+            }),
     }),
 );

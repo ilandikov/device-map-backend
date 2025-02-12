@@ -2,9 +2,9 @@ import { T22Location } from '@mancho-school-t22/graphql-types';
 
 type GeoApifyClient = (location: T22Location) => Promise<GeoApifyResponse>;
 
-export async function getAddress(geoApifyClient: GeoApifyClient) {
+export async function getAddress(geoApifyClient: GeoApifyClient, location: T22Location) {
     try {
-        return buildMapAppAddress(await geoApifyClient({ lat: 0, lon: 0 }));
+        return buildMapAppAddress(await geoApifyClient(location));
     } catch (error) {
         throw new Error('Could not get address');
     }

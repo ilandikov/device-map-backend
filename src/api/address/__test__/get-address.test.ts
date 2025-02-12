@@ -5,13 +5,13 @@ const rejectingGeoApifyClient = () => Promise.reject(new Error('some weird reaso
 
 describe('get address resolver tests', () => {
     it('should provide an address', async () => {
-        const result = await getAddress(resolvingGeoApifyClient);
+        const result = await getAddress(resolvingGeoApifyClient, { lat: 0, lon: 0 });
 
         expect(result).toEqual({ line1: 'Чуй, 120', line2: 'Первомайский, Бишкек' });
     });
 
     it('should process a rejection gracefully', async () => {
-        const getAddressCall = async () => await getAddress(rejectingGeoApifyClient);
+        const getAddressCall = async () => await getAddress(rejectingGeoApifyClient, { lat: 0, lon: 0 });
 
         await expect(getAddressCall).rejects.toThrow('Could not get address');
     });
