@@ -1,6 +1,14 @@
+import { T22LocationInput } from '@mancho-school-t22/graphql-types';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
-import { ResolverMap, buildHandler } from '../common/build-handler';
+import { Resolver, ResolverMap, buildHandler } from '../common/build-handler';
 
-interface AddressResolvers extends ResolverMap {}
+interface AddressResolvers extends ResolverMap {
+    T22GetAddress: Resolver<{ location: T22LocationInput }, { line1: string; line2: string }>;
+}
 
-export const handler = chainHandlers(defaultHandler, buildHandler<AddressResolvers>({}));
+export const handler = chainHandlers(
+    defaultHandler,
+    buildHandler<AddressResolvers>({
+        T22GetAddress: () => Promise.reject(new Error('Not implemented')),
+    }),
+);
