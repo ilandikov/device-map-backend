@@ -22,6 +22,9 @@ exports[`schema tests should verify query operations 1`] = `
   {
     "name": "T22GetUser",
   },
+  {
+    "name": "T22GetAddress",
+  },
 ]
 `;
 
@@ -88,6 +91,33 @@ exports[`schema tests should verify types 1`] = `
   {
     "fields": [
       {
+        "name": "address",
+      },
+    ],
+    "name": "T22GetAddressResponse",
+  },
+  {
+    "fields": [
+      {
+        "name": "line1",
+      },
+      {
+        "name": "line2",
+      },
+    ],
+    "name": "T22Address",
+  },
+  {
+    "fields": null,
+    "name": "T22GetAddressInput",
+  },
+  {
+    "fields": null,
+    "name": "T22LocationInput",
+  },
+  {
+    "fields": [
+      {
         "name": "device",
       },
     ],
@@ -96,10 +126,6 @@ exports[`schema tests should verify types 1`] = `
   {
     "fields": null,
     "name": "T22CreateDeviceInput",
-  },
-  {
-    "fields": null,
-    "name": "T22LocationInput",
   },
   {
     "fields": [
