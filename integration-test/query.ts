@@ -47,6 +47,15 @@ export const getUserQuery = `query {
     }
 }`;
 
+export const getAddressQuery = `query ($input: T22GetAddressInput!) {
+    T22GetAddress(input: $input) {
+        address {
+            line1
+            line2
+        }
+    }
+}`;
+
 export const introspectOperations = `{
     __schema {
         queryType {
