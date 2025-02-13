@@ -4,7 +4,7 @@ import { testUser } from './cognito-helpers';
 import { sendRequestAndExpectError, sendRequestAndExpectValidResponse } from './test-helpers';
 
 describe('get address - integration', () => {
-    it('should answer to a get address query from a user ', async () => {
+    it('should reject signed in user', async () => {
         await sendRequestAndExpectError(
             {
                 query: getAddressQuery,
