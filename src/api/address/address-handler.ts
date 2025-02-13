@@ -1,11 +1,11 @@
-import { T22Location } from '@mancho-school-t22/graphql-types';
+import { T22Address, T22Location } from '@mancho-school-t22/graphql-types';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { Resolver, ResolverMap, buildHandler } from '../common/build-handler';
 import { geoApifyClient } from '../clients/geoapify';
-import { MapAppAddress, getAddress } from './get-address';
+import { getAddress } from './get-address';
 
 interface AddressResolvers extends ResolverMap {
-    T22GetAddress: Resolver<{ location: T22Location }, MapAppAddress>;
+    T22GetAddress: Resolver<{ location: T22Location }, T22Address>;
 }
 
 export const handler = chainHandlers(

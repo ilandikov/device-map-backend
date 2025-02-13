@@ -1,4 +1,5 @@
-import { MapAppAddress, buildMapAppAddress, getAddress } from '../get-address';
+import { T22Address } from '@mancho-school-t22/graphql-types';
+import { buildMapAppAddress, getAddress } from '../get-address';
 import { GeoApifyResponse } from '../../clients/geoapify';
 import {
     akTub,
@@ -23,7 +24,7 @@ describe('get address resolver tests', () => {
 });
 
 describe('GeoApify API helpers - buildMapAppAddress ', () => {
-    function testBuildingAddressFromGeoApifyAPI(geoApifyResponse: GeoApifyResponse, expectedAddress: MapAppAddress) {
+    function testBuildingAddressFromGeoApifyAPI(geoApifyResponse: GeoApifyResponse, expectedAddress: T22Address) {
         const address = buildMapAppAddress(geoApifyResponse);
         expect(address.line1).toEqual(expectedAddress.line1);
         expect(address.line2).toEqual(expectedAddress.line2);

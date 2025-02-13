@@ -1,4 +1,4 @@
-import { T22Location } from '@mancho-school-t22/graphql-types';
+import { T22Address, T22Location } from '@mancho-school-t22/graphql-types';
 import { GeoApifyClient, GeoApifyResponse } from '../clients/geoapify';
 
 export async function getAddress(geoApifyClient: GeoApifyClient, location: T22Location) {
@@ -9,13 +9,7 @@ export async function getAddress(geoApifyClient: GeoApifyClient, location: T22Lo
     }
 }
 
-// TODO this should be a T22... type
-export interface MapAppAddress {
-    line1: string;
-    line2: string;
-}
-
-export function buildMapAppAddress(response: GeoApifyResponse): MapAppAddress {
+export function buildMapAppAddress(response: GeoApifyResponse): T22Address {
     const geoApifyFeatures = response.features;
 
     if (geoApifyFeatures.length === 0) {
