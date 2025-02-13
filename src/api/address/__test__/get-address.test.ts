@@ -13,7 +13,7 @@ describe('get address resolver tests', () => {
     it('should provide an address', async () => {
         const result = await getAddress(resolvingGeoApifyClient, { lat: 0, lon: 0 });
 
-        expect(result).toEqual({ line1: 'Чуй, 120', line2: 'Первомайский, Бишкек' });
+        expect(result).toEqual({ address: { line1: 'Чуй, 120', line2: 'Первомайский, Бишкек' } });
     });
 
     it('should process a rejection gracefully', async () => {
