@@ -6,13 +6,13 @@ export const resolvingDevicesClient: DevicesClient = {
             devices: [
                 {
                     id: 'i return two devices. first...',
-                    createdDate: '1736957513373',
+                    createdDate: 1736957513373,
                     creatorID: 'i created the first device',
                     location: { lat: 1, lon: 0 },
                 },
                 {
                     id: '...and second',
-                    createdDate: '1778413427458',
+                    createdDate: 1778413427458,
                     creatorID: 'i created the second device',
                     location: { lat: 4, lon: 5 },
                 },
