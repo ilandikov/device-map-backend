@@ -22,7 +22,7 @@ describe('create device tests', () => {
             location: { lat: 1.864, lon: 9.731 },
         };
 
-        const returnedDevice = await createDevice(resolvingDevicesClient, deviceInput, testIdentity);
+        const returnedDevice = await createDevice(resolvingDevicesClient, {}, deviceInput, testIdentity);
 
         const expectedDevice = {
             id: 'mocked id from uuid.v4()',
@@ -46,7 +46,7 @@ describe('create device tests', () => {
             location: { lat: 0, lon: 0 },
         };
 
-        const createDeviceCall = async () => await createDevice(rejectingDevicesClient, deviceInput, testIdentity);
+        const createDeviceCall = async () => await createDevice(rejectingDevicesClient, {}, deviceInput, testIdentity);
 
         await expect(createDeviceCall).rejects.toThrow('Could not write in DB');
     });

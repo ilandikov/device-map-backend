@@ -9,8 +9,11 @@ import { AppSyncIdentity } from 'aws-lambda';
 import { DevicesClient } from '../clients/devices-client';
 import { getUserID } from '../common/appsync-event-types';
 
+interface EventsClient {}
+
 export async function createDevice(
     devices: DevicesClient,
+    _eventsClient: EventsClient,
     createDeviceInput: T22CreateDeviceInput,
     identity: AppSyncIdentity,
 ): Promise<T22CreateDeviceResponse> {
