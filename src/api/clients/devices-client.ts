@@ -132,5 +132,5 @@ function deviceEventItem(deviceID: string, userID: string, date: number, event: 
 }
 
 function createDeviceEventItem(device: T22Device) {
-    return deviceEventItem(device.id, device.creatorID, device.createdDate, 'CREATE');
+    return { ...deviceEventItem(device.id, device.creatorID, device.createdDate, 'CREATE'), location: device.location };
 }
