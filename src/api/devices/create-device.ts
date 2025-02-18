@@ -24,7 +24,7 @@ export async function createDevice(
 function buildDevice(createdDate: number, creatorID: string, location: T22LocationInput) {
     const newDevice: T22Device = {
         id: v4(),
-        createdDate: createdDate,
+        createdDate,
         creatorID,
         location,
         approvals: 0,
