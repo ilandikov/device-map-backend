@@ -27,7 +27,7 @@ export const handler = chainHandlers(
     defaultHandler,
     buildHandler<DeviceResolvers>({
         T22ListDevices: async () => await listDevices(devicesClient),
-        T22CreateDevice: async (input, identity) => await createDevice(devicesClient, {}, input, identity),
+        T22CreateDevice: async (input, identity) => await createDevice({}, input, identity),
         T22DeleteDevice: async (input, identity) => await deleteDevice(devicesClient, input, identity),
         T22ApproveDevice: async (input, identity) => await approveDevice(devicesClient, input, identity),
     }),

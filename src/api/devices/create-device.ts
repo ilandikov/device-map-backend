@@ -6,12 +6,10 @@ import {
     T22LocationInput,
 } from '@mancho-school-t22/graphql-types';
 import { AppSyncIdentity } from 'aws-lambda';
-import { DevicesClient } from '../clients/devices-client';
 import { getUserID } from '../common/appsync-event-types';
 import { EventsClient } from '../clients/events-client';
 
 export async function createDevice(
-    _devices: DevicesClient,
     eventsClient: EventsClient,
     createDeviceInput: T22CreateDeviceInput,
     identity: AppSyncIdentity,
