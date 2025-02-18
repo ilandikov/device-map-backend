@@ -11,11 +11,13 @@ export async function createDevice(
 ): Promise<T22CreateDeviceResponse> {
     const createdDate = Date.now();
 
+    const creatorID = getUserID(identity);
+    const location = createDeviceInput.location;
     const newDevice: T22Device = {
         id: v4(),
         createdDate: createdDate,
-        creatorID: getUserID(identity),
-        location: createDeviceInput.location,
+        creatorID,
+        location,
         approvals: 0,
         lastUpdate: createdDate,
     };
