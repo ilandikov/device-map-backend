@@ -133,6 +133,6 @@ function deviceEventItem(deviceID: string, userID: string, date: number, event: 
     return { ...deviceEventKey(deviceID, userID, event), date, event };
 }
 
-function createDeviceEventItem(device: T22Device) {
+export function createDeviceEventItem(device: T22Device) {
     return { ...deviceEventItem(device.id, device.creatorID, device.createdDate, 'CREATE'), location: device.location };
 }

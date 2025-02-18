@@ -11,6 +11,7 @@ import {
 import { chainHandlers, defaultHandler } from '../middlewares';
 import { Resolver, ResolverMap, buildHandler } from '../common/build-handler';
 import { devicesClient } from '../clients/devices-client';
+import { eventsClient } from '../clients/events-client';
 import { createDevice } from './create-device';
 import { listDevices } from './list-devices';
 import { deleteDevice } from './delete-device';
@@ -27,7 +28,7 @@ export const handler = chainHandlers(
     defaultHandler,
     buildHandler<DeviceResolvers>({
         T22ListDevices: async () => await listDevices(devicesClient),
-        T22CreateDevice: async (input, identity) => await createDevice({}, input, identity),
+        T22CreateDevice: async (input, identity) => await createDevice(eventsClient, input, identity),
         T22DeleteDevice: async (input, identity) => await deleteDevice(devicesClient, input, identity),
         T22ApproveDevice: async (input, identity) => await approveDevice(devicesClient, input, identity),
     }),
