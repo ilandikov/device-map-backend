@@ -24,26 +24,10 @@ export const devicesClient: DevicesClient = {
             })),
     create: (device) =>
         new DocumentClient()
-            .transactWrite({
-                TransactItems: [
-                    {
-                        Put: {
-                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Item: createDeviceEventItem(device),
-                            ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
-                        },
-                    },
-                    {
-                        // TODO
-                        // This should be removed and put into a queue. The data can be returned from the event.
-                        // Probably will need to store the device object into the event and answer with it.
-                        Put: {
-                            TableName: `${DEVICES_TABLE_NAME}`,
-                            Item: device,
-                            ConditionExpression: 'attribute_not_exists(deviceID)',
-                        },
-                    },
-                ],
+            .put({
+                TableName: `${DEVICES_TABLE_NAME}`,
+                Item: device,
+                ConditionExpression: 'attribute_not_exists(deviceID)',
             })
             .promise()
             .then(),
@@ -133,6 +117,6 @@ function deviceEventItem(deviceID: string, userID: string, date: number, event: 
     return { ...deviceEventKey(deviceID, userID, event), date, event };
 }
 
-function createDeviceEventItem(device: T22Device) {
+export function createDeviceEventItem(device: T22Device) {
     return { ...deviceEventItem(device.id, device.creatorID, device.createdDate, 'CREATE'), location: device.location };
 }
