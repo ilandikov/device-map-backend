@@ -37,6 +37,8 @@ describe('create device tests', () => {
         };
 
         expect(returnedDevice).toEqual<T22CreateDeviceResponse>({ device: expectedDevice });
+        expect(resolvingDevicesClient.create).toHaveBeenCalledTimes(1);
+        expect(resolvingDevicesClient.create).toHaveBeenNthCalledWith(1, expectedDevice);
     });
 
     it('should throw error', async () => {
