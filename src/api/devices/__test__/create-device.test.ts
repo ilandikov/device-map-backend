@@ -2,6 +2,7 @@ import { T22CreateDeviceResponse } from '@mancho-school-t22/graphql-types';
 import { rejectingDevicesClient, resolvingDevicesClient } from '../__mocks__/mock-devices-client';
 import { getUserID } from '../../common/appsync-event-types';
 import { createDevice } from '../create-device';
+import { resolvingEventsClient } from '../__mocks__/mock-events-client';
 import { testIdentity } from './testHelpers';
 
 jest.mock('uuid', () => ({
@@ -22,7 +23,12 @@ describe('create device tests', () => {
             location: { lat: 1.864, lon: 9.731 },
         };
 
-        const returnedDevice = await createDevice(resolvingDevicesClient, {}, deviceInput, testIdentity);
+        const returnedDevice = await createDevice(
+            resolvingDevicesClient,
+            resolvingEventsClient,
+            deviceInput,
+            testIdentity,
+        );
 
         const expectedDevice = {
             id: 'mocked id from uuid.v4()',
@@ -46,7 +52,8 @@ describe('create device tests', () => {
             location: { lat: 0, lon: 0 },
         };
 
-        const createDeviceCall = async () => await createDevice(rejectingDevicesClient, {}, deviceInput, testIdentity);
+        const createDeviceCall = async () =>
+            await createDevice(rejectingDevicesClient, resolvingEventsClient, deviceInput, testIdentity);
 
         await expect(createDeviceCall).rejects.toThrow('Could not write in DB');
     });
