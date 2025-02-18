@@ -1,6 +1,6 @@
 import { DevicesClient } from '../../clients/devices-client';
 
-export const resolvingClient: DevicesClient = {
+export const resolvingDevicesClient: DevicesClient = {
     list: () =>
         Promise.resolve({
             devices: [
@@ -24,7 +24,7 @@ export const resolvingClient: DevicesClient = {
     delete: jest.fn().mockImplementation((_) => Promise.resolve()),
 };
 
-export const rejectingClient: DevicesClient = {
+export const rejectingDevicesClient: DevicesClient = {
     list: () => Promise.reject(new Error('Could not read DB')),
     create: () => Promise.reject(new Error('Could not write in DB')),
     approve: () => Promise.reject(new Error('Could not update devices table')),
