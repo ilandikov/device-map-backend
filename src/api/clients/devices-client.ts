@@ -28,16 +28,6 @@ export const devicesClient: DevicesClient = {
                 TransactItems: [
                     {
                         Put: {
-                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Item: createDeviceEventItem(device),
-                            ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
-                        },
-                    },
-                    {
-                        // TODO
-                        // This should be removed and put into a queue. The data can be returned from the event.
-                        // Probably will need to store the device object into the event and answer with it.
-                        Put: {
                             TableName: `${DEVICES_TABLE_NAME}`,
                             Item: device,
                             ConditionExpression: 'attribute_not_exists(deviceID)',
