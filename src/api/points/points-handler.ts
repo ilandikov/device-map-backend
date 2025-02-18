@@ -15,10 +15,10 @@ export function buildPointsHandler(points: PointsClient): SQSHandler {
             try {
                 const message = JSON.parse(record.body);
                 const newImage = message.detail.dynamodb.NewImage;
-                const deviceID = newImage.deviceID.S;
-                const userID = (newImage.userID.S as string).split('#')[1];
-
                 const deviceEvent = DynamoDB.Converter.unmarshall(newImage);
+
+                const deviceID = deviceEvent.deviceID;
+                const userID = deviceEvent.userID.split('#')[1];
 
                 switch (deviceEvent.event) {
                     case 'APPROVE':
