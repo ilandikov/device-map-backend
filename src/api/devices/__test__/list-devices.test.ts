@@ -1,3 +1,4 @@
+import { T22ListDevicesResponse } from '@mancho-school-t22/graphql-types';
 import { rejectingDevicesClient, resolvingDevicesClient } from '../__mocks__/mock-devices-client';
 import { listDevices } from '../list-devices';
 
@@ -5,7 +6,7 @@ describe('list devices tests', () => {
     it('should return a list of devices', async () => {
         const output = await listDevices(resolvingDevicesClient);
 
-        expect(output).toEqual({
+        expect(output).toEqual<T22ListDevicesResponse>({
             devices: [
                 {
                     id: 'i return two devices. first...',
