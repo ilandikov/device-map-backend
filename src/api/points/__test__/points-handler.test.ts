@@ -111,7 +111,7 @@ describe('points handler tests', () => {
             approvals: 0,
             createdDate: undefined,
             lastUpdate: undefined,
-            location: undefined,
+            location: { lat: 12.65432, lon: 8.860304 },
         };
 
         expect(resolvingDevicesClient.create).toHaveBeenCalledTimes(1);
