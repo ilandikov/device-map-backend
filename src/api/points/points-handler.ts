@@ -1,5 +1,6 @@
 import { SQSBatchResponse, SQSEvent } from 'aws-lambda';
 import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
+import { DynamoDB } from 'aws-sdk';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { PointsClient, pointsClient } from './points-client';
 
@@ -14,11 +15,15 @@ export function buildPointsHandler(points: PointsClient): SQSHandler {
             try {
                 const message = JSON.parse(record.body);
                 const newImage = message.detail.dynamodb.NewImage;
-                const deviceID = newImage.deviceID.S;
-                const userID = (newImage.userID.S as string).split('#')[1];
+                const deviceEvent = DynamoDB.Converter.unmarshall(newImage);
 
-                if (newImage.event.S === 'APPROVE') {
-                    await points.forDeviceApproval(deviceID, userID, 10);
+                const deviceID = deviceEvent.deviceID;
+                const userID = deviceEvent.userID.split('#')[1];
+
+                switch (deviceEvent.event) {
+                    case 'APPROVE':
+                        await points.forDeviceApproval(deviceID, userID, 10);
+                        break;
                 }
             } catch (error) {
                 batchItemFailures.push({ itemIdentifier: record.messageId });
