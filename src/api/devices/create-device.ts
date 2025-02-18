@@ -14,11 +14,7 @@ export async function createDevice(
     createDeviceInput: T22CreateDeviceInput,
     identity: AppSyncIdentity,
 ): Promise<T22CreateDeviceResponse> {
-    const createdDate = Date.now();
-
-    const creatorID = getUserID(identity);
-    const location = createDeviceInput.location;
-    const newDevice = buildDevice(createdDate, creatorID, location);
+    const newDevice = buildDevice(Date.now(), getUserID(identity), createDeviceInput.location);
 
     await devices.create(newDevice);
 
