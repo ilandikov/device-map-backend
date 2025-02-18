@@ -17,8 +17,10 @@ export function buildPointsHandler(points: PointsClient): SQSHandler {
                 const deviceID = newImage.deviceID.S;
                 const userID = (newImage.userID.S as string).split('#')[1];
 
-                if (newImage.event.S === 'APPROVE') {
-                    await points.forDeviceApproval(deviceID, userID, 10);
+                switch (newImage.event.S) {
+                    case 'APPROVE':
+                        await points.forDeviceApproval(deviceID, userID, 10);
+                        break;
                 }
             } catch (error) {
                 batchItemFailures.push({ itemIdentifier: record.messageId });
