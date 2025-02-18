@@ -29,7 +29,7 @@ export const devicesClient: DevicesClient = {
                     {
                         Put: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Item: deviceEventItem(device.id, device.creatorID, device.createdDate, 'CREATE'),
+                            Item: createDeviceEventItem(device),
                         },
                     },
                     {
@@ -129,4 +129,8 @@ function deviceEventKey(deviceID: string, userID: string, event: string) {
 
 function deviceEventItem(deviceID: string, userID: string, date: number, event: string) {
     return { ...deviceEventKey(deviceID, userID, event), date, event };
+}
+
+function createDeviceEventItem(device: T22Device) {
+    return deviceEventItem(device.id, device.creatorID, device.createdDate, 'CREATE');
 }
