@@ -8,11 +8,11 @@ validateEnvironmentVariables(['DEVICE_EVENTS_TABLE_NAME']);
 const { DEVICE_EVENTS_TABLE_NAME } = process.env;
 
 export interface EventsClient {
-    createDeviceEvent: (device: T22Device) => Promise<void>;
+    createDevice: (device: T22Device) => Promise<void>;
 }
 
 export const eventsClient: EventsClient = {
-    createDeviceEvent: (device) =>
+    createDevice: (device) =>
         new DocumentClient()
             .put({
                 TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
