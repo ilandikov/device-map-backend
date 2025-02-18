@@ -9,6 +9,16 @@ import {
     twoApproveDevices,
 } from './sqs-event-test-helpers';
 
+const mockTimestamp = 1577836800000;
+
+beforeAll(() => {
+    jest.useFakeTimers().setSystemTime(new Date(mockTimestamp));
+});
+
+afterAll(() => {
+    jest.useRealTimers();
+});
+
 describe('points handler tests', () => {
     beforeEach(() => {
         jest.clearAllMocks();
@@ -109,8 +119,8 @@ describe('points handler tests', () => {
             id: 'device-id-from-create-device-event',
             creatorID: 'user-id-from-create-device-event',
             approvals: 0,
-            createdDate: undefined,
-            lastUpdate: undefined,
+            createdDate: mockTimestamp,
+            lastUpdate: mockTimestamp,
             location: { lat: 12.65432, lon: 8.860304 },
         };
 

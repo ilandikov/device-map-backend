@@ -27,9 +27,9 @@ export function buildPointsHandler(points: PointsClient, _devices: DevicesClient
                         await points.forDeviceApproval(deviceID, userID, 10);
                         break;
                     case 'CREATE':
-                        await _devices.create(
-                            buildDevice(deviceID, deviceEvent.createdDate, userID, deviceEvent.location),
-                        );
+                        // TODO
+                        // creation date may be removed from parameters, it is always Date.now()
+                        await _devices.create(buildDevice(deviceID, Date.now(), userID, deviceEvent.location));
                         break;
                 }
             } catch (error) {
