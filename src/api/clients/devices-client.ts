@@ -24,16 +24,10 @@ export const devicesClient: DevicesClient = {
             })),
     create: (device) =>
         new DocumentClient()
-            .transactWrite({
-                TransactItems: [
-                    {
-                        Put: {
-                            TableName: `${DEVICES_TABLE_NAME}`,
-                            Item: device,
-                            ConditionExpression: 'attribute_not_exists(deviceID)',
-                        },
-                    },
-                ],
+            .put({
+                TableName: `${DEVICES_TABLE_NAME}`,
+                Item: device,
+                ConditionExpression: 'attribute_not_exists(deviceID)',
             })
             .promise()
             .then(),
