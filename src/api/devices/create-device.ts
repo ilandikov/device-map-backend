@@ -14,17 +14,18 @@ export async function createDevice(
     createDeviceInput: T22CreateDeviceInput,
     identity: AppSyncIdentity,
 ): Promise<T22CreateDeviceResponse> {
-    const newDevice = buildDevice(v4(), Date.now(), getUserID(identity), createDeviceInput.location);
+    const newDevice = buildDevice(v4(), getUserID(identity), createDeviceInput.location);
 
     await events.createDevice(newDevice);
 
     return { device: newDevice };
 }
 
-export function buildDevice(id: string, createdDate: number, creatorID: string, location: T22LocationInput): T22Device {
+export function buildDevice(id: string, creatorID: string, location: T22LocationInput): T22Device {
+    const createdDate = Date.now();
     return {
         id,
-        createdDate,
+        createdDate: createdDate,
         creatorID,
         location,
         approvals: 0,

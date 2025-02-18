@@ -29,7 +29,7 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient)
                     case 'CREATE':
                         // TODO
                         // creation date may be removed from parameters, it is always Date.now()
-                        await devices.create(buildDevice(deviceID, Date.now(), userID, deviceEvent.location));
+                        await devices.create(buildDevice(deviceID, userID, deviceEvent.location));
                         break;
                 }
             } catch (error) {
