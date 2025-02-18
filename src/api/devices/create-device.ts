@@ -21,7 +21,7 @@ export async function createDevice(
     return { device: newDevice };
 }
 
-function buildDevice(id: string, createdDate: number, creatorID: string, location: T22LocationInput): T22Device {
+export function buildDevice(id: string, createdDate: number, creatorID: string, location: T22LocationInput): T22Device {
     return {
         id,
         createdDate,

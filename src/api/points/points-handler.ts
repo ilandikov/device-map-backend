@@ -3,6 +3,7 @@ import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { DynamoDB } from 'aws-sdk';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { DevicesClient, devicesClient } from '../clients/devices-client';
+import { buildDevice } from '../devices/create-device';
 import { PointsClient, pointsClient } from './points-client';
 
 export const handler = chainHandlers(defaultHandler, buildPointsHandler(pointsClient, devicesClient));
@@ -24,6 +25,11 @@ export function buildPointsHandler(points: PointsClient, _devices: DevicesClient
                 switch (deviceEvent.event) {
                     case 'APPROVE':
                         await points.forDeviceApproval(deviceID, userID, 10);
+                        break;
+                    case 'CREATE':
+                        await _devices.create(
+                            buildDevice(deviceID, deviceEvent.createdDate, userID, deviceEvent.location),
+                        );
                         break;
                 }
             } catch (error) {

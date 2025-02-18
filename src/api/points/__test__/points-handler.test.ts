@@ -96,4 +96,25 @@ describe('points handler tests', () => {
             10,
         );
     });
+
+    it('should handle create device event and call the device client', async () => {
+        const { batchItemFailures } = await buildPointsHandler(
+            resolvingPointsClient,
+            resolvingDevicesClient,
+        )(createDevice);
+
+        expect(batchItemFailures).toEqual([]);
+
+        const createdDevice = {
+            id: 'device-id-from-create-device-event',
+            creatorID: 'user-id-from-create-device-event',
+            approvals: 0,
+            createdDate: undefined,
+            lastUpdate: undefined,
+            location: undefined,
+        };
+
+        expect(resolvingDevicesClient.create).toHaveBeenCalledTimes(1);
+        expect(resolvingDevicesClient.create).toHaveBeenNthCalledWith(1, createdDevice);
+    });
 });

@@ -134,6 +134,20 @@ export const approveAndDeleteDevice: SQSEvent = {
     ],
 };
 
+export const createDevice: SQSEvent = {
+    Records: [
+        buildSQSRecord(
+            {
+                messageId: 'record-with-from-create-device-event',
+                deviceID: 'device-id-from-create-device-event',
+                userID: 'CREATE#user-id-from-create-device-event',
+                date: '2025-01-29T14:44:25.556',
+            },
+            'CREATE',
+        ),
+    ],
+};
+
 export const noDetails: SQSEvent = {
     Records: [
         {
