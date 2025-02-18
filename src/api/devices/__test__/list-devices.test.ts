@@ -22,6 +22,9 @@ describe('list devices tests', () => {
             ],
             count: 2,
         });
+
+        expect(resolvingDevicesClient.list).toHaveBeenCalledTimes(1);
+        expect(resolvingDevicesClient.list).toHaveBeenNthCalledWith(1);
     });
 
     it('should throw error', async () => {

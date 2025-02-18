@@ -1,7 +1,7 @@
 import { DevicesClient } from '../../clients/devices-client';
 
 export const resolvingDevicesClient: DevicesClient = {
-    list: () =>
+    list: jest.fn().mockImplementation(() =>
         Promise.resolve({
             devices: [
                 {
@@ -19,6 +19,7 @@ export const resolvingDevicesClient: DevicesClient = {
             ],
             count: 2,
         }),
+    ),
     create: jest.fn().mockImplementation((_) => Promise.resolve()),
     approve: jest.fn().mockImplementation((id, lastUpdate) => Promise.resolve({ id, lastUpdate })),
     delete: jest.fn().mockImplementation((_) => Promise.resolve()),
