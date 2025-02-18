@@ -1,5 +1,10 @@
 import { v4 } from 'uuid';
-import { T22CreateDeviceInput, T22CreateDeviceResponse, T22Device } from '@mancho-school-t22/graphql-types';
+import {
+    T22CreateDeviceInput,
+    T22CreateDeviceResponse,
+    T22Device,
+    T22LocationInput,
+} from '@mancho-school-t22/graphql-types';
 import { AppSyncIdentity } from 'aws-lambda';
 import { DevicesClient } from '../clients/devices-client';
 import { getUserID } from '../common/appsync-event-types';
@@ -13,6 +18,14 @@ export async function createDevice(
 
     const creatorID = getUserID(identity);
     const location = createDeviceInput.location;
+    const newDevice = buildDevice(createdDate, creatorID, location);
+
+    await devices.create(newDevice);
+
+    return { device: newDevice };
+}
+
+function buildDevice(createdDate: number, creatorID: string, location: T22LocationInput) {
     const newDevice: T22Device = {
         id: v4(),
         createdDate: createdDate,
@@ -21,8 +34,5 @@ export async function createDevice(
         approvals: 0,
         lastUpdate: createdDate,
     };
-
-    await devices.create(newDevice);
-
-    return { device: newDevice };
+    return newDevice;
 }
