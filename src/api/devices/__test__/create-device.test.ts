@@ -2,7 +2,7 @@ import { T22CreateDeviceResponse } from '@mancho-school-t22/graphql-types';
 import { rejectingDevicesClient, resolvingDevicesClient } from '../__mocks__/mock-devices-client';
 import { getUserID } from '../../common/appsync-event-types';
 import { createDevice } from '../create-device';
-import { resolvingEventsClient } from '../__mocks__/mock-events-client';
+import { rejectingEventsClient, resolvingEventsClient } from '../__mocks__/mock-events-client';
 import { testIdentity } from './testHelpers';
 
 jest.mock('uuid', () => ({
@@ -43,8 +43,9 @@ describe('create device tests', () => {
         };
 
         expect(returnedDevice).toEqual<T22CreateDeviceResponse>({ device: expectedDevice });
-        expect(resolvingDevicesClient.create).toHaveBeenCalledTimes(1);
-        expect(resolvingDevicesClient.create).toHaveBeenNthCalledWith(1, expectedDevice);
+
+        expect(resolvingEventsClient.createDeviceEvent).toHaveBeenCalledTimes(1);
+        expect(resolvingEventsClient.createDeviceEvent).toHaveBeenNthCalledWith(1, expectedDevice);
     });
 
     it('should throw error', async () => {
@@ -53,9 +54,9 @@ describe('create device tests', () => {
         };
 
         const createDeviceCall = async () =>
-            await createDevice(rejectingDevicesClient, resolvingEventsClient, deviceInput, testIdentity);
+            await createDevice(rejectingDevicesClient, rejectingEventsClient, deviceInput, testIdentity);
 
-        await expect(createDeviceCall).rejects.toThrow('Could not write in DB');
+        await expect(createDeviceCall).rejects.toThrow('Could not create CREATE DEVICE event');
     });
 });
 

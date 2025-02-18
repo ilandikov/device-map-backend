@@ -11,14 +11,14 @@ import { getUserID } from '../common/appsync-event-types';
 import { EventsClient } from '../clients/events-client';
 
 export async function createDevice(
-    devices: DevicesClient,
-    _eventsClient: EventsClient,
+    _devices: DevicesClient,
+    eventsClient: EventsClient,
     createDeviceInput: T22CreateDeviceInput,
     identity: AppSyncIdentity,
 ): Promise<T22CreateDeviceResponse> {
     const newDevice = buildDevice(v4(), Date.now(), getUserID(identity), createDeviceInput.location);
 
-    await devices.create(newDevice);
+    await eventsClient.createDeviceEvent(newDevice);
 
     return { device: newDevice };
 }
