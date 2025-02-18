@@ -25,10 +25,10 @@ export function buildDevice(id: string, creatorID: string, location: T22Location
     const createdDate = Date.now();
     return {
         id,
-        createdDate: createdDate,
         creatorID,
         location,
         approvals: 0,
+        createdDate: createdDate,
         lastUpdate: createdDate,
     };
 }
