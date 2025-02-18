@@ -27,11 +27,10 @@ export const devicesClient: DevicesClient = {
             .transactWrite({
                 TransactItems: [
                     {
-                        // TODO
-                        // add a condition here, if the event did already take place
                         Put: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
                             Item: createDeviceEventItem(device),
+                            ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
                         },
                     },
                     {
@@ -41,6 +40,7 @@ export const devicesClient: DevicesClient = {
                         Put: {
                             TableName: `${DEVICES_TABLE_NAME}`,
                             Item: device,
+                            ConditionExpression: 'attribute_not_exists(deviceID)',
                         },
                     },
                 ],
