@@ -1,30 +1,31 @@
 import { DevicesClient } from '../../clients/devices-client';
 
-export const resolvingClient: DevicesClient = {
-    list: () =>
+export const resolvingDevicesClient: DevicesClient = {
+    list: jest.fn().mockImplementation(() =>
         Promise.resolve({
             devices: [
                 {
                     id: 'i return two devices. first...',
-                    createdDate: '1736957513373',
+                    createdDate: 1736957513373,
                     creatorID: 'i created the first device',
                     location: { lat: 1, lon: 0 },
                 },
                 {
                     id: '...and second',
-                    createdDate: '1778413427458',
+                    createdDate: 1778413427458,
                     creatorID: 'i created the second device',
                     location: { lat: 4, lon: 5 },
                 },
             ],
             count: 2,
         }),
-    create: (_) => Promise.resolve(),
+    ),
+    create: jest.fn().mockImplementation((_) => Promise.resolve()),
     approve: jest.fn().mockImplementation((id, lastUpdate) => Promise.resolve({ id, lastUpdate })),
     delete: jest.fn().mockImplementation((_) => Promise.resolve()),
 };
 
-export const rejectingClient: DevicesClient = {
+export const rejectingDevicesClient: DevicesClient = {
     list: () => Promise.reject(new Error('Could not read DB')),
     create: () => Promise.reject(new Error('Could not write in DB')),
     approve: () => Promise.reject(new Error('Could not update devices table')),

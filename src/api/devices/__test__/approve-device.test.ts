@@ -1,4 +1,4 @@
-import { rejectingClient, resolvingClient } from '../__mocks__/mock-devices-client';
+import { rejectingDevicesClient, resolvingDevicesClient } from '../__mocks__/mock-devices-client';
 import { approveDevice } from '../approve-device';
 import { randomTimestamp, testIdentity } from './testHelpers';
 
@@ -23,14 +23,14 @@ describe('approveDevice tests', () => {
     };
 
     it('should report approved device id and time', async () => {
-        const result = await approveDevice(resolvingClient, approveDeviceInput, testIdentity);
+        const result = await approveDevice(resolvingDevicesClient, approveDeviceInput, testIdentity);
 
         expect(result).toEqual({ id: 'approve me', lastUpdate: timestampFromBackend });
-        expect(resolvingClient.approve).toHaveBeenCalledTimes(1);
+        expect(resolvingDevicesClient.approve).toHaveBeenCalledTimes(1);
     });
 
     it('should throw error when device table is not available', async () => {
-        const approveDeviceCall = approveDevice(rejectingClient, approveDeviceInput, testIdentity);
+        const approveDeviceCall = approveDevice(rejectingDevicesClient, approveDeviceInput, testIdentity);
 
         await expect(approveDeviceCall).rejects.toThrow(new Error('Could not update devices table'));
     });

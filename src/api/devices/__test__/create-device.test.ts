@@ -1,4 +1,5 @@
-import { rejectingClient, resolvingClient } from '../__mocks__/mock-devices-client';
+import { T22CreateDeviceResponse } from '@mancho-school-t22/graphql-types';
+import { rejectingDevicesClient, resolvingDevicesClient } from '../__mocks__/mock-devices-client';
 import { getUserID } from '../../common/appsync-event-types';
 import { createDevice } from '../create-device';
 import { testIdentity } from './testHelpers';
@@ -21,21 +22,23 @@ describe('create device tests', () => {
             location: { lat: 1.864, lon: 9.731 },
         };
 
-        const returnedDevice = await createDevice(resolvingClient, deviceInput, testIdentity);
+        const returnedDevice = await createDevice(resolvingDevicesClient, deviceInput, testIdentity);
 
-        expect(returnedDevice).toEqual({
-            device: {
-                id: 'mocked id from uuid.v4()',
-                location: {
-                    lat: 1.864,
-                    lon: 9.731,
-                },
-                createdDate: 1577836800000,
-                creatorID: 'd63b43e5-b1d7-4574-b612-bb692135b820',
-                lastUpdate: 1577836800000,
-                approvals: 0,
+        const expectedDevice = {
+            id: 'mocked id from uuid.v4()',
+            location: {
+                lat: 1.864,
+                lon: 9.731,
             },
-        });
+            createdDate: 1577836800000,
+            creatorID: 'd63b43e5-b1d7-4574-b612-bb692135b820',
+            lastUpdate: 1577836800000,
+            approvals: 0,
+        };
+
+        expect(returnedDevice).toEqual<T22CreateDeviceResponse>({ device: expectedDevice });
+        expect(resolvingDevicesClient.create).toHaveBeenCalledTimes(1);
+        expect(resolvingDevicesClient.create).toHaveBeenNthCalledWith(1, expectedDevice);
     });
 
     it('should throw error', async () => {
@@ -43,7 +46,7 @@ describe('create device tests', () => {
             location: { lat: 0, lon: 0 },
         };
 
-        const createDeviceCall = async () => await createDevice(rejectingClient, deviceInput, testIdentity);
+        const createDeviceCall = async () => await createDevice(rejectingDevicesClient, deviceInput, testIdentity);
 
         await expect(createDeviceCall).rejects.toThrow('Could not write in DB');
     });

@@ -1,4 +1,4 @@
-import { rejectingClient, resolvingClient } from '../__mocks__/mock-devices-client';
+import { rejectingDevicesClient, resolvingDevicesClient } from '../__mocks__/mock-devices-client';
 import { deleteDevice } from '../delete-device';
 import { testIdentity } from './testHelpers';
 
@@ -14,11 +14,11 @@ describe('deleteDevice tests', () => {
     it('should report the number of deleted devices', async () => {
         const deleteDeviceInput = { id: 'deleteMe' };
 
-        const deleteDeviceResult = await deleteDevice(resolvingClient, deleteDeviceInput, testIdentity);
+        const deleteDeviceResult = await deleteDevice(resolvingDevicesClient, deleteDeviceInput, testIdentity);
 
         expect(deleteDeviceResult).toEqual({ id: 'deleteMe' });
-        expect(resolvingClient.delete).toHaveBeenCalledTimes(1);
-        expect(resolvingClient.delete).toHaveBeenNthCalledWith(
+        expect(resolvingDevicesClient.delete).toHaveBeenCalledTimes(1);
+        expect(resolvingDevicesClient.delete).toHaveBeenNthCalledWith(
             1,
             'deleteMe',
             15318936795672,
@@ -29,7 +29,7 @@ describe('deleteDevice tests', () => {
     it('should throw error', async () => {
         const deleteDeviceInput = { id: 'iShouldBeRejected' };
 
-        await expect(deleteDevice(rejectingClient, deleteDeviceInput, testIdentity)).rejects.toThrow(
+        await expect(deleteDevice(rejectingDevicesClient, deleteDeviceInput, testIdentity)).rejects.toThrow(
             new Error('Could not delete from DB'),
         );
     });
