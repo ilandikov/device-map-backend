@@ -27,6 +27,8 @@ export const devicesClient: DevicesClient = {
             .transactWrite({
                 TransactItems: [
                     {
+                        // TODO
+                        // add a condition here, if the event did already take place
                         Put: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
                             Item: createDeviceEventItem(device),
