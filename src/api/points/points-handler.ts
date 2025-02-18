@@ -10,7 +10,7 @@ export const handler = chainHandlers(defaultHandler, buildPointsHandler(pointsCl
 
 type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
-export function buildPointsHandler(points: PointsClient, _devices: DevicesClient): SQSHandler {
+export function buildPointsHandler(points: PointsClient, devices: DevicesClient): SQSHandler {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
         for (const record of event.Records) {
@@ -29,7 +29,7 @@ export function buildPointsHandler(points: PointsClient, _devices: DevicesClient
                     case 'CREATE':
                         // TODO
                         // creation date may be removed from parameters, it is always Date.now()
-                        await _devices.create(buildDevice(deviceID, Date.now(), userID, deviceEvent.location));
+                        await devices.create(buildDevice(deviceID, Date.now(), userID, deviceEvent.location));
                         break;
                 }
             } catch (error) {
