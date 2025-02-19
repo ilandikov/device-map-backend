@@ -1,4 +1,4 @@
-import { PointsClient } from '../../clients/points-client';
+import { PointsClient } from '../points-client';
 
 export const resolvingPointsClient: PointsClient = { forDeviceApproval: jest.fn() };
 

@@ -1,5 +1,5 @@
 import { T22DeleteDeviceResponse } from '@mancho-school-t22/graphql-types';
-import { rejectingDevicesClient, resolvingDevicesClient } from '../__mocks__/mock-devices-client';
+import { rejectingDevicesClient, resolvingDevicesClient } from '../../clients/__mocks__/devices-client';
 import { deleteDevice } from '../delete-device';
 import { testIdentity } from './testHelpers';
 

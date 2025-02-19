@@ -1,5 +1,5 @@
 import { T22ApproveDeviceResponse } from '@mancho-school-t22/graphql-types';
-import { rejectingDevicesClient, resolvingDevicesClient } from '../__mocks__/mock-devices-client';
+import { rejectingDevicesClient, resolvingDevicesClient } from '../../clients/__mocks__/devices-client';
 import { approveDevice } from '../approve-device';
 import { randomTimestamp, testIdentity } from './testHelpers';
 
