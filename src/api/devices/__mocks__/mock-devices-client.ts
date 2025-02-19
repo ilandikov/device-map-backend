@@ -26,8 +26,8 @@ export const resolvingDevicesClient: DevicesClient = {
 };
 
 export const rejectingDevicesClient: DevicesClient = {
-    list: () => Promise.reject(new Error('Could not read DB')),
-    create: () => Promise.reject(new Error('Could not write in DB')),
-    approve: () => Promise.reject(new Error('Could not update devices table')),
-    delete: () => Promise.reject(new Error('Could not delete from DB')),
+    list: () => Promise.reject(new Error('Could not read devices from DB')),
+    create: () => Promise.reject(new Error('Could not create device in DB')),
+    approve: () => Promise.reject(new Error('Could not approve device in DB')),
+    delete: () => Promise.reject(new Error('Could not delete device in DB')),
 };

@@ -31,6 +31,6 @@ describe('list devices tests', () => {
     it('should throw error', async () => {
         const listDevicesCall = async () => await listDevices(rejectingDevicesClient);
 
-        await expect(listDevicesCall).rejects.toThrow('Could not read DB');
+        await expect(listDevicesCall).rejects.toThrow('Could not read devices from DB');
     });
 });
