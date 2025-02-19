@@ -30,7 +30,7 @@ describe('deleteDevice tests', () => {
         const deleteDeviceInput = { id: 'iShouldBeRejected' };
 
         await expect(deleteDevice(rejectingDevicesClient, deleteDeviceInput, testIdentity)).rejects.toThrow(
-            new Error('Could not delete from DB'),
+            new Error('Could not delete device in DB'),
         );
     });
 });

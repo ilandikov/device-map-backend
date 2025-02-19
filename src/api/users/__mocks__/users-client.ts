@@ -5,5 +5,5 @@ export const resolvingUsersClient: UsersClient = {
 };
 
 export const rejectingUsersClient: UsersClient = {
-    getUser: () => Promise.reject(new Error('Could not get user')),
+    getUser: () => Promise.reject(new Error('Could not get user from DB')),
 };
