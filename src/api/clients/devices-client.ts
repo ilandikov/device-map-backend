@@ -11,7 +11,7 @@ export interface DevicesClient {
     create: (device: T22Device) => Promise<void>;
     approve: (id: string, lastUpdate: number, approverID: string) => Promise<T22ApproveDeviceResponse>;
     delete: (id: string, date: number, userID: string) => Promise<void>;
-    get: () => Promise<T22Device>;
+    get: (id: string) => Promise<T22Device>;
 }
 
 export const devicesClient: DevicesClient = {

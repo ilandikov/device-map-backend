@@ -15,6 +15,7 @@ describe('get device tests', () => {
             },
         });
         expect(resolvingDevicesClient.get).toHaveBeenCalledTimes(1);
+        expect(resolvingDevicesClient.get).toHaveBeenNthCalledWith(1, 'from-get-device');
     });
 
     it('should throw error when device table is not available', async () => {
