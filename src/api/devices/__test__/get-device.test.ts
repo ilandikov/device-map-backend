@@ -3,7 +3,7 @@ import { rejectingDevicesClient, resolvingDevicesClient } from '../../clients/__
 import { getDevice } from '../get-device';
 
 describe('get device tests', () => {
-    it.failing('should return a device', async () => {
+    it('should return a device', async () => {
         const result = await getDevice(resolvingDevicesClient, { id: 'from-get-device' });
 
         expect(result).toEqual<T22GetDeviceResponse>({

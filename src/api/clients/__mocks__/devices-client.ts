@@ -24,13 +24,14 @@ export const resolvingDevicesClient: DevicesClient = {
     create: jest.fn().mockImplementation((_) => Promise.resolve()),
     approve: jest.fn().mockImplementation((id, lastUpdate) => Promise.resolve({ id, lastUpdate })),
     delete: jest.fn().mockImplementation((_) => Promise.resolve()),
-    get: () =>
+    get: jest.fn().mockImplementation(() =>
         Promise.resolve({
             id: 'from-get-device',
             createdDate: 1736957513373,
             creatorID: 'user-for-get-device',
             location: { lat: 7, lon: 4 },
         }),
+    ),
 };
 
 export const rejectingDevicesClient: DevicesClient = {
