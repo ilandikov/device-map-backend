@@ -108,7 +108,11 @@ export const devicesClient: DevicesClient = {
             })
             .promise()
             .then(),
-    get: () => Promise.resolve({} as T22Device),
+    get: (id) =>
+        new DocumentClient()
+            .get({ TableName: `${DEVICES_TABLE_NAME}`, Key: { id } })
+            .promise()
+            .then((output) => output.Item as T22Device),
 };
 
 function deviceEventKey(deviceID: string, userID: string, event: string) {
