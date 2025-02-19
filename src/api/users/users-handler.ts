@@ -1,8 +1,8 @@
 import { T22GetUserResponse } from '@mancho-school-t22/graphql-types';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { Resolver, ResolverMap, buildHandler } from '../common/build-handler';
+import { usersClient } from '../clients/users-client';
 import { getUser } from './get-user';
-import { usersClient } from './users-client';
 
 export interface UserResolvers extends ResolverMap {
     T22GetUser: Resolver<void, T22GetUserResponse>;
