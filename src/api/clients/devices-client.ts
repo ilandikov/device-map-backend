@@ -11,6 +11,7 @@ export interface DevicesClient {
     create: (device: T22Device) => Promise<void>;
     approve: (id: string, lastUpdate: number, approverID: string) => Promise<T22ApproveDeviceResponse>;
     delete: (id: string, date: number, userID: string) => Promise<void>;
+    get: (id: string) => Promise<T22Device>;
 }
 
 export const devicesClient: DevicesClient = {
@@ -107,6 +108,11 @@ export const devicesClient: DevicesClient = {
             })
             .promise()
             .then(),
+    get: (id) =>
+        new DocumentClient()
+            .get({ TableName: `${DEVICES_TABLE_NAME}`, Key: { id } })
+            .promise()
+            .then((output) => output.Item as T22Device),
 };
 
 function deviceEventKey(deviceID: string, userID: string, event: string) {
