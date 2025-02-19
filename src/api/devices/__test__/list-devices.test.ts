@@ -1,5 +1,5 @@
 import { T22ListDevicesResponse } from '@mancho-school-t22/graphql-types';
-import { rejectingDevicesClient, resolvingDevicesClient } from '../__mocks__/mock-devices-client';
+import { rejectingDevicesClient, resolvingDevicesClient } from '../../clients/__mocks__/mock-devices-client';
 import { listDevices } from '../list-devices';
 
 describe('list devices tests', () => {

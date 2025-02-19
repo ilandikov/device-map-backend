@@ -1,6 +1,6 @@
 import { buildPointsHandler } from '../points-handler';
 import { rejectingPointsClient, resolvingPointsClient } from '../../clients/__mocks__/points-client';
-import { resolvingDevicesClient } from '../../devices/__mocks__/mock-devices-client';
+import { resolvingDevicesClient } from '../../clients/__mocks__/mock-devices-client';
 import {
     approveAndDeleteDevice,
     approveDevice,

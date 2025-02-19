@@ -1,4 +1,4 @@
-import { DevicesClient } from '../../clients/devices-client';
+import { DevicesClient } from '../devices-client';
 
 export const resolvingDevicesClient: DevicesClient = {
     list: jest.fn().mockImplementation(() =>

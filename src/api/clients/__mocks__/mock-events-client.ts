@@ -1,4 +1,4 @@
-import { EventsClient } from '../../clients/events-client';
+import { EventsClient } from '../events-client';
 
 export const resolvingEventsClient: EventsClient = {
     createDevice: jest.fn().mockImplementation(() => Promise.resolve()),
