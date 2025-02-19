@@ -8,7 +8,7 @@ describe('get device tests', () => {
 
         expect(result).toEqual<T22GetDeviceResponse>({
             device: {
-                id: 'from-get-device',
+                id: 'id-from-get-device',
                 createdDate: 1736957513373,
                 creatorID: 'user-for-get-device',
                 location: { lat: 7, lon: 4 },
