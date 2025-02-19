@@ -1,3 +1,4 @@
+import { T22ApproveDeviceResponse } from '@mancho-school-t22/graphql-types';
 import { rejectingDevicesClient, resolvingDevicesClient } from '../__mocks__/mock-devices-client';
 import { approveDevice } from '../approve-device';
 import { randomTimestamp, testIdentity } from './testHelpers';
@@ -25,7 +26,7 @@ describe('approveDevice tests', () => {
     it('should report approved device id and time', async () => {
         const result = await approveDevice(resolvingDevicesClient, approveDeviceInput, testIdentity);
 
-        expect(result).toEqual({ id: 'approve me', lastUpdate: timestampFromBackend });
+        expect(result).toEqual<T22ApproveDeviceResponse>({ id: 'approve me', lastUpdate: timestampFromBackend });
         expect(resolvingDevicesClient.approve).toHaveBeenCalledTimes(1);
     });
 
