@@ -12,9 +12,9 @@ describe('getUser tests', () => {
         });
     });
 
-    it('should throw an error', () => {
+    it('should throw an error', async () => {
         const call = async () => await getUser(rejectingUsersClient, testIdentity);
 
-        expect(call).rejects.toThrow('Could not get user');
+        await expect(call).rejects.toThrow(new Error('Could not get user from DB'));
     });
 });
