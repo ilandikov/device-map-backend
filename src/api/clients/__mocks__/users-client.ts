@@ -1,4 +1,4 @@
-import { UsersClient } from '../../clients/users-client';
+import { UsersClient } from '../users-client';
 
 export const resolvingUsersClient: UsersClient = {
     getUser: (id) => Promise.resolve({ id, points: 100500 }),
