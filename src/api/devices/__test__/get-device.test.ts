@@ -4,7 +4,7 @@ import { getDevice } from '../get-device';
 
 describe('get device tests', () => {
     it('should return a device', async () => {
-        const result = await getDevice(resolvingDevicesClient, { id: 'from-get-device' });
+        const result = await getDevice(resolvingDevicesClient, { id: 'id-from-get-device' });
 
         expect(result).toEqual<T22GetDeviceResponse>({
             device: {
@@ -15,7 +15,7 @@ describe('get device tests', () => {
             },
         });
         expect(resolvingDevicesClient.get).toHaveBeenCalledTimes(1);
-        expect(resolvingDevicesClient.get).toHaveBeenNthCalledWith(1, 'from-get-device');
+        expect(resolvingDevicesClient.get).toHaveBeenNthCalledWith(1, 'id-from-get-device');
     });
 
     it('should throw error when device table is not available', async () => {
