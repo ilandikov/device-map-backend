@@ -14,12 +14,12 @@ describe('get device tests', () => {
                 location: { lat: 7, lon: 4 },
             },
         });
-        expect(resolvingDevicesClient.approve).toHaveBeenCalledTimes(1);
+        expect(resolvingDevicesClient.get).toHaveBeenCalledTimes(1);
     });
 
-    it.failing('should throw error when device table is not available', async () => {
+    it('should throw error when device table is not available', async () => {
         const approveDeviceCall = getDevice(rejectingDevicesClient, { id: 'from-get-device' });
 
-        await expect(approveDeviceCall).rejects.toThrow(new Error('Could not approve device in DB'));
+        await expect(approveDeviceCall).rejects.toThrow(new Error('Could not get device from DB'));
     });
 });

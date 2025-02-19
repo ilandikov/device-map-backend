@@ -24,6 +24,13 @@ export const resolvingDevicesClient: DevicesClient = {
     create: jest.fn().mockImplementation((_) => Promise.resolve()),
     approve: jest.fn().mockImplementation((id, lastUpdate) => Promise.resolve({ id, lastUpdate })),
     delete: jest.fn().mockImplementation((_) => Promise.resolve()),
+    get: () =>
+        Promise.resolve({
+            id: 'from-get-device',
+            createdDate: 1736957513373,
+            creatorID: 'user-for-get-device',
+            location: { lat: 7, lon: 4 },
+        }),
 };
 
 export const rejectingDevicesClient: DevicesClient = {
@@ -31,4 +38,5 @@ export const rejectingDevicesClient: DevicesClient = {
     create: () => Promise.reject(new Error('Could not create device in DB')),
     approve: () => Promise.reject(new Error('Could not approve device in DB')),
     delete: () => Promise.reject(new Error('Could not delete device in DB')),
+    get: () => Promise.reject(new Error('Could not get device from DB')),
 };
