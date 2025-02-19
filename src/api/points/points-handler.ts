@@ -4,7 +4,7 @@ import { DynamoDB } from 'aws-sdk';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { DevicesClient, devicesClient } from '../clients/devices-client';
 import { buildDevice } from '../devices/create-device';
-import { PointsClient, pointsClient } from './points-client';
+import { PointsClient, pointsClient } from '../clients/points-client';
 
 export const handler = chainHandlers(defaultHandler, buildPointsHandler(pointsClient, devicesClient));
 
