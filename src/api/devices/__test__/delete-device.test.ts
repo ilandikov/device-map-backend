@@ -1,3 +1,4 @@
+import { T22DeleteDeviceResponse } from '@mancho-school-t22/graphql-types';
 import { rejectingDevicesClient, resolvingDevicesClient } from '../__mocks__/mock-devices-client';
 import { deleteDevice } from '../delete-device';
 import { testIdentity } from './testHelpers';
@@ -16,7 +17,7 @@ describe('deleteDevice tests', () => {
 
         const deleteDeviceResult = await deleteDevice(resolvingDevicesClient, deleteDeviceInput, testIdentity);
 
-        expect(deleteDeviceResult).toEqual({ id: 'deleteMe' });
+        expect(deleteDeviceResult).toEqual<T22DeleteDeviceResponse>({ id: 'deleteMe' });
         expect(resolvingDevicesClient.delete).toHaveBeenCalledTimes(1);
         expect(resolvingDevicesClient.delete).toHaveBeenNthCalledWith(
             1,
