@@ -1,5 +1,6 @@
 import { DevicesClient } from '../devices-client';
 
+// TODO add types to these mocks and others too
 export const resolvingDevicesClient: DevicesClient = {
     list: jest.fn().mockImplementation(() =>
         Promise.resolve({
