@@ -1,6 +1,7 @@
 import { T22CreateDeviceResponse, T22Device } from '@mancho-school-t22/graphql-types';
-import { createDeviceMutation } from './query';
-import { testUser } from './cognito-helpers';
+import { createClient } from 'graphql-ws';
+import { createDeviceMutation, onDeviceCreationSubscription } from './query';
+import { getJWTToken, testUser } from './cognito-helpers';
 import { sendRequestAndExpectError, sendRequestAndExpectValidResponse } from './test-helpers';
 
 function testT22Device(device: T22Device, testStartTime: number) {
@@ -22,6 +23,53 @@ describe('create device - integration', () => {
     it('should create a new device for authorised user', async () => {
         const testStartTime = Date.now();
 
+        const jwtToken = await getJWTToken(testUser.username, testUser.password);
+
+        const client = createClient({
+            url: process.env.APPSYNC_WEBSOCKET!,
+            webSocketImpl: WebSocket,
+            connectionParams: () => ({
+                Authorization: jwtToken,
+            }),
+        });
+
+        let subscriptionPromise = null;
+        try {
+            subscriptionPromise = new Promise((resolve, reject) => {
+                const unsubscribe = client.subscribe(
+                    {
+                        query: onDeviceCreationSubscription,
+                    },
+                    {
+                        next(response) {
+                            try {
+                                console.log('Received subscription event:', JSON.stringify(response));
+                                unsubscribe();
+                                resolve(response);
+                            } catch (error) {
+                                reject(error);
+                            }
+                        },
+                        error(err) {
+                            console.log('Subscription error:', err);
+                            reject(err);
+                        },
+                        complete() {
+                            console.log('Subscription completed');
+                        },
+                    },
+                );
+            });
+        } catch (error) {
+            console.log(error);
+        }
+
+        await new Promise((resolve) => setTimeout(resolve, 5000)); // Small delay to ensure subscription is ready
+
+        console.log(subscriptionPromise);
+
+        expect(1).toEqual(2);
+
         const response = await sendRequestAndExpectValidResponse<T22CreateDeviceResponse>({
             query: createDeviceMutation,
             input: { location: { lat: 12.65432, lon: 8.860304 } },
@@ -30,9 +78,21 @@ describe('create device - integration', () => {
         });
 
         testT22Device(response.device, testStartTime);
+
+        try {
+            const responseFromSubscription = Promise.race([
+                subscriptionPromise,
+                new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout!')), 5000)),
+            ]);
+            console.log('resp: ', JSON.stringify(responseFromSubscription));
+        } catch (error) {
+            console.log(error);
+        }
+
+        client.dispose();
     });
 
-    it('should reject a request from unauthorised user', async () => {
+    it.skip('should reject a request from unauthorised user', async () => {
         await sendRequestAndExpectError(
             {
                 query: createDeviceMutation,

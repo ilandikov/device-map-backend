@@ -44,7 +44,7 @@ async function emailPasswordSignIn(username: string, password: string): Promise<
     });
 }
 
-async function getJWTToken(username: string, password: string) {
+export async function getJWTToken(username: string, password: string) {
     const session = await emailPasswordSignIn(username, password);
     return session.getIdToken().getJwtToken();
 }

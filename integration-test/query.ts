@@ -64,6 +64,13 @@ export const getAddressQuery = `query ($input: T22GetAddressInput!) {
     }
 }`;
 
+export const onDeviceCreationSubscription = `subscription ($id: ID!) {
+  T22OnDeviceCreation(id: $id) {
+    ${T22DeviceFields}
+  }
+}
+`;
+
 export const introspectOperations = `{
     __schema {
         queryType {
