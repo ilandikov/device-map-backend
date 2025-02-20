@@ -44,9 +44,13 @@ async function emailPasswordSignIn(username: string, password: string): Promise<
     });
 }
 
-async function getCognitoIdentityCredentials(username: string, password: string): Promise<CognitoIdentityCredentials> {
+async function getJWTToken(username: string, password: string) {
     const session = await emailPasswordSignIn(username, password);
-    const jwtToken = session.getIdToken().getJwtToken();
+    return session.getIdToken().getJwtToken();
+}
+
+async function getCognitoIdentityCredentials(username: string, password: string): Promise<CognitoIdentityCredentials> {
+    const jwtToken = await getJWTToken(username, password);
 
     const cognitoIdentityCredentials = new CognitoIdentityCredentials({
         IdentityPoolId: process.env.COGNITO_IDENTITY_POOL_ID!,
