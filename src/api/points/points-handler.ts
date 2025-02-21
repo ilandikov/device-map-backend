@@ -85,5 +85,6 @@ mutation T22DeviceCreated($input: T22DeviceCreatedInput!) {
         }),
     });
 
-    await fetch(appSyncEndpoint, httpRequest);
+    const response = await fetch(appSyncEndpoint, httpRequest);
+    console.log(response);
 }
