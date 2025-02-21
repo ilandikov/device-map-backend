@@ -1,7 +1,8 @@
-import { T22CreateDeviceResponse, T22Device } from '@mancho-school-t22/graphql-types';
-import { createDeviceMutation } from './query';
+import { T22CreateDeviceResponse, T22Device, T22GetDeviceResponse } from '@mancho-school-t22/graphql-types';
+import { createDeviceMutation, getDeviceQuery } from './query';
 import { testUser } from './cognito-helpers';
 import { sendRequestAndExpectError, sendRequestAndExpectValidResponse } from './test-helpers';
+import { waitSeconds } from './approve-device.test';
 
 function testT22Device(device: T22Device, testStartTime: number) {
     expect(device.createdDate).toBeGreaterThan(testStartTime);
@@ -22,14 +23,27 @@ describe('create device - integration', () => {
     it('should create a new device for authorised user', async () => {
         const testStartTime = Date.now();
 
-        const response = await sendRequestAndExpectValidResponse<T22CreateDeviceResponse>({
+        const createDeviceResponse = await sendRequestAndExpectValidResponse<T22CreateDeviceResponse>({
             query: createDeviceMutation,
             input: { location: { lat: 12.65432, lon: 8.860304 } },
             resolver: 'T22CreateDevice',
             user: testUser,
         });
 
-        testT22Device(response.device, testStartTime);
+        testT22Device(createDeviceResponse.device, testStartTime);
+
+        await waitSeconds(5);
+
+        const getDeviceResponse = await sendRequestAndExpectValidResponse<T22GetDeviceResponse>({
+            query: getDeviceQuery,
+            input: { id: createDeviceResponse.device.id },
+            resolver: 'T22GetDevice',
+            user: testUser,
+        });
+
+        testT22Device(getDeviceResponse.device, createDeviceResponse.device.createdDate);
+
+        expect(getDeviceResponse.device.createdDate).toBeGreaterThan(getDeviceResponse.device.createdDate);
     });
 
     it('should reject a request from unauthorised user', async () => {

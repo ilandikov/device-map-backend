@@ -19,7 +19,7 @@ async function getUserPoints(user: User) {
     return points;
 }
 
-async function waitSeconds(seconds: number) {
+export async function waitSeconds(seconds: number) {
     await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
 }
 
