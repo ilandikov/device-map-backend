@@ -1,10 +1,16 @@
 import { T22ApproveDeviceInput, T22ApproveDeviceResponse } from '@mancho-school-t22/graphql-types';
-import { DBClient } from '../clients/dynamo-db';
+import { AppSyncIdentity } from 'aws-lambda';
+import { DevicesClient } from '../clients/devices-client';
+import { getUserID } from '../common/appsync-event-types';
 
-export default async function approveDevice(
-    dbClient: DBClient,
+export async function approveDevice(
+    devices: DevicesClient,
     approveDeviceInput: T22ApproveDeviceInput,
+    identity: AppSyncIdentity,
 ): Promise<T22ApproveDeviceResponse> {
     const lastUpdate = Date.now();
-    return await dbClient.approveDevice(approveDeviceInput.id, lastUpdate);
+    const approverID = getUserID(identity);
+    const deviceID = approveDeviceInput.id;
+
+    return await devices.approve(deviceID, lastUpdate, approverID);
 }

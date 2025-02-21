@@ -1,11 +1,14 @@
 import { T22DeleteDeviceInput, T22DeleteDeviceResponse } from '@mancho-school-t22/graphql-types';
-import { DBClient } from '../clients/dynamo-db';
+import { AppSyncIdentity } from 'aws-lambda';
+import { DevicesClient } from '../clients/devices-client';
+import { getUserID } from '../common/appsync-event-types';
 
-export default async function deleteDevice(
-    dbClient: DBClient,
+export async function deleteDevice(
+    devices: DevicesClient,
     deleteDeviceInput: T22DeleteDeviceInput,
+    identity: AppSyncIdentity,
 ): Promise<T22DeleteDeviceResponse> {
-    await dbClient.deleteDevice(deleteDeviceInput.id);
+    await devices.delete(deleteDeviceInput.id, Date.now(), getUserID(identity));
 
     return { id: deleteDeviceInput.id };
 }

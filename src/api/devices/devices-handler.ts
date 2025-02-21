@@ -1,25 +1,40 @@
 /* Local dependencies */
-import { AppSyncEvent } from '../common/appsync-event-types';
+import {
+    T22ApproveDeviceInput,
+    T22ApproveDeviceResponse,
+    T22CreateDeviceInput,
+    T22CreateDeviceResponse,
+    T22DeleteDeviceInput,
+    T22DeleteDeviceResponse,
+    T22GetDeviceInput,
+    T22GetDeviceResponse,
+    T22ListDevicesResponse,
+} from '@mancho-school-t22/graphql-types';
 import { chainHandlers, defaultHandler } from '../middlewares';
-import { dynamoDb } from '../clients/dynamo-db';
-import createDevice from './create-device';
-import deleteDevice from './delete-device';
-import listDevices from './list-devices';
-import approveDevice from './approve-device';
+import { Resolver, ResolverMap, buildHandler } from '../common/build-handler';
+import { devicesClient } from '../clients/devices-client';
+import { eventsClient } from '../clients/events-client';
+import { createDevice } from './create-device';
+import { listDevices } from './list-devices';
+import { deleteDevice } from './delete-device';
+import { approveDevice } from './approve-device';
+import { getDevice } from './get-device';
 
-export const handler = chainHandlers(defaultHandler, async (event: AppSyncEvent) => {
-    const { info, arguments: args } = event;
+interface DeviceResolvers extends ResolverMap {
+    T22ListDevices: Resolver<void, T22ListDevicesResponse>;
+    T22GetDevice: Resolver<T22GetDeviceInput, T22GetDeviceResponse>;
+    T22CreateDevice: Resolver<T22CreateDeviceInput, T22CreateDeviceResponse>;
+    T22DeleteDevice: Resolver<T22DeleteDeviceInput, T22DeleteDeviceResponse>;
+    T22ApproveDevice: Resolver<T22ApproveDeviceInput, T22ApproveDeviceResponse>;
+}
 
-    switch (info.fieldName) {
-        case 'T22CreateDevice':
-            return await createDevice(dynamoDb, args.input, event.identity);
-        case 'T22ApproveDevice':
-            return await approveDevice(dynamoDb, args.input);
-        case 'T22DeleteDevice':
-            return await deleteDevice(dynamoDb, args.input);
-        case 'T22ListDevices':
-            return await listDevices(dynamoDb);
-        default:
-            throw new Error('Unsupported action.');
-    }
-});
+export const handler = chainHandlers(
+    defaultHandler,
+    buildHandler<DeviceResolvers>({
+        T22ListDevices: async () => await listDevices(devicesClient),
+        T22GetDevice: async (input) => await getDevice(devicesClient, input),
+        T22CreateDevice: async (input, identity) => await createDevice(eventsClient, input, identity),
+        T22DeleteDevice: async (input, identity) => await deleteDevice(devicesClient, input, identity),
+        T22ApproveDevice: async (input, identity) => await approveDevice(devicesClient, input, identity),
+    }),
+);

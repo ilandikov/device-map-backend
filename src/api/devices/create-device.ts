@@ -1,45 +1,34 @@
 import { v4 } from 'uuid';
-import { T22CreateDeviceInput, T22CreateDeviceResponse, T22Device } from '@mancho-school-t22/graphql-types';
+import {
+    T22CreateDeviceInput,
+    T22CreateDeviceResponse,
+    T22Device,
+    T22LocationInput,
+} from '@mancho-school-t22/graphql-types';
 import { AppSyncIdentity } from 'aws-lambda';
-import { DBClient } from '../clients/dynamo-db';
+import { getUserID } from '../common/appsync-event-types';
+import { EventsClient } from '../clients/events-client';
 
-export default async function createDevice(
-    dbClient: DBClient,
+export async function createDevice(
+    events: EventsClient,
     createDeviceInput: T22CreateDeviceInput,
     identity: AppSyncIdentity,
 ): Promise<T22CreateDeviceResponse> {
-    const newDevice: T22Device = {
-        id: v4(),
-        createdDate: Date.now(),
-        creatorID: getCreatorID(identity),
-        ...createDeviceInput,
-    };
+    const newDevice = buildDevice(v4(), getUserID(identity), createDeviceInput.location);
 
-    await dbClient.createDevice(newDevice);
+    await events.createDevice(newDevice);
 
     return { device: newDevice };
 }
 
-export function getCreatorID(identity?: AppSyncIdentity): string {
-    if (!identity) {
-        throw new Error('Error! Identity object is missing');
-    }
-
-    if (!('cognitoIdentityAuthProvider' in identity)) {
-        throw new Error('Error! cognitoIdentityAuthProvider field is missing the sub field!');
-    }
-
-    return getUserIdFromCognitoIdentityAuthProvider(identity.cognitoIdentityAuthProvider);
-}
-
-function getUserIdFromCognitoIdentityAuthProvider(_cognitoIdentityAuthProvider: string) {
-    const hexChar = '[a-fA-F\\d]';
-    const uuidRegex = new RegExp(`${hexChar}{8}-${hexChar}{4}-${hexChar}{4}-${hexChar}{4}-${hexChar}{12}`);
-    const match = _cognitoIdentityAuthProvider.match(uuidRegex);
-
-    if (!match) {
-        throw new Error('Error! UUID not found in cognitoIdentityAuthProvider field!');
-    }
-
-    return match[0];
+export function buildDevice(id: string, creatorID: string, location: T22LocationInput): T22Device {
+    const createdDate = Date.now();
+    return {
+        id,
+        creatorID,
+        location,
+        approvals: 0,
+        createdDate: createdDate,
+        lastUpdate: createdDate,
+    };
 }

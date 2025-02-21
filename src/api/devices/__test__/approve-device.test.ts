@@ -1,36 +1,38 @@
-import { rejectingClient, resolvingClient } from '../__mocks__/dynamo-db';
-import approveDevice from '../approve-device';
-import { randomTimestamp } from './testHelpers';
+import { T22ApproveDeviceResponse } from '@mancho-school-t22/graphql-types';
+import { rejectingDevicesClient, resolvingDevicesClient } from '../../clients/__mocks__/devices-client';
+import { approveDevice } from '../approve-device';
+import { randomTimestamp, testIdentity } from './testHelpers';
 
 const timestampFromBackend = randomTimestamp();
 
-beforeEach(() => {
+beforeAll(() => {
     jest.useFakeTimers();
     jest.setSystemTime(new Date(timestampFromBackend));
 });
 
-afterEach(() => {
+afterAll(() => {
     jest.useRealTimers();
 });
 
+beforeEach(() => {
+    jest.clearAllMocks();
+});
+
 describe('approveDevice tests', () => {
+    const approveDeviceInput = {
+        id: 'approve me',
+    };
+
     it('should report approved device id and time', async () => {
-        const approveDeviceInput = {
-            id: 'approve me',
-        };
+        const result = await approveDevice(resolvingDevicesClient, approveDeviceInput, testIdentity);
 
-        const result = await approveDevice(resolvingClient, approveDeviceInput);
-
-        expect(result).toEqual({ id: 'approve me', lastUpdate: timestampFromBackend });
+        expect(result).toEqual<T22ApproveDeviceResponse>({ id: 'approve me', lastUpdate: timestampFromBackend });
+        expect(resolvingDevicesClient.approve).toHaveBeenCalledTimes(1);
     });
 
-    it('should throw error', async () => {
-        const approveDeviceInput = {
-            id: 'iShouldBeRejected',
-        };
+    it('should throw error when device table is not available', async () => {
+        const approveDeviceCall = approveDevice(rejectingDevicesClient, approveDeviceInput, testIdentity);
 
-        await expect(approveDevice(rejectingClient, approveDeviceInput)).rejects.toThrow(
-            new Error('Could not update in DB'),
-        );
+        await expect(approveDeviceCall).rejects.toThrow(new Error('Could not approve device in DB'));
     });
 });
