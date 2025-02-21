@@ -1,7 +1,7 @@
 import { EventsClient } from '../events-client';
 
 export const resolvingEventsClient: jest.Mocked<EventsClient> = {
-    createDevice: jest.fn().mockImplementation(() => Promise.resolve()),
+    createDevice: jest.fn((_) => Promise.resolve()),
 };
 
 export const rejectingEventsClient: jest.Mocked<EventsClient> = {
