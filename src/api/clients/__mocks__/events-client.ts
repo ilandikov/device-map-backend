@@ -4,6 +4,6 @@ export const resolvingEventsClient: jest.Mocked<EventsClient> = {
     createDevice: jest.fn((_) => Promise.resolve()),
 };
 
-export const rejectingEventsClient: jest.Mocked<EventsClient> = {
-    createDevice: jest.fn((_) => Promise.reject(new Error('Could not create CREATE DEVICE event'))),
+export const rejectingEventsClient: EventsClient = {
+    createDevice: () => Promise.reject(new Error('Could not create CREATE DEVICE event')),
 };

@@ -30,10 +30,10 @@ export const resolvingDevicesClient: jest.Mocked<DevicesClient> = {
     ),
 };
 
-export const rejectingDevicesClient: jest.Mocked<DevicesClient> = {
-    list: jest.fn(() => Promise.reject(new Error('Could not read devices from DB'))),
-    create: jest.fn((_) => Promise.reject(new Error('Could not create device in DB'))),
-    approve: jest.fn((_, __, ___) => Promise.reject(new Error('Could not approve device in DB'))),
-    delete: jest.fn((_, __, ___) => Promise.reject(new Error('Could not delete device in DB'))),
-    get: jest.fn((_) => Promise.reject(new Error('Could not get device from DB'))),
+export const rejectingDevicesClient: DevicesClient = {
+    list: () => Promise.reject(new Error('Could not read devices from DB')),
+    create: () => Promise.reject(new Error('Could not create device in DB')),
+    approve: () => Promise.reject(new Error('Could not approve device in DB')),
+    delete: () => Promise.reject(new Error('Could not delete device in DB')),
+    get: () => Promise.reject(new Error('Could not get device from DB')),
 };
