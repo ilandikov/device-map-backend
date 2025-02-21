@@ -3,23 +3,20 @@ import { DevicesClient } from '../devices-client';
 // TODO add types to these mocks and others too
 export const resolvingDevicesClient: DevicesClient = {
     list: jest.fn().mockImplementation(() =>
-        Promise.resolve({
-            devices: [
-                {
-                    id: 'i return two devices. first...',
-                    createdDate: 1736957513373,
-                    creatorID: 'i created the first device',
-                    location: { lat: 1, lon: 0 },
-                },
-                {
-                    id: '...and second',
-                    createdDate: 1778413427458,
-                    creatorID: 'i created the second device',
-                    location: { lat: 4, lon: 5 },
-                },
-            ],
-            count: 2,
-        }),
+        Promise.resolve([
+            {
+                id: 'i return two devices. first...',
+                createdDate: 1736957513373,
+                creatorID: 'i created the first device',
+                location: { lat: 1, lon: 0 },
+            },
+            {
+                id: '...and second',
+                createdDate: 1778413427458,
+                creatorID: 'i created the second device',
+                location: { lat: 4, lon: 5 },
+            },
+        ]),
     ),
     create: jest.fn().mockImplementation((_) => Promise.resolve()),
     approve: jest.fn().mockImplementation((id, lastUpdate) => Promise.resolve({ id, lastUpdate })),
