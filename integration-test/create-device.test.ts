@@ -1,8 +1,7 @@
 import { T22CreateDeviceResponse, T22Device, T22GetDeviceResponse } from '@mancho-school-t22/graphql-types';
 import { createDeviceMutation, getDeviceQuery } from './query';
 import { testUser } from './cognito-helpers';
-import { sendRequestAndExpectError, sendRequestAndExpectValidResponse } from './test-helpers';
-import { waitSeconds } from './approve-device.test';
+import { sendRequestAndExpectError, sendRequestAndExpectValidResponse, waitSeconds } from './test-helpers';
 
 function testT22Device(device: T22Device, testStartTime: number) {
     expect(device.createdDate).toBeGreaterThan(testStartTime);
