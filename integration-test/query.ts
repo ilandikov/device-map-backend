@@ -40,6 +40,14 @@ export const listDevicesQuery = `query {
     }
 }`;
 
+export const getDeviceQuery = `query ($input: T22GetDeviceInput!) {
+    T22GetDevice(input: $input) {
+        device {
+            ${T22DeviceFields}
+        }
+    }
+}`;
+
 export const getUserQuery = `query {
     T22GetUser {
         id

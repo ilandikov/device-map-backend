@@ -6,7 +6,7 @@ import {
 } from '@mancho-school-t22/graphql-types';
 import { approveDeviceMutation, createDeviceMutation, deleteDeviceMutation, getUserQuery } from './query';
 import { User, anotherTestUser, testUser } from './cognito-helpers';
-import { sendRequestAndExpectError, sendRequestAndExpectValidResponse } from './test-helpers';
+import { sendRequestAndExpectError, sendRequestAndExpectValidResponse, waitSeconds } from './test-helpers';
 
 async function getUserPoints(user: User) {
     const { points } = await sendRequestAndExpectValidResponse<T22GetUserResponse>({
@@ -17,10 +17,6 @@ async function getUserPoints(user: User) {
     });
 
     return points;
-}
-
-async function waitSeconds(seconds: number) {
-    await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
 }
 
 describe('approve device - integration', () => {

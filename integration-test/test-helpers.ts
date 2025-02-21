@@ -35,3 +35,7 @@ export async function sendRequestAndExpectError(request: AppSyncRequest, error: 
     console.log(JSON.stringify(response));
     expect(response).toEqual('expected request to fail, but it was processed well with the following answer');
 }
+
+export async function waitSeconds(seconds: number) {
+    await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+}
