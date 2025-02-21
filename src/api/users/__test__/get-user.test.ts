@@ -11,6 +11,9 @@ describe('getUser tests', () => {
             id: 'd63b43e5-b1d7-4574-b612-bb692135b820',
             points: 100500,
         });
+
+        expect(resolvingUsersClient.getUser).toHaveBeenCalledTimes(1);
+        expect(resolvingUsersClient.getUser).toHaveBeenNthCalledWith(1, 'd63b43e5-b1d7-4574-b612-bb692135b820');
     });
 
     it('should throw an error', async () => {
