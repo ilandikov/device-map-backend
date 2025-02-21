@@ -7,7 +7,6 @@ import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { DevicesClient, devicesClient } from '../clients/devices-client';
 import { buildDevice } from '../devices/create-device';
 import { PointsClient, pointsClient } from '../clients/points-client';
-import { deviceCreatedMutation } from '../../../integration-test/query';
 
 export const handler = chainHandlers(defaultHandler, buildPointsHandler(pointsClient, devicesClient, fetch));
 
@@ -55,6 +54,7 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
 }
 
 async function sendT22DeviceCreatedMutation(newDevice: T22Device, fetch: Fetch) {
+    // TODO the endpoint address has to go to the env
     const appSyncEndpoint = 'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql';
     const url = new URL(appSyncEndpoint);
 
@@ -66,7 +66,23 @@ async function sendT22DeviceCreatedMutation(newDevice: T22Device, fetch: Fetch) 
             'x-api-key': process.env.X_API_KEY!,
             host: url.host,
         },
-        body: JSON.stringify({ query: deviceCreatedMutation, variables: { input: { device: newDevice } } }),
+        body: JSON.stringify({
+            query: `
+mutation T22DeviceCreated($input: T22DeviceCreatedInput!) {
+    T22DeviceCreated(input: $input) {        
+        id
+        location {
+            lat
+            lon
+        }
+        createdDate
+        creatorID
+        approvals
+        lastUpdate
+    }
+}`,
+            variables: { input: { device: newDevice } },
+        }),
     });
 
     await fetch(appSyncEndpoint, httpRequest);
