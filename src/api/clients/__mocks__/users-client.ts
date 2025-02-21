@@ -1,7 +1,7 @@
 import { UsersClient } from '../users-client';
 
 export const resolvingUsersClient: UsersClient = {
-    getUser: (id) => Promise.resolve({ id, points: 100500 }),
+    getUser: jest.fn().mockImplementation((id) => Promise.resolve({ id, points: 100500 })),
 };
 
 export const rejectingUsersClient: UsersClient = {
