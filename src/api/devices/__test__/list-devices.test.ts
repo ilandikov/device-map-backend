@@ -3,7 +3,7 @@ import { rejectingDevicesClient, resolvingDevicesClient } from '../../clients/__
 import { listDevices } from '../list-devices';
 
 describe('list devices tests', () => {
-    it('should return a list of devices', async () => {
+    it('should return a list of devices that are not deleted', async () => {
         const output = await listDevices(resolvingDevicesClient);
 
         expect(output).toEqual<T22ListDevicesResponse>({
