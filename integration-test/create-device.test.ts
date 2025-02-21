@@ -42,7 +42,7 @@ describe('create device - integration', () => {
 
         testT22Device(getDeviceResponse.device, createDeviceResponse.device.createdDate);
 
-        expect(getDeviceResponse.device.createdDate).toBeGreaterThan(getDeviceResponse.device.createdDate);
+        expect(getDeviceResponse.device.createdDate).toBeGreaterThan(createDeviceResponse.device.createdDate);
     });
 
     it('should reject a request from unauthorised user', async () => {
