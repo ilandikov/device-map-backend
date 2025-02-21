@@ -1,4 +1,4 @@
-import { T22ApproveDeviceResponse, T22Device } from '@mancho-school-t22/graphql-types';
+import { T22Device } from '@mancho-school-t22/graphql-types';
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 
@@ -9,7 +9,7 @@ const { DEVICES_TABLE_NAME, DEVICE_EVENTS_TABLE_NAME } = process.env;
 export interface DevicesClient {
     list: () => Promise<T22Device[]>;
     create: (device: T22Device) => Promise<void>;
-    approve: (id: string, lastUpdate: number, approverID: string) => Promise<T22ApproveDeviceResponse>;
+    approve: (id: string, lastUpdate: number, approverID: string) => Promise<void>;
     delete: (id: string, date: number, userID: string) => Promise<void>;
     get: (id: string) => Promise<T22Device>;
 }
@@ -66,7 +66,7 @@ export const devicesClient: DevicesClient = {
                 ],
             })
             .promise()
-            .then(() => ({ id, lastUpdate })),
+            .then(),
     delete: (id, date, userID) =>
         new DocumentClient()
             .transactWrite({
