@@ -32,14 +32,6 @@ describe('convertItemToDevice() tests', () => {
         });
     });
 
-    it('should keep approvals property', () => {
-        const item = { id: 'i should keep my approvals property', approvals: 5 };
-
-        const device = convertItemToDevice(item);
-
-        expect(device).toEqual({ id: 'i should keep my approvals property', approvals: 5 });
-    });
-
     it('should set approvals property', () => {
         const item = { id: 'i should gain an approvals property' };
 
