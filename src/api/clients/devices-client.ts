@@ -19,7 +19,7 @@ export const devicesClient: DevicesClient = {
         new DocumentClient()
             .scan({ TableName: `${DEVICES_TABLE_NAME}` })
             .promise()
-            .then((output) => output.Items?.map((item) => item as T22Device) ?? []),
+            .then((output) => output.Items?.map((item) => convertItemToDevice(item)) ?? []),
     create: (device) =>
         new DocumentClient()
             .put({
@@ -111,6 +111,10 @@ export const devicesClient: DevicesClient = {
             .promise()
             .then((output) => output.Item as T22Device),
 };
+
+function convertItemToDevice(item: DocumentClient.AttributeMap) {
+    return item as T22Device;
+}
 
 function deviceEventKey(deviceID: string, userID: string, event: string) {
     return { deviceID, userID: `${event}#${userID}` };
