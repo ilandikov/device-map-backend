@@ -112,7 +112,7 @@ export const devicesClient: DevicesClient = {
             .then((output) => output.Item as T22Device),
 };
 
-function convertItemToDevice(item: DocumentClient.AttributeMap) {
+function convertItemToDevice(item: Record<string, any>) {
     return item as T22Device;
 }
 
