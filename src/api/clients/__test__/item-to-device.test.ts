@@ -24,4 +24,12 @@ describe('convertItemToDevice() tests', () => {
             lastUpdate: 123,
         });
     });
+
+    it('should keep approvals property', () => {
+        const item = { id: 'i should keep my approvals property', approvals: 5 };
+
+        const device = convertItemToDevice(item);
+
+        expect(device).toEqual({ id: 'i should keep my approvals property', approvals: 5 });
+    });
 });
