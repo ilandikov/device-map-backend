@@ -109,6 +109,7 @@ export const devicesClient: DevicesClient = {
         new DocumentClient()
             .get({ TableName: `${DEVICES_TABLE_NAME}`, Key: { id } })
             .promise()
+            // TODO remove the ! and add some graceful error management
             .then((output) => convertItemToDevice(output.Item!)),
 };
 
