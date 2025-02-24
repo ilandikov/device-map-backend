@@ -20,12 +20,12 @@ describe('convertItemToDevice() tests', () => {
     });
 
     it('should set last update equal to created date', () => {
-        const item = { id: 'i should have my last update property', createdDate: 123, approvals: 8 };
+        const item = { id: 'i should gain a last update property', createdDate: 123, approvals: 8 };
 
         const device = convertItemToDevice(item);
 
         expect(device).toEqual({
-            id: 'i should have my last update property',
+            id: 'i should gain a last update property',
             createdDate: 123,
             lastUpdate: 123,
             approvals: 8,
