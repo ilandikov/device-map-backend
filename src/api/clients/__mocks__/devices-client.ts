@@ -15,6 +15,13 @@ export const resolvingDevicesClient: jest.Mocked<DevicesClient> = {
                 creatorID: 'i created the second device',
                 location: { lat: 4, lon: 5 },
             },
+            {
+                id: 'i am a deleted device',
+                createdDate: 1778413427458,
+                creatorID: 'i created the second device',
+                location: { lat: 4, lon: 5 },
+                status: 'DELETED',
+            },
         ]),
     ),
     create: jest.fn((_) => Promise.resolve()),
