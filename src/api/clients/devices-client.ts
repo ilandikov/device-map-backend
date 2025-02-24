@@ -19,7 +19,7 @@ export const devicesClient: DevicesClient = {
         new DocumentClient()
             .scan({ TableName: `${DEVICES_TABLE_NAME}` })
             .promise()
-            .then((output) => output.Items?.map((item) => item as T22Device) ?? []),
+            .then((output) => output.Items?.map((item) => convertItemToDevice(item)) ?? []),
     create: (device) =>
         new DocumentClient()
             .put({
@@ -109,8 +109,13 @@ export const devicesClient: DevicesClient = {
         new DocumentClient()
             .get({ TableName: `${DEVICES_TABLE_NAME}`, Key: { id } })
             .promise()
-            .then((output) => output.Item as T22Device),
+            // TODO remove the ! and add some graceful error management
+            .then((output) => convertItemToDevice(output.Item!)),
 };
+
+function convertItemToDevice(item: Record<string, any>): T22Device {
+    return item as T22Device;
+}
 
 function deviceEventKey(deviceID: string, userID: string, event: string) {
     return { deviceID, userID: `${event}#${userID}` };
