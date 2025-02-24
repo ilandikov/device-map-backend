@@ -19,7 +19,7 @@ export const devicesClient: DevicesClient = {
         new DocumentClient()
             .scan({ TableName: `${DEVICES_TABLE_NAME}` })
             .promise()
-            .then((output) => (output.Items || []) as T22Device[]),
+            .then((output) => (output.Items ?? []) as T22Device[]),
     create: (device) =>
         new DocumentClient()
             .put({
