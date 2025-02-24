@@ -109,7 +109,7 @@ export const devicesClient: DevicesClient = {
         new DocumentClient()
             .get({ TableName: `${DEVICES_TABLE_NAME}`, Key: { id } })
             .promise()
-            .then((output) => output.Item as T22Device),
+            .then((output) => convertItemToDevice(output.Item!)),
 };
 
 function convertItemToDevice(item: Record<string, any>): T22Device {
