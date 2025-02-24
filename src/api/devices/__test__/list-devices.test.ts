@@ -11,14 +11,18 @@ describe('list devices tests', () => {
                 {
                     id: 'i return two devices. first...',
                     createdDate: 1736957513373,
+                    lastUpdate: 1736957516684,
                     creatorID: 'i created the first device',
                     location: { lat: 1, lon: 0 },
+                    approvals: 3,
                 },
                 {
                     id: '...and second',
                     createdDate: 1778413427458,
+                    lastUpdate: 1778413428569,
                     creatorID: 'i created the second device',
                     location: { lat: 4, lon: 5 },
+                    approvals: 0,
                 },
             ],
             count: 2,
