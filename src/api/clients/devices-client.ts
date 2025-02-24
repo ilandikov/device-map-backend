@@ -112,7 +112,7 @@ export const devicesClient: DevicesClient = {
             .then((output) => output.Item as T22Device),
 };
 
-function convertItemToDevice(item: Record<string, any>) {
+function convertItemToDevice(item: Record<string, any>): T22Device {
     return item as T22Device;
 }
 
