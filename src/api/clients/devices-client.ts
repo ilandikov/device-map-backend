@@ -1,6 +1,7 @@
 import { T22Device } from '@mancho-school-t22/graphql-types';
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
+import { convertItemToDevice } from './item-to-device';
 
 validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME']);
 
@@ -112,10 +113,6 @@ export const devicesClient: DevicesClient = {
             // TODO remove the ! and add some graceful error management
             .then((output) => convertItemToDevice(output.Item!)),
 };
-
-function convertItemToDevice(item: Record<string, any>): T22Device {
-    return item as T22Device;
-}
 
 function deviceEventKey(deviceID: string, userID: string, event: string) {
     return { deviceID, userID: `${event}#${userID}` };
