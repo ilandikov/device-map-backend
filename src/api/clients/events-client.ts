@@ -1,7 +1,7 @@
 import { T22Device } from '@mancho-school-t22/graphql-types';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
-import { createDeviceEventItem } from './devices-client';
+import { createDeviceEventItem, deviceEventItem, deviceEventKey } from './devices-client';
 
 validateEnvironmentVariables(['DEVICE_EVENTS_TABLE_NAME']);
 
@@ -22,5 +22,28 @@ export const eventsClient: EventsClient = {
             })
             .promise()
             .then(),
-    deleteDevice: () => Promise.reject(),
+    deleteDevice: (deviceID, date, userID) =>
+        new DocumentClient()
+            .transactWrite({
+                TransactItems: [
+                    {
+                        ConditionCheck: {
+                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
+                            Key: deviceEventKey(deviceID, userID, 'CREATE'),
+                            // Restrict deletion by user who created the device
+                            ConditionExpression: 'attribute_exists(deviceID) AND attribute_exists(userID)',
+                        },
+                    },
+                    {
+                        Put: {
+                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
+                            Item: deviceEventItem(deviceID, userID, date, 'DELETE'),
+                            // Check device not deleted already
+                            ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
+                        },
+                    },
+                ],
+            })
+            .promise()
+            .then(),
 };

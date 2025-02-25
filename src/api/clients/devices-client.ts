@@ -114,11 +114,11 @@ export const devicesClient: DevicesClient = {
             .then((output) => convertItemToDevice(output.Item!)),
 };
 
-function deviceEventKey(deviceID: string, userID: string, event: string) {
+export function deviceEventKey(deviceID: string, userID: string, event: string) {
     return { deviceID, userID: `${event}#${userID}` };
 }
 
-function deviceEventItem(deviceID: string, userID: string, date: number, event: string) {
+export function deviceEventItem(deviceID: string, userID: string, date: number, event: string) {
     return { ...deviceEventKey(deviceID, userID, event), date, event };
 }
 
