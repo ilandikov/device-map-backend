@@ -46,11 +46,7 @@ describe('points handler tests', () => {
         );
 
         expect(resolvingDevicesClient.approve).toHaveBeenCalledTimes(1);
-        expect(resolvingDevicesClient.approve).toHaveBeenCalledWith(
-            'device-id-from-approve-device-event',
-            1577836800000,
-            'user-id-from-approve-device-event',
-        );
+        expect(resolvingDevicesClient.approve).toHaveBeenCalledWith('device-id-from-approve-device-event');
     });
 
     it('should report failed approve device event', async () => {
