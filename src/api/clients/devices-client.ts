@@ -70,16 +70,3 @@ export const devicesClient: DevicesClient = {
             // TODO remove the ! and add some graceful error management
             .then((output) => convertItemToDevice(output.Item!)),
 };
-
-// TODO move these to events-client
-export function deviceEventKey(deviceID: string, userID: string, event: string) {
-    return { deviceID, userID: `${event}#${userID}` };
-}
-
-export function deviceEventItem(deviceID: string, userID: string, date: number, event: string) {
-    return { ...deviceEventKey(deviceID, userID, event), date, event };
-}
-
-export function createDeviceEventItem(device: T22Device) {
-    return { ...deviceEventItem(device.id, device.creatorID, device.createdDate, 'CREATE'), location: device.location };
-}
