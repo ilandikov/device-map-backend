@@ -1,15 +1,16 @@
-import { T22ApproveDeviceResponse, T22Device, T22ListDevicesResponse } from '@mancho-school-t22/graphql-types';
+import { T22Device } from '@mancho-school-t22/graphql-types';
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
+import { convertItemToDevice } from './item-to-device';
 
 validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME']);
 
 const { DEVICES_TABLE_NAME, DEVICE_EVENTS_TABLE_NAME } = process.env;
 
 export interface DevicesClient {
-    list: () => Promise<T22ListDevicesResponse>;
+    list: () => Promise<T22Device[]>;
     create: (device: T22Device) => Promise<void>;
-    approve: (id: string, lastUpdate: number, approverID: string) => Promise<T22ApproveDeviceResponse>;
+    approve: (id: string, lastUpdate: number, approverID: string) => Promise<void>;
     delete: (id: string, date: number, userID: string) => Promise<void>;
     get: (id: string) => Promise<T22Device>;
 }
@@ -19,10 +20,7 @@ export const devicesClient: DevicesClient = {
         new DocumentClient()
             .scan({ TableName: `${DEVICES_TABLE_NAME}` })
             .promise()
-            .then((output) => ({
-                devices: (output.Items || []) as T22Device[],
-                count: output.Count || 0,
-            })),
+            .then((output) => output.Items?.map((item) => convertItemToDevice(item)) ?? []),
     create: (device) =>
         new DocumentClient()
             .put({
@@ -69,7 +67,7 @@ export const devicesClient: DevicesClient = {
                 ],
             })
             .promise()
-            .then(() => ({ id, lastUpdate })),
+            .then(),
     delete: (id, date, userID) =>
         new DocumentClient()
             .transactWrite({
@@ -112,7 +110,8 @@ export const devicesClient: DevicesClient = {
         new DocumentClient()
             .get({ TableName: `${DEVICES_TABLE_NAME}`, Key: { id } })
             .promise()
-            .then((output) => output.Item as T22Device),
+            // TODO remove the ! and add some graceful error management
+            .then((output) => convertItemToDevice(output.Item!)),
 };
 
 function deviceEventKey(deviceID: string, userID: string, event: string) {

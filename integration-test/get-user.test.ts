@@ -13,7 +13,9 @@ describe('get user - integration', () => {
         });
 
         expect(response).toBeTruthy();
+        // @ts-expect-error
         expect(response.id).toEqual('6c79b870-dda5-4fbf-95c8-51b900a39f28');
+        // @ts-expect-error
         expect(response.points).toBeGreaterThanOrEqual(0);
     });
 

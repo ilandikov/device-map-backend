@@ -1,35 +1,46 @@
 import { DevicesClient } from '../devices-client';
 
-// TODO add types to these mocks and others too
-export const resolvingDevicesClient: DevicesClient = {
-    list: jest.fn().mockImplementation(() =>
-        Promise.resolve({
-            devices: [
-                {
-                    id: 'i return two devices. first...',
-                    createdDate: 1736957513373,
-                    creatorID: 'i created the first device',
-                    location: { lat: 1, lon: 0 },
-                },
-                {
-                    id: '...and second',
-                    createdDate: 1778413427458,
-                    creatorID: 'i created the second device',
-                    location: { lat: 4, lon: 5 },
-                },
-            ],
-            count: 2,
-        }),
+export const resolvingDevicesClient: jest.Mocked<DevicesClient> = {
+    list: jest.fn(() =>
+        Promise.resolve([
+            {
+                id: 'i return two devices. first...',
+                createdDate: 1736957513373,
+                lastUpdate: 1736957516684,
+                creatorID: 'i created the first device',
+                location: { lat: 1, lon: 0 },
+                approvals: 3,
+            },
+            {
+                id: '...and second',
+                createdDate: 1778413427458,
+                lastUpdate: 1778413428569,
+                creatorID: 'i created the second device',
+                location: { lat: 4, lon: 5 },
+                approvals: 0,
+            },
+            {
+                id: 'i am a deleted device',
+                createdDate: 1778413421156,
+                lastUpdate: 1778413422267,
+                creatorID: 'i created the second device',
+                location: { lat: 4, lon: 5 },
+                status: 'DELETED',
+                approvals: 8,
+            },
+        ]),
     ),
-    create: jest.fn().mockImplementation((_) => Promise.resolve()),
-    approve: jest.fn().mockImplementation((id, lastUpdate) => Promise.resolve({ id, lastUpdate })),
-    delete: jest.fn().mockImplementation((_) => Promise.resolve()),
-    get: jest.fn().mockImplementation((id) =>
+    create: jest.fn((_) => Promise.resolve()),
+    approve: jest.fn((_, __, ___) => Promise.resolve()),
+    delete: jest.fn((_, __, ___) => Promise.resolve()),
+    get: jest.fn((id) =>
         Promise.resolve({
             id,
             createdDate: 1736957513373,
+            lastUpdate: 1736957513373,
             creatorID: 'user-for-get-device',
             location: { lat: 7, lon: 4 },
+            approvals: 0,
         }),
     ),
 };

@@ -10,8 +10,10 @@ describe('get device tests', () => {
             device: {
                 id: 'id-from-get-device',
                 createdDate: 1736957513373,
+                lastUpdate: 1736957513373,
                 creatorID: 'user-for-get-device',
                 location: { lat: 7, lon: 4 },
+                approvals: 0,
             },
         });
         expect(resolvingDevicesClient.get).toHaveBeenCalledTimes(1);
