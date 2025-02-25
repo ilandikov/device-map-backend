@@ -68,26 +68,10 @@ export const devicesClient: DevicesClient = {
             })
             .promise()
             .then(),
-    delete: (id, date, userID) =>
+    delete: (id, date, _) =>
         new DocumentClient()
             .transactWrite({
                 TransactItems: [
-                    {
-                        ConditionCheck: {
-                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Key: deviceEventKey(id, userID, 'CREATE'),
-                            // Restrict deletion by user who created the device
-                            ConditionExpression: 'attribute_exists(deviceID) AND attribute_exists(userID)',
-                        },
-                    },
-                    {
-                        Put: {
-                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Item: deviceEventItem(id, userID, date, 'DELETE'),
-                            // Check device not deleted already
-                            ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
-                        },
-                    },
                     {
                         Update: {
                             TableName: `${DEVICES_TABLE_NAME}`,
