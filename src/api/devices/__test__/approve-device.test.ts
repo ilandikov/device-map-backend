@@ -37,6 +37,7 @@ describe('approveDevice tests', () => {
         expect(resolvingEventsClient.approveDevice).toHaveBeenNthCalledWith(
             1,
             'approve me',
+            // TODO replace this ID with something better like userIDFromTestIdentity
             'd63b43e5-b1d7-4574-b612-bb692135b820',
         );
     });
