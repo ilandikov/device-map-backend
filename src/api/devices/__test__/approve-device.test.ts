@@ -33,7 +33,12 @@ describe('approveDevice tests', () => {
         );
 
         expect(result).toEqual<T22ApproveDeviceResponse>({ id: 'approve me', lastUpdate: timestampFromBackend });
-        expect(resolvingDevicesClient.approve).toHaveBeenCalledTimes(1);
+        expect(resolvingEventsClient.approveDevice).toHaveBeenCalledTimes(1);
+        expect(resolvingEventsClient.approveDevice).toHaveBeenNthCalledWith(
+            1,
+            'approve me',
+            'd63b43e5-b1d7-4574-b612-bb692135b820',
+        );
     });
 
     it('should throw error when device table is not available', async () => {
@@ -44,6 +49,6 @@ describe('approveDevice tests', () => {
             rejectingEventsClient,
         );
 
-        await expect(approveDeviceCall).rejects.toThrow(new Error('Could not approve device in DB'));
+        await expect(approveDeviceCall).rejects.toThrow(new Error('Could not create APPROVE DEVICE event'));
     });
 });
