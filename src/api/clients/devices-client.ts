@@ -68,6 +68,7 @@ export const devicesClient: DevicesClient = {
             })
             .promise()
             .then(),
+    // TODO remove third parameter
     delete: (id, date, _) =>
         new DocumentClient()
             .transactWrite({
