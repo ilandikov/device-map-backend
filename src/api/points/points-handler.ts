@@ -33,14 +33,7 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
                     case 'CREATE': {
                         const newDevice = buildDevice(deviceID, userID, deviceEvent.location);
                         await devices.create(newDevice);
-                        try {
-                            console.log('Sending device created mutation');
-                            await sendT22DeviceCreatedMutation(newDevice, fetch);
-                            console.log('Device created mutation was executed successfully');
-                        } catch (error) {
-                            console.log('Error sending device created mutation:');
-                            console.log(error);
-                        }
+                        await sendT22DeviceCreatedMutation(newDevice, fetch);
                         break;
                     }
                 }
@@ -85,7 +78,14 @@ mutation T22DeviceCreated($input: T22DeviceCreatedInput!) {
         }),
     });
 
-    const response = await fetch(appSyncEndpoint, httpRequest);
-    const data = await response.json();
-    console.log(JSON.stringify(data));
+    try {
+        console.log('Sending device created mutation:');
+        const response = await fetch(appSyncEndpoint, httpRequest);
+        const data = await response.json();
+        console.log('Device created mutation was executed successfully:');
+        console.log(JSON.stringify(data));
+    } catch (error) {
+        console.log('Error sending device created mutation:');
+        console.log(error);
+    }
 }
