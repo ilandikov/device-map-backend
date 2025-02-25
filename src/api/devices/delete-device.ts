@@ -4,11 +4,11 @@ import { getUserID } from '../common/appsync-event-types';
 import { EventsClient } from '../clients/events-client';
 
 export async function deleteDevice(
+    events: EventsClient,
     deleteDeviceInput: T22DeleteDeviceInput,
     identity: AppSyncIdentity,
-    rejectingEventsClient: EventsClient,
 ): Promise<T22DeleteDeviceResponse> {
-    await rejectingEventsClient.deleteDevice(deleteDeviceInput.id, Date.now(), getUserID(identity));
+    await events.deleteDevice(deleteDeviceInput.id, Date.now(), getUserID(identity));
 
     return { id: deleteDeviceInput.id };
 }
