@@ -38,8 +38,7 @@ export const handler = chainHandlers(
         T22ListDevices: async () => await listDevices(devicesClient),
         T22GetDevice: async (input) => await getDevice(devicesClient, input),
         T22CreateDevice: async (input, identity) => await createDevice(eventsClient, input, identity),
-        T22DeleteDevice: async (input, identity) =>
-            await deleteDevice(devicesClient, input, identity, rejectingEventsClient),
+        T22DeleteDevice: async (input, identity) => await deleteDevice(input, identity, rejectingEventsClient),
         T22ApproveDevice: async (input, identity) => await approveDevice(devicesClient, input, identity),
         T22DeviceCreated: async (input) => Promise.resolve(input.device),
     }),
