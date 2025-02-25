@@ -124,8 +124,7 @@ describe('approve device - integration', () => {
 
         await waitSeconds(5);
 
-        const userPointsAfterApproval = await getUserPoints(testUser);
-        expect(userPointsBeforeApproval).toEqual(userPointsAfterApproval);
+        await testUserPointsIncrease(testUser, userPointsBeforeApproval, 0);
     });
 
     it('should reject a request from unauthorised user', async () => {
