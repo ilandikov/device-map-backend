@@ -26,6 +26,11 @@ async function getUserPoints(user: User) {
     return response.user.points;
 }
 
+async function testUserPointsIncrease(user: User, previousUserPoints: number, increase: number) {
+    const anotherUserPointsAfterApproval = await getUserPoints(user);
+    expect(anotherUserPointsAfterApproval).toEqual(previousUserPoints + increase);
+}
+
 describe('approve device - integration', () => {
     let createdDeviceId = '';
 
@@ -95,8 +100,7 @@ describe('approve device - integration', () => {
         const userPointsAfterApproval = await getUserPoints(testUser);
         expect(userPointsBeforeApproval).toEqual(userPointsAfterApproval);
 
-        const anotherUserPointsAfterApproval = await getUserPoints(anotherTestUser);
-        expect(anotherUserPointsAfterApproval).toEqual(anotherUserPointsBeforeApproval + 10);
+        await testUserPointsIncrease(anotherTestUser, anotherUserPointsBeforeApproval, 10);
     });
 
     it('should reject approval by same user as the creator of the device', async () => {
