@@ -1,6 +1,7 @@
 import { T22Device } from '@mancho-school-t22/graphql-types';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
+import { DeviceEvent, createDeviceEventItem, deviceEventItem, deviceEventKey } from './device-event';
 
 validateEnvironmentVariables(['DEVICE_EVENTS_TABLE_NAME']);
 
@@ -10,12 +11,6 @@ export interface EventsClient {
     createDevice: (device: T22Device) => Promise<void>;
     deleteDevice: (deviceID: string, date: number, userID: string) => Promise<void>;
     approveDevice: (deviceID: string, userID: string) => Promise<void>;
-}
-
-export enum DeviceEvent {
-    CREATE = 'CREATE',
-    APPROVE = 'APPROVE',
-    DELETE = 'DELETE',
 }
 
 export const eventsClient: EventsClient = {
@@ -77,18 +72,3 @@ export const eventsClient: EventsClient = {
             .promise()
             .then(),
 };
-
-function deviceEventKey(deviceID: string, userID: string, event: DeviceEvent) {
-    return { deviceID, userID: `${event}#${userID}` };
-}
-
-function deviceEventItem(deviceID: string, userID: string, date: number, event: DeviceEvent) {
-    return { ...deviceEventKey(deviceID, userID, event), date, event };
-}
-
-function createDeviceEventItem(device: T22Device) {
-    return {
-        ...deviceEventItem(device.id, device.creatorID, device.createdDate, DeviceEvent.CREATE),
-        location: device.location,
-    };
-}

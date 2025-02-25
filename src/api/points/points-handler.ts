@@ -7,7 +7,7 @@ import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { DevicesClient, devicesClient } from '../clients/devices-client';
 import { buildDevice } from '../devices/create-device';
 import { PointsClient, pointsClient } from '../clients/points-client';
-import { DeviceEvent } from '../clients/events-client';
+import { DeviceEvent } from '../clients/device-event';
 
 export const handler = chainHandlers(defaultHandler, buildPointsHandler(pointsClient, devicesClient, fetch));
 
