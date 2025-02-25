@@ -8,8 +8,10 @@ describe('getUser tests', () => {
         const result = await getUser(resolvingUsersClient, testIdentity);
 
         expect(result).toEqual<T22GetUserResponse>({
-            id: 'd63b43e5-b1d7-4574-b612-bb692135b820',
-            points: 100500,
+            user: {
+                id: 'd63b43e5-b1d7-4574-b612-bb692135b820',
+                points: 100500,
+            },
         });
 
         expect(resolvingUsersClient.getUser).toHaveBeenCalledTimes(1);

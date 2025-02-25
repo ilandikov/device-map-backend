@@ -5,5 +5,5 @@ import { UsersClient } from '../clients/users-client';
 
 export async function getUser(usersClient: UsersClient, identity: AppSyncIdentity): Promise<T22GetUserResponse> {
     const userID = getUserID(identity);
-    return await usersClient.getUser(userID);
+    return { user: await usersClient.getUser(userID) };
 }
