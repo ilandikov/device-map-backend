@@ -10,7 +10,7 @@ const { DEVICES_TABLE_NAME } = process.env;
 export interface DevicesClient {
     list: () => Promise<T22Device[]>;
     create: (device: T22Device) => Promise<void>;
-    approve: (id: string, lastUpdate: number, approverID: string) => Promise<void>;
+    approve: (id: string) => Promise<void>;
     delete: (id: string) => Promise<void>;
     get: (id: string) => Promise<T22Device>;
 }
@@ -30,7 +30,7 @@ export const devicesClient: DevicesClient = {
             })
             .promise()
             .then(),
-    approve: (id, __, _) =>
+    approve: (id) =>
         new DocumentClient()
             .update({
                 TableName: `${DEVICES_TABLE_NAME}`,
