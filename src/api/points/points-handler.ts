@@ -36,6 +36,9 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
                         await sendT22DeviceCreatedMutation(newDevice, fetch);
                         break;
                     }
+                    case 'DELETE':
+                        await devices.delete(deviceID, Date.now(), userID);
+                        break;
                 }
             } catch (error) {
                 batchItemFailures.push({ itemIdentifier: record.messageId });
