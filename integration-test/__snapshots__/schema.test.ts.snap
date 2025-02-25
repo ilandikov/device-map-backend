@@ -104,13 +104,21 @@ exports[`schema tests should verify types 1`] = `
   {
     "fields": [
       {
+        "name": "user",
+      },
+    ],
+    "name": "T22GetUserResponse",
+  },
+  {
+    "fields": [
+      {
         "name": "id",
       },
       {
         "name": "points",
       },
     ],
-    "name": "T22GetUserResponse",
+    "name": "T22User",
   },
   {
     "fields": [

@@ -56,8 +56,10 @@ export const getDeviceQuery = `query ($input: T22GetDeviceInput!) {
 
 export const getUserQuery = `query {
     T22GetUser {
-        id
-        points
+        user {
+            id
+            points
+        }
     }
 }`;
 
