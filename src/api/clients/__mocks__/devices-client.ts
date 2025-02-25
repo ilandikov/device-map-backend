@@ -32,7 +32,7 @@ export const resolvingDevicesClient: jest.Mocked<DevicesClient> = {
     ),
     create: jest.fn((_) => Promise.resolve()),
     approve: jest.fn((_, __, ___) => Promise.resolve()),
-    delete: jest.fn((_, __, ___) => Promise.resolve()),
+    delete: jest.fn((_) => Promise.resolve()),
     get: jest.fn((id) =>
         Promise.resolve({
             id,

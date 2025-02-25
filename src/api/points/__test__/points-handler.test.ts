@@ -118,12 +118,7 @@ describe('points handler tests', () => {
         expect(batchItemFailures).toEqual([]);
 
         expect(resolvingDevicesClient.delete).toHaveBeenCalledTimes(1);
-        expect(resolvingDevicesClient.delete).toHaveBeenNthCalledWith(
-            1,
-            'device-id-from-delete-device-event',
-            1577836800000,
-            'user-id-from-delete-device-event',
-        );
+        expect(resolvingDevicesClient.delete).toHaveBeenNthCalledWith(1, 'device-id-from-delete-device-event');
     });
 
     it('should handle create device event, call the device client and send device created mutation', async () => {
