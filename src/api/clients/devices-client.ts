@@ -71,23 +71,17 @@ export const devicesClient: DevicesClient = {
     // TODO remove third parameter
     delete: (id, date, _) =>
         new DocumentClient()
-            .transactWrite({
-                TransactItems: [
-                    {
-                        Update: {
-                            TableName: `${DEVICES_TABLE_NAME}`,
-                            Key: { id },
-                            UpdateExpression: 'SET #status = :newStatus, lastUpdate = :lastUpdate',
-                            ExpressionAttributeNames: {
-                                '#status': 'status',
-                            },
-                            ExpressionAttributeValues: {
-                                ':newStatus': 'DELETED',
-                                ':lastUpdate': date,
-                            },
-                        },
-                    },
-                ],
+            .update({
+                TableName: `${DEVICES_TABLE_NAME}`,
+                Key: { id },
+                UpdateExpression: 'SET #status = :newStatus, lastUpdate = :lastUpdate',
+                ExpressionAttributeNames: {
+                    '#status': 'status',
+                },
+                ExpressionAttributeValues: {
+                    ':newStatus': 'DELETED',
+                    ':lastUpdate': date,
+                },
             })
             .promise()
             .then(),
