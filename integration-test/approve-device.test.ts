@@ -9,15 +9,14 @@ import { User, anotherTestUser, testUser } from './cognito-helpers';
 import { sendRequestAndExpectError, sendRequestAndExpectValidResponse, waitSeconds } from './test-helpers';
 
 async function getUserPoints(user: User) {
-    // @ts-expect-error
-    const { points } = await sendRequestAndExpectValidResponse<T22GetUserResponse>({
+    const response = await sendRequestAndExpectValidResponse<T22GetUserResponse>({
         query: getUserQuery,
         input: {},
         resolver: 'T22GetUser',
         user,
     });
 
-    return points;
+    return response.user.points;
 }
 
 describe('approve device - integration', () => {

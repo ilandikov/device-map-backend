@@ -12,11 +12,9 @@ describe('get user - integration', () => {
             user: testUser,
         });
 
-        expect(response).toBeTruthy();
-        // @ts-expect-error
-        expect(response.id).toEqual('6c79b870-dda5-4fbf-95c8-51b900a39f28');
-        // @ts-expect-error
-        expect(response.points).toBeGreaterThanOrEqual(0);
+        expect(response.user).toBeTruthy();
+        expect(response.user.id).toEqual('6c79b870-dda5-4fbf-95c8-51b900a39f28');
+        expect(response.user.points).toBeGreaterThanOrEqual(0);
     });
 
     it('should answer to a get user query', async () => {
