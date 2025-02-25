@@ -2,9 +2,16 @@ import {
     T22ApproveDeviceResponse,
     T22CreateDeviceResponse,
     T22DeleteDeviceResponse,
+    T22GetDeviceResponse,
     T22GetUserResponse,
 } from '@mancho-school-t22/graphql-types';
-import { approveDeviceMutation, createDeviceMutation, deleteDeviceMutation, getUserQuery } from './query';
+import {
+    approveDeviceMutation,
+    createDeviceMutation,
+    deleteDeviceMutation,
+    getDeviceQuery,
+    getUserQuery,
+} from './query';
 import { User, anotherTestUser, testUser } from './cognito-helpers';
 import { sendRequestAndExpectError, sendRequestAndExpectValidResponse, waitSeconds } from './test-helpers';
 
@@ -76,6 +83,14 @@ describe('approve device - integration', () => {
         );
 
         await waitSeconds(5);
+
+        const { device: approvedDevice } = await sendRequestAndExpectValidResponse<T22GetDeviceResponse>({
+            query: getDeviceQuery,
+            input: { id: createdDeviceId },
+            resolver: 'T22GetDevice',
+            user: null,
+        });
+        expect(approvedDevice.approvals).toEqual(1);
 
         const userPointsAfterApproval = await getUserPoints(testUser);
         expect(userPointsBeforeApproval).toEqual(userPointsAfterApproval);
