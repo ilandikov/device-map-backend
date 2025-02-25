@@ -69,6 +69,7 @@ export const devicesClient: DevicesClient = {
             .promise()
             .then(),
     // TODO remove third parameter
+    // TODO add condition and graceful exits in case this is called on an already deleted device
     delete: (id, date, _) =>
         new DocumentClient()
             .update({
