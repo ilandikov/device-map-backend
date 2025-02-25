@@ -30,7 +30,7 @@ export const devicesClient: DevicesClient = {
             })
             .promise()
             .then(),
-    approve: (id, lastUpdate, _) =>
+    approve: (id, __, _) =>
         new DocumentClient()
             .update({
                 TableName: `${DEVICES_TABLE_NAME}`,
@@ -40,7 +40,7 @@ export const devicesClient: DevicesClient = {
                       ADD approvals :increment
                   `,
                 ExpressionAttributeValues: {
-                    ':lastUpdate': lastUpdate,
+                    ':lastUpdate': Date.now(),
                     ':increment': 1,
                 },
             })
