@@ -96,7 +96,7 @@ describe('points handler tests', () => {
         );
     });
 
-    it('should handle approve device event and skip delete device event', async () => {
+    it('should handle approve device event and delete device event', async () => {
         const { batchItemFailures } = await buildPointsHandler(
             resolvingPointsClient,
             resolvingDevicesClient,
@@ -111,6 +111,14 @@ describe('points handler tests', () => {
             'device-id-from-approve-device-event',
             'user-id-from-approve-device-event',
             10,
+        );
+
+        expect(resolvingDevicesClient.delete).toHaveBeenCalledTimes(1);
+        expect(resolvingDevicesClient.delete).toHaveBeenNthCalledWith(
+            1,
+            'device-id-from-delete-device-event',
+            1577836800000,
+            'user-id-from-delete-device-event',
         );
     });
 
