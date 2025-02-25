@@ -31,6 +31,16 @@ async function testUserPointsIncrease(user: User, previousUserPoints: number, in
     expect(anotherUserPointsAfterApproval).toEqual(previousUserPoints + increase);
 }
 
+async function testDeviceApprovals(deviceID: string, expectedDeviceApprovals: number) {
+    const { device: approvedDevice } = await sendRequestAndExpectValidResponse<T22GetDeviceResponse>({
+        query: getDeviceQuery,
+        input: { id: deviceID },
+        resolver: 'T22GetDevice',
+        user: null,
+    });
+    expect(approvedDevice.approvals).toEqual(expectedDeviceApprovals);
+}
+
 describe('approve device - integration', () => {
     let createdDeviceId = '';
 
@@ -89,13 +99,7 @@ describe('approve device - integration', () => {
 
         await waitSeconds(5);
 
-        const { device: approvedDevice } = await sendRequestAndExpectValidResponse<T22GetDeviceResponse>({
-            query: getDeviceQuery,
-            input: { id: createdDeviceId },
-            resolver: 'T22GetDevice',
-            user: null,
-        });
-        expect(approvedDevice.approvals).toEqual(1);
+        await testDeviceApprovals(createdDeviceId, 1);
 
         await testUserPointsIncrease(testUser, userPointsBeforeApproval, 0);
 
