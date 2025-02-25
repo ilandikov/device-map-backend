@@ -122,7 +122,6 @@ describe('points handler tests', () => {
             1,
             'device-id-from-delete-device-event',
             1577836800000,
-            'user-id-from-delete-device-event',
         );
     });
 
