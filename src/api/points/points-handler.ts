@@ -28,8 +28,8 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
 
                 switch (deviceEvent.event) {
                     case 'APPROVE':
-                        await devices.approve(deviceID, Date.now(), userID);
                         await points.forDeviceApproval(deviceID, userID, 10);
+                        await devices.approve(deviceID, Date.now(), userID);
                         break;
                     case 'CREATE': {
                         const newDevice = buildDevice(deviceID, userID, deviceEvent.location);
