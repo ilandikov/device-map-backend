@@ -18,7 +18,7 @@ describe('get device - integration', () => {
                 createdDate: 1739903161085,
                 creatorID: '71dcc441-3989-4b95-b36f-f2efe7f203cf',
                 id: '730e21be-5178-4ec5-8327-967185a20da9',
-                lastUpdate: 1739903161085,
+                lastUpdate: 1740476905845,
                 location: {
                     lat: 42.84267457369649,
                     lon: 74.57992672920228,
@@ -41,7 +41,7 @@ describe('get device - integration', () => {
                 createdDate: 1739903161085,
                 creatorID: '71dcc441-3989-4b95-b36f-f2efe7f203cf',
                 id: '730e21be-5178-4ec5-8327-967185a20da9',
-                lastUpdate: 1739903161085,
+                lastUpdate: 1740476905845,
                 location: {
                     lat: 42.84267457369649,
                     lon: 74.57992672920228,
