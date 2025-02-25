@@ -68,41 +68,21 @@ export const devicesClient: DevicesClient = {
             })
             .promise()
             .then(),
-    delete: (id, date, userID) =>
+    // TODO remove third parameter
+    // TODO add condition and graceful exits in case this is called on an already deleted device
+    delete: (id, date, _) =>
         new DocumentClient()
-            .transactWrite({
-                TransactItems: [
-                    {
-                        ConditionCheck: {
-                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Key: deviceEventKey(id, userID, 'CREATE'),
-                            // Restrict deletion by user who created the device
-                            ConditionExpression: 'attribute_exists(deviceID) AND attribute_exists(userID)',
-                        },
-                    },
-                    {
-                        Put: {
-                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Item: deviceEventItem(id, userID, date, 'DELETE'),
-                            // Check device not deleted already
-                            ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
-                        },
-                    },
-                    {
-                        Update: {
-                            TableName: `${DEVICES_TABLE_NAME}`,
-                            Key: { id },
-                            UpdateExpression: 'SET #status = :newStatus, lastUpdate = :lastUpdate',
-                            ExpressionAttributeNames: {
-                                '#status': 'status',
-                            },
-                            ExpressionAttributeValues: {
-                                ':newStatus': 'DELETED',
-                                ':lastUpdate': date,
-                            },
-                        },
-                    },
-                ],
+            .update({
+                TableName: `${DEVICES_TABLE_NAME}`,
+                Key: { id },
+                UpdateExpression: 'SET #status = :newStatus, lastUpdate = :lastUpdate',
+                ExpressionAttributeNames: {
+                    '#status': 'status',
+                },
+                ExpressionAttributeValues: {
+                    ':newStatus': 'DELETED',
+                    ':lastUpdate': date,
+                },
             })
             .promise()
             .then(),
@@ -114,11 +94,12 @@ export const devicesClient: DevicesClient = {
             .then((output) => convertItemToDevice(output.Item!)),
 };
 
-function deviceEventKey(deviceID: string, userID: string, event: string) {
+// TODO move these to events-client
+export function deviceEventKey(deviceID: string, userID: string, event: string) {
     return { deviceID, userID: `${event}#${userID}` };
 }
 
-function deviceEventItem(deviceID: string, userID: string, date: number, event: string) {
+export function deviceEventItem(deviceID: string, userID: string, date: number, event: string) {
     return { ...deviceEventKey(deviceID, userID, event), date, event };
 }
 
