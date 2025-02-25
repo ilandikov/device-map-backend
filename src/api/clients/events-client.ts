@@ -9,6 +9,7 @@ const { DEVICE_EVENTS_TABLE_NAME } = process.env;
 
 export interface EventsClient {
     createDevice: (device: T22Device) => Promise<void>;
+    deleteDevice: (deviceID: string, date: number, userID: string) => Promise<void>;
 }
 
 export const eventsClient: EventsClient = {
@@ -21,4 +22,5 @@ export const eventsClient: EventsClient = {
             })
             .promise()
             .then(),
+    deleteDevice: () => Promise.reject(),
 };
