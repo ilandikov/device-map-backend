@@ -1,5 +1,4 @@
 import { T22ApproveDeviceResponse } from '@mancho-school-t22/graphql-types';
-import { rejectingDevicesClient, resolvingDevicesClient } from '../../clients/__mocks__/devices-client';
 import { approveDevice } from '../approve-device';
 import { rejectingEventsClient, resolvingEventsClient } from '../../clients/__mocks__/events-client';
 import { randomTimestamp, testIdentity } from './testHelpers';
@@ -25,12 +24,7 @@ describe('approveDevice tests', () => {
     };
 
     it('should report approved device id and time', async () => {
-        const result = await approveDevice(
-            resolvingDevicesClient,
-            approveDeviceInput,
-            testIdentity,
-            resolvingEventsClient,
-        );
+        const result = await approveDevice(resolvingEventsClient, approveDeviceInput, testIdentity);
 
         expect(result).toEqual<T22ApproveDeviceResponse>({ id: 'approve me', lastUpdate: timestampFromBackend });
         expect(resolvingEventsClient.approveDevice).toHaveBeenCalledTimes(1);
@@ -43,12 +37,7 @@ describe('approveDevice tests', () => {
     });
 
     it('should throw error when device table is not available', async () => {
-        const approveDeviceCall = approveDevice(
-            rejectingDevicesClient,
-            approveDeviceInput,
-            testIdentity,
-            rejectingEventsClient,
-        );
+        const approveDeviceCall = approveDevice(rejectingEventsClient, approveDeviceInput, testIdentity);
 
         await expect(approveDeviceCall).rejects.toThrow(new Error('Could not create APPROVE DEVICE event'));
     });
