@@ -33,7 +33,7 @@ describe('delete device - integration', () => {
                     },
                 ],
                 message:
-                    'Transaction cancelled, please refer cancellation reasons for specific reasons [ConditionalCheckFailed, None, None]',
+                    'Transaction cancelled, please refer cancellation reasons for specific reasons [ConditionalCheckFailed, None]',
             },
         );
 
@@ -45,6 +45,7 @@ describe('delete device - integration', () => {
         });
 
         expect(deletedDevice.id).toEqual(idToDelete);
+        console.log(idToDelete);
 
         await sendRequestAndExpectError(
             {
@@ -59,7 +60,7 @@ describe('delete device - integration', () => {
                 errorInfo: null,
                 locations: [{ line: 2, column: 5, sourceName: null }],
                 message:
-                    'Transaction cancelled, please refer cancellation reasons for specific reasons [None, ConditionalCheckFailed, None]',
+                    'Transaction cancelled, please refer cancellation reasons for specific reasons [None, ConditionalCheckFailed]',
             },
         );
     });
