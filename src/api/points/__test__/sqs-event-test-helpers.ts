@@ -119,9 +119,8 @@ export const twoApproveDevices: SQSEvent = {
     ],
 };
 
-export const approveAndDeleteDevice: SQSEvent = {
+export const deleteDevice: SQSEvent = {
     Records: [
-        ...approveDevice.Records,
         buildSQSRecord(
             {
                 messageId: 'record-with-from-delete-device-event',

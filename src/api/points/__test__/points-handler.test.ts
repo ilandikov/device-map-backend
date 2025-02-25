@@ -2,13 +2,7 @@ import { buildPointsHandler } from '../points-handler';
 import { rejectingPointsClient, resolvingPointsClient } from '../../clients/__mocks__/points-client';
 import { resolvingDevicesClient } from '../../clients/__mocks__/devices-client';
 import { rejectingFetch, resolvingFetch } from '../../clients/__mocks__/fetch';
-import {
-    approveAndDeleteDevice,
-    approveDevice,
-    createDevice,
-    noDetails,
-    twoApproveDevices,
-} from './sqs-event-test-helpers';
+import { approveDevice, createDevice, deleteDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
 
 const mockTimestamp = 1577836800000;
 
@@ -96,12 +90,12 @@ describe('points handler tests', () => {
         );
     });
 
-    it('should handle approve device event and skip delete device event', async () => {
+    it('should handle approve device event', async () => {
         const { batchItemFailures } = await buildPointsHandler(
             resolvingPointsClient,
             resolvingDevicesClient,
             resolvingFetch,
-        )(approveAndDeleteDevice);
+        )(approveDevice);
 
         expect(batchItemFailures).toEqual([]);
 
@@ -111,6 +105,24 @@ describe('points handler tests', () => {
             'device-id-from-approve-device-event',
             'user-id-from-approve-device-event',
             10,
+        );
+    });
+
+    it('should handle delete device event', async () => {
+        const { batchItemFailures } = await buildPointsHandler(
+            resolvingPointsClient,
+            resolvingDevicesClient,
+            resolvingFetch,
+        )(deleteDevice);
+
+        expect(batchItemFailures).toEqual([]);
+
+        expect(resolvingDevicesClient.delete).toHaveBeenCalledTimes(1);
+        expect(resolvingDevicesClient.delete).toHaveBeenNthCalledWith(
+            1,
+            'device-id-from-delete-device-event',
+            1577836800000,
+            'user-id-from-delete-device-event',
         );
     });
 
