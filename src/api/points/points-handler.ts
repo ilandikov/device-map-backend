@@ -37,7 +37,7 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
                         break;
                     }
                     case 'DELETE':
-                        await devices.delete(deviceID, Date.now());
+                        await devices.delete(deviceID);
                         break;
                 }
             } catch (error) {

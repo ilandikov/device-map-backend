@@ -11,7 +11,7 @@ export interface DevicesClient {
     list: () => Promise<T22Device[]>;
     create: (device: T22Device) => Promise<void>;
     approve: (id: string, lastUpdate: number, approverID: string) => Promise<void>;
-    delete: (id: string, date: number) => Promise<void>;
+    delete: (id: string) => Promise<void>;
     get: (id: string) => Promise<T22Device>;
 }
 
@@ -69,7 +69,7 @@ export const devicesClient: DevicesClient = {
             .promise()
             .then(),
     // TODO add condition and graceful exits in case this is called on an already deleted device
-    delete: (id, _date) =>
+    delete: (id) =>
         new DocumentClient()
             .update({
                 TableName: `${DEVICES_TABLE_NAME}`,
