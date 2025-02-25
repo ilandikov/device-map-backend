@@ -3,9 +3,9 @@ import { validateEnvironmentVariables } from '@mancho.devs/validations';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 import { convertItemToDevice } from './item-to-device';
 
-validateEnvironmentVariables(['DEVICES_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME']);
+validateEnvironmentVariables(['DEVICES_TABLE_NAME']);
 
-const { DEVICES_TABLE_NAME, DEVICE_EVENTS_TABLE_NAME } = process.env;
+const { DEVICES_TABLE_NAME } = process.env;
 
 export interface DevicesClient {
     list: () => Promise<T22Device[]>;
@@ -30,41 +30,19 @@ export const devicesClient: DevicesClient = {
             })
             .promise()
             .then(),
-    approve: (id, lastUpdate, approverID) =>
+    approve: (id, lastUpdate, _) =>
         new DocumentClient()
-            .transactWrite({
-                TransactItems: [
-                    {
-                        ConditionCheck: {
-                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Key: deviceEventKey(id, approverID, 'CREATE'),
-                            // Restrict approval by user who created the device
-                            ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
-                        },
-                    },
-                    {
-                        Put: {
-                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Item: deviceEventItem(id, approverID, lastUpdate, 'APPROVE'),
-                            // Restrict a user to approve a device only once
-                            ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
-                        },
-                    },
-                    {
-                        Update: {
-                            TableName: `${DEVICES_TABLE_NAME}`,
-                            Key: { id },
-                            UpdateExpression: `
-                                SET lastUpdate = :lastUpdate
-                                ADD approvals :increment
-                            `,
-                            ExpressionAttributeValues: {
-                                ':lastUpdate': lastUpdate,
-                                ':increment': 1,
-                            },
-                        },
-                    },
-                ],
+            .update({
+                TableName: `${DEVICES_TABLE_NAME}`,
+                Key: { id },
+                UpdateExpression: `
+                      SET lastUpdate = :lastUpdate
+                      ADD approvals :increment
+                  `,
+                ExpressionAttributeValues: {
+                    ':lastUpdate': lastUpdate,
+                    ':increment': 1,
+                },
             })
             .promise()
             .then(),

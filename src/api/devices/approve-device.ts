@@ -1,10 +1,10 @@
 import { T22ApproveDeviceInput, T22ApproveDeviceResponse } from '@mancho-school-t22/graphql-types';
 import { AppSyncIdentity } from 'aws-lambda';
-import { DevicesClient } from '../clients/devices-client';
 import { getUserID } from '../common/appsync-event-types';
+import { EventsClient } from '../clients/events-client';
 
 export async function approveDevice(
-    devices: DevicesClient,
+    events: EventsClient,
     approveDeviceInput: T22ApproveDeviceInput,
     identity: AppSyncIdentity,
 ): Promise<T22ApproveDeviceResponse> {
@@ -12,7 +12,7 @@ export async function approveDevice(
     const approverID = getUserID(identity);
     const deviceID = approveDeviceInput.id;
 
-    await devices.approve(deviceID, lastUpdate, approverID);
+    await events.approveDevice(deviceID, approverID);
 
     return { id: deviceID, lastUpdate };
 }
