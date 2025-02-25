@@ -32,23 +32,17 @@ export const devicesClient: DevicesClient = {
             .then(),
     approve: (id, lastUpdate, _) =>
         new DocumentClient()
-            .transactWrite({
-                TransactItems: [
-                    {
-                        Update: {
-                            TableName: `${DEVICES_TABLE_NAME}`,
-                            Key: { id },
-                            UpdateExpression: `
-                                SET lastUpdate = :lastUpdate
-                                ADD approvals :increment
-                            `,
-                            ExpressionAttributeValues: {
-                                ':lastUpdate': lastUpdate,
-                                ':increment': 1,
-                            },
-                        },
-                    },
-                ],
+            .update({
+                TableName: `${DEVICES_TABLE_NAME}`,
+                Key: { id },
+                UpdateExpression: `
+                      SET lastUpdate = :lastUpdate
+                      ADD approvals :increment
+                  `,
+                ExpressionAttributeValues: {
+                    ':lastUpdate': lastUpdate,
+                    ':increment': 1,
+                },
             })
             .promise()
             .then(),
