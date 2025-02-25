@@ -2,9 +2,16 @@ import {
     T22ApproveDeviceResponse,
     T22CreateDeviceResponse,
     T22DeleteDeviceResponse,
+    T22GetDeviceResponse,
     T22GetUserResponse,
 } from '@mancho-school-t22/graphql-types';
-import { approveDeviceMutation, createDeviceMutation, deleteDeviceMutation, getUserQuery } from './query';
+import {
+    approveDeviceMutation,
+    createDeviceMutation,
+    deleteDeviceMutation,
+    getDeviceQuery,
+    getUserQuery,
+} from './query';
 import { User, anotherTestUser, testUser } from './cognito-helpers';
 import { sendRequestAndExpectError, sendRequestAndExpectValidResponse, waitSeconds } from './test-helpers';
 
@@ -17,6 +24,21 @@ async function getUserPoints(user: User) {
     });
 
     return response.user.points;
+}
+
+async function testUserPointsIncrease(user: User, previousUserPoints: number, increase: number) {
+    const anotherUserPointsAfterApproval = await getUserPoints(user);
+    expect(anotherUserPointsAfterApproval).toEqual(previousUserPoints + increase);
+}
+
+async function testDeviceApprovals(deviceID: string, expectedDeviceApprovals: number) {
+    const { device: approvedDevice } = await sendRequestAndExpectValidResponse<T22GetDeviceResponse>({
+        query: getDeviceQuery,
+        input: { id: deviceID },
+        resolver: 'T22GetDevice',
+        user: null,
+    });
+    expect(approvedDevice.approvals).toEqual(expectedDeviceApprovals);
 }
 
 describe('approve device - integration', () => {
@@ -71,17 +93,17 @@ describe('approve device - integration', () => {
                 errorInfo: null,
                 locations: [{ line: 2, column: 5, sourceName: null }],
                 message:
-                    'Transaction cancelled, please refer cancellation reasons for specific reasons [None, ConditionalCheckFailed, None]',
+                    'Transaction cancelled, please refer cancellation reasons for specific reasons [None, ConditionalCheckFailed]',
             },
         );
 
         await waitSeconds(5);
 
-        const userPointsAfterApproval = await getUserPoints(testUser);
-        expect(userPointsBeforeApproval).toEqual(userPointsAfterApproval);
+        await testDeviceApprovals(createdDeviceId, 1);
 
-        const anotherUserPointsAfterApproval = await getUserPoints(anotherTestUser);
-        expect(anotherUserPointsAfterApproval).toEqual(anotherUserPointsBeforeApproval + 10);
+        await testUserPointsIncrease(testUser, userPointsBeforeApproval, 0);
+
+        await testUserPointsIncrease(anotherTestUser, anotherUserPointsBeforeApproval, 10);
     });
 
     it('should reject approval by same user as the creator of the device', async () => {
@@ -100,14 +122,13 @@ describe('approve device - integration', () => {
                 errorInfo: null,
                 locations: [{ line: 2, column: 5, sourceName: null }],
                 message:
-                    'Transaction cancelled, please refer cancellation reasons for specific reasons [ConditionalCheckFailed, None, None]',
+                    'Transaction cancelled, please refer cancellation reasons for specific reasons [ConditionalCheckFailed, None]',
             },
         );
 
         await waitSeconds(5);
 
-        const userPointsAfterApproval = await getUserPoints(testUser);
-        expect(userPointsBeforeApproval).toEqual(userPointsAfterApproval);
+        await testUserPointsIncrease(testUser, userPointsBeforeApproval, 0);
     });
 
     it('should reject a request from unauthorised user', async () => {
