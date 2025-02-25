@@ -12,7 +12,7 @@ export interface EventsClient {
     approveDevice: (deviceID: string, userID: string) => Promise<void>;
 }
 
-enum DeviceEvent {
+export enum DeviceEvent {
     CREATE = 'CREATE',
     APPROVE = 'APPROVE',
     DELETE = 'DELETE',

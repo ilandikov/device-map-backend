@@ -7,6 +7,7 @@ import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { DevicesClient, devicesClient } from '../clients/devices-client';
 import { buildDevice } from '../devices/create-device';
 import { PointsClient, pointsClient } from '../clients/points-client';
+import { DeviceEvent } from '../clients/events-client';
 
 export const handler = chainHandlers(defaultHandler, buildPointsHandler(pointsClient, devicesClient, fetch));
 
@@ -27,17 +28,17 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
                 const userID = deviceEvent.userID.split('#')[1];
 
                 switch (deviceEvent.event) {
-                    case 'APPROVE':
+                    case DeviceEvent.APPROVE:
                         await points.forDeviceApproval(deviceID, userID, 10);
                         await devices.approve(deviceID);
                         break;
-                    case 'CREATE': {
+                    case DeviceEvent.CREATE: {
                         const newDevice = buildDevice(deviceID, userID, deviceEvent.location);
                         await devices.create(newDevice);
                         await sendT22DeviceCreatedMutation(newDevice, fetch);
                         break;
                     }
-                    case 'DELETE':
+                    case DeviceEvent.DELETE:
                         await devices.delete(deviceID);
                         break;
                 }
