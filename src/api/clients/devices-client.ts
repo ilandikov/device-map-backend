@@ -69,7 +69,7 @@ export const devicesClient: DevicesClient = {
             .promise()
             .then(),
     // TODO add condition and graceful exits in case this is called on an already deleted device
-    delete: (id, date) =>
+    delete: (id, _date) =>
         new DocumentClient()
             .update({
                 TableName: `${DEVICES_TABLE_NAME}`,
@@ -80,7 +80,7 @@ export const devicesClient: DevicesClient = {
                 },
                 ExpressionAttributeValues: {
                     ':newStatus': 'DELETED',
-                    ':lastUpdate': date,
+                    ':lastUpdate': Date.now(),
                 },
             })
             .promise()
