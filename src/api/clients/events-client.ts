@@ -47,5 +47,28 @@ export const eventsClient: EventsClient = {
             })
             .promise()
             .then(),
-    approveDevice: () => Promise.reject(),
+    approveDevice: (deviceID, userID) =>
+        new DocumentClient()
+            .transactWrite({
+                TransactItems: [
+                    {
+                        ConditionCheck: {
+                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
+                            Key: deviceEventKey(deviceID, userID, 'CREATE'),
+                            // Restrict approval by user who created the device
+                            ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
+                        },
+                    },
+                    {
+                        Put: {
+                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
+                            Item: deviceEventItem(deviceID, userID, Date.now(), 'APPROVE'),
+                            // Restrict a user to approve a device only once
+                            ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
+                        },
+                    },
+                ],
+            })
+            .promise()
+            .then(),
 };
