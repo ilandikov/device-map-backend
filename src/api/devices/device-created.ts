@@ -3,5 +3,5 @@ import { DevicesClient } from '../clients/devices-client';
 
 export async function deviceCreated(devices: DevicesClient, input: T22DeviceCreatedInput) {
     await devices.create(input.device);
-    return Promise.resolve(input.device);
+    return input.device;
 }
