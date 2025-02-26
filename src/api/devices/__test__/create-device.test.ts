@@ -39,7 +39,11 @@ describe('create device tests', () => {
         expect(returnedDevice).toEqual<T22CreateDeviceResponse>({ device: expectedDevice });
 
         expect(resolvingEventsClient.createDevice).toHaveBeenCalledTimes(1);
-        expect(resolvingEventsClient.createDevice).toHaveBeenNthCalledWith(1, expectedDevice);
+        expect(resolvingEventsClient.createDevice).toHaveBeenNthCalledWith(
+            1,
+            expectedDevice,
+            'mocked id from uuid.v4()',
+        );
     });
 
     it('should throw error', async () => {
