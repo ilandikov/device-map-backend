@@ -8,18 +8,18 @@ validateEnvironmentVariables(['DEVICE_EVENTS_TABLE_NAME']);
 const { DEVICE_EVENTS_TABLE_NAME } = process.env;
 
 export interface EventsClient {
-    createDevice: (device: T22Device, deviceID: string) => Promise<void>;
+    createDevice: (device: T22Device, deviceID: string, userID: string) => Promise<void>;
     deleteDevice: (deviceID: string, userID: string) => Promise<void>;
     approveDevice: (deviceID: string, userID: string) => Promise<void>;
 }
 
 export const eventsClient: EventsClient = {
-    createDevice: (device, deviceID: string) =>
+    createDevice: (device, deviceID: string, userID: string) =>
         new DocumentClient()
             .put({
                 TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
                 Item: {
-                    ...deviceEventItem(deviceID, device.creatorID, DeviceEvent.CREATE),
+                    ...deviceEventItem(deviceID, userID, DeviceEvent.CREATE),
                     location: device.location,
                 },
                 ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
