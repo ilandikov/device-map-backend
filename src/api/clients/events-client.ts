@@ -1,7 +1,7 @@
 import { T22Device } from '@mancho-school-t22/graphql-types';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
-import { DeviceEvent, createDeviceEventItem, deviceEventItem, deviceEventKey } from './device-event';
+import { DeviceEvent, deviceEventItem, deviceEventKey } from './device-event';
 
 validateEnvironmentVariables(['DEVICE_EVENTS_TABLE_NAME']);
 
@@ -18,7 +18,10 @@ export const eventsClient: EventsClient = {
         new DocumentClient()
             .put({
                 TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                Item: createDeviceEventItem(device),
+                Item: {
+                    ...deviceEventItem(device.id, device.creatorID, DeviceEvent.CREATE),
+                    location: device.location,
+                },
                 ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
             })
             .promise()
