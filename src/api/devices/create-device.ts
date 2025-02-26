@@ -18,6 +18,7 @@ export async function createDevice(
 
     await events.createDevice(deviceID, getUserID(identity), createDeviceInput.location);
 
+    // TODO this has to be removed and the only needed data to be returned is the device id, then buildDevice() has to be moved
     return { device: buildDevice(deviceID, getUserID(identity), createDeviceInput.location) };
 }
 
