@@ -34,7 +34,6 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
                         break;
                     case DeviceEvent.CREATE: {
                         const newDevice = buildDevice(deviceID, userID, deviceEvent.location);
-                        await devices.create(newDevice);
                         await sendT22DeviceCreatedMutation(newDevice, fetch);
                         break;
                     }
