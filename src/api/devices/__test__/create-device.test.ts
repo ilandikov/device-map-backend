@@ -44,6 +44,10 @@ describe('create device tests', () => {
             expectedDevice,
             'mocked id from uuid.v4()',
             'd63b43e5-b1d7-4574-b612-bb692135b820',
+            {
+                lat: 1.864,
+                lon: 9.731,
+            },
         );
     });
 
