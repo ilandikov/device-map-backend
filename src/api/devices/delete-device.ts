@@ -8,7 +8,7 @@ export async function deleteDevice(
     deleteDeviceInput: T22DeleteDeviceInput,
     identity: AppSyncIdentity,
 ): Promise<T22DeleteDeviceResponse> {
-    await events.deleteDevice(deleteDeviceInput.id, Date.now(), getUserID(identity));
+    await events.deleteDevice(deleteDeviceInput.id, getUserID(identity));
 
     return { id: deleteDeviceInput.id };
 }

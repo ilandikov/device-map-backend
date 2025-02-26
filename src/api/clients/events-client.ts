@@ -9,7 +9,7 @@ const { DEVICE_EVENTS_TABLE_NAME } = process.env;
 
 export interface EventsClient {
     createDevice: (device: T22Device) => Promise<void>;
-    deleteDevice: (deviceID: string, date: number, userID: string) => Promise<void>;
+    deleteDevice: (deviceID: string, userID: string) => Promise<void>;
     approveDevice: (deviceID: string, userID: string) => Promise<void>;
 }
 
@@ -23,7 +23,7 @@ export const eventsClient: EventsClient = {
             })
             .promise()
             .then(),
-    deleteDevice: (deviceID, date, userID) =>
+    deleteDevice: (deviceID, userID) =>
         new DocumentClient()
             .transactWrite({
                 TransactItems: [
@@ -38,7 +38,7 @@ export const eventsClient: EventsClient = {
                     {
                         Put: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Item: deviceEventItem(deviceID, userID, date, DeviceEvent.DELETE),
+                            Item: deviceEventItem(deviceID, userID, DeviceEvent.DELETE),
                             // Check device not deleted already
                             ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
                         },
@@ -62,7 +62,7 @@ export const eventsClient: EventsClient = {
                     {
                         Put: {
                             TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Item: deviceEventItem(deviceID, userID, Date.now(), DeviceEvent.APPROVE),
+                            Item: deviceEventItem(deviceID, userID, DeviceEvent.APPROVE),
                             // Restrict a user to approve a device only once
                             ConditionExpression: 'attribute_not_exists(deviceID) AND attribute_not_exists(userID)',
                         },
