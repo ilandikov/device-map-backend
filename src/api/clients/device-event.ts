@@ -16,7 +16,7 @@ export function deviceEventItem(deviceID: string, userID: string, date: number, 
 
 export function createDeviceEventItem(device: T22Device) {
     return {
-        ...deviceEventItem(device.id, device.creatorID, device.createdDate, DeviceEvent.CREATE),
+        ...deviceEventItem(device.id, device.creatorID, Date.now(), DeviceEvent.CREATE),
         location: device.location,
     };
 }
