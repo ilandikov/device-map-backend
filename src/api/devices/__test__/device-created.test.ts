@@ -1,4 +1,5 @@
 import { deviceCreated } from '../device-created';
+import { resolvingDevicesClient } from '../../clients/__mocks__/devices-client';
 
 describe('device created tests', () => {
     it('should return the created device', async () => {
@@ -11,7 +12,7 @@ describe('device created tests', () => {
             approvals: 3,
         };
 
-        const response = await deviceCreated({ device: newDevice });
+        const response = await deviceCreated(resolvingDevicesClient, { device: newDevice });
 
         expect(response).toEqual(newDevice);
     });
