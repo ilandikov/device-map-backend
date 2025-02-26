@@ -22,7 +22,6 @@ describe('deleteDevice tests', () => {
         expect(resolvingEventsClient.deleteDevice).toHaveBeenNthCalledWith(
             1,
             'deleteMe',
-            15318936795672,
             'd63b43e5-b1d7-4574-b612-bb692135b820',
         );
     });
