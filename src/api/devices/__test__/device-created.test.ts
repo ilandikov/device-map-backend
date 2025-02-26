@@ -15,5 +15,8 @@ describe('device created tests', () => {
         const response = await deviceCreated(resolvingDevicesClient, { device: newDevice });
 
         expect(response).toEqual(newDevice);
+
+        expect(resolvingDevicesClient.create).toHaveBeenCalledTimes(1);
+        expect(resolvingDevicesClient.create).toHaveBeenCalledWith(newDevice);
     });
 });
