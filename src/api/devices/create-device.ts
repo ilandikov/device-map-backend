@@ -16,7 +16,8 @@ export async function createDevice(
 ): Promise<T22CreateDeviceResponse> {
     const newDevice = buildDevice(v4(), getUserID(identity), createDeviceInput.location);
 
-    await events.createDevice(newDevice.id, getUserID(identity), createDeviceInput.location);
+    const deviceID = newDevice.id;
+    await events.createDevice(deviceID, getUserID(identity), createDeviceInput.location);
 
     return { device: newDevice };
 }
