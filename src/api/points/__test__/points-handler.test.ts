@@ -168,7 +168,7 @@ describe('points handler tests', () => {
         },
     );
 
-    it.failing('should not report event as failed if the mutation was not triggered well', async () => {
+    it('should not report event as failed if the mutation was not triggered well', async () => {
         const { batchItemFailures } = await buildPointsHandler(
             resolvingPointsClient,
             resolvingDevicesClient,
