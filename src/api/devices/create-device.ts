@@ -23,6 +23,7 @@ export async function createDevice(
 }
 
 export function buildDevice(id: string, creatorID: string, location: T22LocationInput): T22Device {
+    console.log('Creating device at location', JSON.stringify(location));
     const createdDate = Date.now();
     return {
         id,
