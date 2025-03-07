@@ -1,6 +1,16 @@
 import { deviceCreated } from '../device-created';
 import { rejectingDevicesClient, resolvingDevicesClient } from '../../clients/__mocks__/devices-client';
 
+const mockTimestamp = 1577857100000;
+
+beforeAll(() => {
+    jest.useFakeTimers().setSystemTime(new Date(mockTimestamp));
+});
+
+afterAll(() => {
+    jest.useRealTimers();
+});
+
 describe('device created tests', () => {
     const newDevice = {
         id: 'i return two devices. first...',
@@ -14,10 +24,24 @@ describe('device created tests', () => {
     it('should return the created device', async () => {
         const response = await deviceCreated(resolvingDevicesClient, { device: newDevice });
 
-        expect(response).toEqual(newDevice);
+        expect(response).toEqual({
+            id: 'i return two devices. first...',
+            createdDate: 1577857100000,
+            lastUpdate: 1577857100000,
+            creatorID: 'i created the first device',
+            location: { lat: 1, lon: 0 },
+            approvals: 0,
+        });
 
         expect(resolvingDevicesClient.create).toHaveBeenCalledTimes(1);
-        expect(resolvingDevicesClient.create).toHaveBeenCalledWith(newDevice);
+        expect(resolvingDevicesClient.create).toHaveBeenCalledWith({
+            id: 'i return two devices. first...',
+            createdDate: 1577857100000,
+            lastUpdate: 1577857100000,
+            creatorID: 'i created the first device',
+            location: { lat: 1, lon: 0 },
+            approvals: 0,
+        });
     });
 
     it('should throw error', async () => {
