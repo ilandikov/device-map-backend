@@ -1,7 +1,7 @@
 import { SQSBatchResponse, SQSEvent } from 'aws-lambda';
 import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { DynamoDB } from 'aws-sdk';
-import { T22Device } from '@mancho-school-t22/graphql-types';
+import { T22DeviceCreatedInput } from '@mancho-school-t22/graphql-types';
 import { HttpRequest } from '@smithy/protocol-http';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { DevicesClient, devicesClient } from '../clients/devices-client';
@@ -51,7 +51,7 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
     };
 }
 
-async function sendT22DeviceCreatedMutation(input: { device: T22Device }, fetch: Fetch) {
+async function sendT22DeviceCreatedMutation(input: T22DeviceCreatedInput, fetch: Fetch) {
     // TODO the endpoint address has to go to the env
     const appSyncEndpoint = 'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql';
     const url = new URL(appSyncEndpoint);
