@@ -124,49 +124,46 @@ describe('points handler tests', () => {
         expect(resolvingDevicesClient.delete).toHaveBeenNthCalledWith(1, 'device-id-from-delete-device-event');
     });
 
-    it.failing(
-        'should handle create device event, call the device client and send device created mutation',
-        async () => {
-            const { batchItemFailures } = await buildPointsHandler(
-                resolvingPointsClient,
-                resolvingDevicesClient,
-                resolvingFetch,
-            )(createDevice);
+    it('should handle create device event, call the device client and send device created mutation', async () => {
+        const { batchItemFailures } = await buildPointsHandler(
+            resolvingPointsClient,
+            resolvingDevicesClient,
+            resolvingFetch,
+        )(createDevice);
 
-            expect(batchItemFailures).toEqual([]);
+        expect(batchItemFailures).toEqual([]);
 
-            const createdDevice = {
-                id: 'device-id-from-create-device-event',
-                creatorID: 'user-id-from-create-device-event',
-                approvals: 0,
-                createdDate: mockTimestamp,
-                lastUpdate: mockTimestamp,
-                location: { lat: 12.65432, lon: 8.860304 },
-            };
+        const createdDevice = {
+            id: 'device-id-from-create-device-event',
+            creatorID: 'user-id-from-create-device-event',
+            approvals: 0,
+            createdDate: mockTimestamp,
+            lastUpdate: mockTimestamp,
+            location: { lat: 12.65432, lon: 8.860304 },
+        };
 
-            expect(resolvingDevicesClient.create).toHaveBeenCalledTimes(1);
-            expect(resolvingDevicesClient.create).toHaveBeenNthCalledWith(1, createdDevice);
+        expect(resolvingDevicesClient.create).toHaveBeenCalledTimes(1);
+        expect(resolvingDevicesClient.create).toHaveBeenNthCalledWith(1, createdDevice);
 
-            expect(resolvingFetch).toHaveBeenCalledTimes(1);
-            expect(resolvingFetch).toHaveBeenNthCalledWith(
-                1,
-                'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql',
-                {
-                    method: 'POST',
-                    hostname: 'localhost',
-                    query: {},
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'x-api-key': 'da2-wp6rpppku5djvbs42rdd6rww6a',
-                        host: 'pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com',
-                    },
-                    body: '{"query":"\\nmutation T22DeviceCreated($input: T22DeviceCreatedInput!) {\\n    T22DeviceCreated(input: $input) {        \\n        id\\n        location {\\n            lat\\n            lon\\n        }\\n        createdDate\\n        creatorID\\n        approvals\\n        lastUpdate\\n    }\\n}","variables":{"input":{"device":{"id":"device-id-from-create-device-event","creatorID":"user-id-from-create-device-event","location":{"lon":8.860304,"lat":12.65432},"approvals":0,"createdDate":1577836800000,"lastUpdate":1577836800000}}}}',
-                    protocol: 'https:',
-                    path: '/graphql',
+        expect(resolvingFetch).toHaveBeenCalledTimes(1);
+        expect(resolvingFetch).toHaveBeenNthCalledWith(
+            1,
+            'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql',
+            {
+                method: 'POST',
+                hostname: 'localhost',
+                query: {},
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-key': 'da2-wp6rpppku5djvbs42rdd6rww6a',
+                    host: 'pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com',
                 },
-            );
-        },
-    );
+                body: '{"query":"\\nmutation T22DeviceCreated($input: T22DeviceCreatedInput!) {\\n    T22DeviceCreated(input: $input) {        \\n        id\\n        location {\\n            lat\\n            lon\\n        }\\n        createdDate\\n        creatorID\\n        approvals\\n        lastUpdate\\n    }\\n}","variables":{"input":{"device":{"id":"device-id-from-create-device-event","creatorID":"user-id-from-create-device-event","location":{"lon":8.860304,"lat":12.65432},"approvals":0,"createdDate":1577836800000,"lastUpdate":1577836800000}}}}',
+                protocol: 'https:',
+                path: '/graphql',
+            },
+        );
+    });
 
     it('should not report event as failed if the mutation was not triggered well', async () => {
         const { batchItemFailures } = await buildPointsHandler(
