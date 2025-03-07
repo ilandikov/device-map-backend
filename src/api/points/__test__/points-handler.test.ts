@@ -124,7 +124,7 @@ describe('points handler tests', () => {
         expect(resolvingDevicesClient.delete).toHaveBeenNthCalledWith(1, 'device-id-from-delete-device-event');
     });
 
-    it('should handle create device event, call the device client and send device created mutation', async () => {
+    it('should handle create device event and send device created mutation', async () => {
         const { batchItemFailures } = await buildPointsHandler(
             resolvingPointsClient,
             resolvingDevicesClient,
@@ -132,18 +132,6 @@ describe('points handler tests', () => {
         )(createDevice);
 
         expect(batchItemFailures).toEqual([]);
-
-        const createdDevice = {
-            id: 'device-id-from-create-device-event',
-            creatorID: 'user-id-from-create-device-event',
-            approvals: 0,
-            createdDate: mockTimestamp,
-            lastUpdate: mockTimestamp,
-            location: { lat: 12.65432, lon: 8.860304 },
-        };
-
-        expect(resolvingDevicesClient.create).toHaveBeenCalledTimes(1);
-        expect(resolvingDevicesClient.create).toHaveBeenNthCalledWith(1, createdDevice);
 
         expect(resolvingFetch).toHaveBeenCalledTimes(1);
         expect(resolvingFetch).toHaveBeenNthCalledWith(
