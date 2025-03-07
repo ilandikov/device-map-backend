@@ -35,6 +35,8 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
                     case DeviceEvent.CREATE: {
                         const newDevice = buildDevice(deviceID, userID, deviceEvent.location);
                         await devices.create(newDevice);
+                        // TODO remove this log
+                        console.log(`Created device with id ${newDevice.id} at location ${newDevice.location}`);
                         setTimeout(async () => {
                             await sendT22DeviceCreatedMutation(newDevice, fetch);
                         }, 1000);
