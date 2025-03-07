@@ -14,6 +14,9 @@ exports[`schema tests should verify mutation operations 1`] = `
   {
     "name": "T22DeviceCreated",
   },
+  {
+    "name": "T22DeviceCreated2",
+  },
 ]
 `;
 
@@ -38,6 +41,9 @@ exports[`schema tests should verify subscription operations 1`] = `
 [
   {
     "name": "T22OnDeviceCreation",
+  },
+  {
+    "name": "T22OnDeviceCreation2",
   },
 ]
 `;
@@ -193,6 +199,10 @@ exports[`schema tests should verify types 1`] = `
   {
     "fields": null,
     "name": "T22DeviceInput",
+  },
+  {
+    "fields": null,
+    "name": "T22DeviceCreatedInput2",
   },
 ]
 `;
