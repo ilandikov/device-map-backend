@@ -1,13 +1,9 @@
 import { v4 } from 'uuid';
-import {
-    T22CreateDeviceInput,
-    T22CreateDeviceResponse,
-    T22Device,
-    T22LocationInput,
-} from '@mancho-school-t22/graphql-types';
+import { T22CreateDeviceInput, T22CreateDeviceResponse } from '@mancho-school-t22/graphql-types';
 import { AppSyncIdentity } from 'aws-lambda';
 import { getUserID } from '../common/appsync-event-types';
 import { EventsClient } from '../clients/events-client';
+import { buildDevice } from './device-created';
 
 export async function createDevice(
     events: EventsClient,
@@ -20,16 +16,4 @@ export async function createDevice(
 
     // TODO this has to be removed and the only needed data to be returned is the device id, then buildDevice() has to be moved
     return { device: buildDevice(deviceID, getUserID(identity), createDeviceInput.location) };
-}
-
-export function buildDevice(id: string, creatorID: string, location: T22LocationInput): T22Device {
-    const createdDate = Date.now();
-    return {
-        id,
-        creatorID,
-        location,
-        approvals: 0,
-        createdDate: createdDate,
-        lastUpdate: createdDate,
-    };
 }

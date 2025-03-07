@@ -5,9 +5,9 @@ import { T22Device } from '@mancho-school-t22/graphql-types';
 import { HttpRequest } from '@smithy/protocol-http';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { DevicesClient, devicesClient } from '../clients/devices-client';
-import { buildDevice } from '../devices/create-device';
 import { PointsClient, pointsClient } from '../clients/points-client';
 import { DeviceEvent } from '../clients/device-event';
+import { buildDevice } from '../devices/device-created';
 
 export const handler = chainHandlers(defaultHandler, buildPointsHandler(pointsClient, devicesClient, fetch));
 
