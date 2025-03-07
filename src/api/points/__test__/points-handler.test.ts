@@ -146,7 +146,7 @@ describe('points handler tests', () => {
                     'x-api-key': 'da2-wp6rpppku5djvbs42rdd6rww6a',
                     host: 'pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com',
                 },
-                body: '{"query":"\\nmutation T22DeviceCreated2($input: T22DeviceCreatedInput2!) {\\n    T22DeviceCreated2(input: $input) {        \\n        id\\n        location {\\n            lat\\n            lon\\n        }\\n        creatorID\\n    }\\n}","variables":{"input":{"id":"device-id-from-create-device-event","creatorID":"user-id-from-create-device-event","location":{"lon":8.860304,"lat":12.65432}}}}',
+                body: '{"query":"\\nmutation T22DeviceCreated($input: T22DeviceCreatedInput!) {\\n    T22DeviceCreated(input: $input) {        \\n        id\\n        location {\\n            lat\\n            lon\\n        }\\n        createdDate\\n        creatorID\\n        approvals\\n        lastUpdate\\n    }\\n}","variables":{"input":{"device":{"id":"device-id-from-create-device-event","creatorID":"user-id-from-create-device-event","location":{"lon":8.860304,"lat":12.65432},"approvals":0,"createdDate":1577836800000,"lastUpdate":1577836800000}}}}',
                 protocol: 'https:',
                 path: '/graphql',
             },
