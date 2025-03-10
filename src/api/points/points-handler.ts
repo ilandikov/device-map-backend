@@ -32,7 +32,6 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
                         await devices.approve(deviceID);
                         break;
                     case DeviceEvent.CREATE: {
-                        // TODO this build device has to be removed after the new mutation is used
                         await sendT22DeviceCreatedMutation2(
                             { id: deviceID, creatorID: userID, location: deviceEvent.location },
                             fetch,
