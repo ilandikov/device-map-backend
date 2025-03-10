@@ -1,4 +1,4 @@
-import { deviceCreated } from '../device-created';
+import { deviceCreated2 } from '../device-created';
 import { rejectingDevicesClient, resolvingDevicesClient } from '../../clients/__mocks__/devices-client';
 
 const mockTimestamp = 1577857100000;
@@ -22,7 +22,11 @@ describe('device created tests', () => {
     };
 
     it('should return the created device', async () => {
-        const response = await deviceCreated(resolvingDevicesClient, { device: newDevice });
+        const response = await deviceCreated2(resolvingDevicesClient, {
+            id: { device: newDevice }.device.id,
+            creatorID: { device: newDevice }.device.creatorID,
+            location: { device: newDevice }.device.location,
+        });
 
         expect(response).toEqual({
             id: 'i return two devices. first...',
@@ -45,7 +49,12 @@ describe('device created tests', () => {
     });
 
     it('should throw error', async () => {
-        const deviceCreatedCall = async () => await deviceCreated(rejectingDevicesClient, { device: newDevice });
+        const deviceCreatedCall = async () =>
+            await deviceCreated2(rejectingDevicesClient, {
+                id: { device: newDevice }.device.id,
+                creatorID: { device: newDevice }.device.creatorID,
+                location: { device: newDevice }.device.location,
+            });
 
         await expect(deviceCreatedCall).rejects.toThrow('Could not create device in DB');
     });
