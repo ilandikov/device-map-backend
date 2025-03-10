@@ -2,7 +2,10 @@ import { T22Device, T22DeviceCreatedInput, T22LocationInput } from '@mancho-scho
 import { DevicesClient } from '../clients/devices-client';
 
 export async function deviceCreated(devices: DevicesClient, input: T22DeviceCreatedInput) {
-    const newDevice = buildDevice(input.device.id, input.device.creatorID, input.device.location);
+    const id = input.device.id;
+    const creatorID = input.device.creatorID;
+    const location = input.device.location;
+    const newDevice = buildDevice(id, creatorID, location);
     await devices.create(newDevice);
     return newDevice;
 }
