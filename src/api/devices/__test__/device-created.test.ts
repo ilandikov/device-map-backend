@@ -23,9 +23,9 @@ describe('device created tests', () => {
 
     it('should return the created device', async () => {
         const response = await deviceCreated2(resolvingDevicesClient, {
-            id: { device: newDevice }.device.id,
-            creatorID: { device: newDevice }.device.creatorID,
-            location: { device: newDevice }.device.location,
+            id: newDevice.id,
+            creatorID: newDevice.creatorID,
+            location: newDevice.location,
         });
 
         expect(response).toEqual({
@@ -51,9 +51,9 @@ describe('device created tests', () => {
     it('should throw error', async () => {
         const deviceCreatedCall = async () =>
             await deviceCreated2(rejectingDevicesClient, {
-                id: { device: newDevice }.device.id,
-                creatorID: { device: newDevice }.device.creatorID,
-                location: { device: newDevice }.device.location,
+                id: newDevice.id,
+                creatorID: newDevice.creatorID,
+                location: newDevice.location,
             });
 
         await expect(deviceCreatedCall).rejects.toThrow('Could not create device in DB');
