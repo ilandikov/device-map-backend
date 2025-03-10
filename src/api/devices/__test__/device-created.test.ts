@@ -12,34 +12,28 @@ afterAll(() => {
 });
 
 describe('device created tests', () => {
-    const newDevice = {
-        id: 'i return two devices. first...',
-        creatorID: 'i created the first device',
-        location: { lat: 1, lon: 0 },
-    };
-
     it('should return the created device', async () => {
         const response = await deviceCreated2(resolvingDevicesClient, {
-            id: newDevice.id,
-            creatorID: newDevice.creatorID,
-            location: newDevice.location,
+            id: 'create me',
+            creatorID: 'i created the device',
+            location: { lat: 1, lon: 0 },
         });
 
         expect(response).toEqual({
-            id: 'i return two devices. first...',
+            id: 'create me',
             createdDate: 1577857100000,
             lastUpdate: 1577857100000,
-            creatorID: 'i created the first device',
+            creatorID: 'i created the device',
             location: { lat: 1, lon: 0 },
             approvals: 0,
         });
 
         expect(resolvingDevicesClient.create).toHaveBeenCalledTimes(1);
         expect(resolvingDevicesClient.create).toHaveBeenCalledWith({
-            id: 'i return two devices. first...',
+            id: 'create me',
             createdDate: 1577857100000,
             lastUpdate: 1577857100000,
-            creatorID: 'i created the first device',
+            creatorID: 'i created the device',
             location: { lat: 1, lon: 0 },
             approvals: 0,
         });
@@ -48,9 +42,9 @@ describe('device created tests', () => {
     it('should throw error', async () => {
         const deviceCreatedCall = async () =>
             await deviceCreated2(rejectingDevicesClient, {
-                id: newDevice.id,
-                creatorID: newDevice.creatorID,
-                location: newDevice.location,
+                id: 'createMe',
+                creatorID: 'i created you',
+                location: { lat: 1, lon: 0 },
             });
 
         await expect(deviceCreatedCall).rejects.toThrow('Could not create device in DB');
