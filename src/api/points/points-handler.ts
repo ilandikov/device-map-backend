@@ -121,7 +121,10 @@ mutation T22DeviceCreated2($input: T22DeviceCreatedInput2!) {
             lat
             lon
         }
+        createdDate
         creatorID
+        approvals
+        lastUpdate
     }
 }`,
             variables: { input },
