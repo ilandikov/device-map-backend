@@ -1,8 +1,21 @@
-import { T22Device, T22DeviceCreatedInput, T22LocationInput } from '@mancho-school-t22/graphql-types';
+import {
+    T22Device,
+    T22DeviceCreatedInput,
+    T22DeviceCreatedInput2,
+    T22LocationInput,
+} from '@mancho-school-t22/graphql-types';
 import { DevicesClient } from '../clients/devices-client';
 
 export async function deviceCreated(devices: DevicesClient, input: T22DeviceCreatedInput) {
-    const newDevice = buildDevice(input.device.id, input.device.creatorID, input.device.location);
+    return await deviceCreated2(devices, {
+        id: input.device.id,
+        creatorID: input.device.creatorID,
+        location: input.device.location,
+    });
+}
+
+export async function deviceCreated2(devices: DevicesClient, input: T22DeviceCreatedInput2) {
+    const newDevice = buildDevice(input.id, input.creatorID, input.location);
     await devices.create(newDevice);
     return newDevice;
 }
