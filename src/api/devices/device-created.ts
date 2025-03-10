@@ -5,6 +5,10 @@ export async function deviceCreated(devices: DevicesClient, input: T22DeviceCrea
     const id = input.device.id;
     const creatorID = input.device.creatorID;
     const location = input.device.location;
+    return await deviceCreated2(devices, id, creatorID, location);
+}
+
+async function deviceCreated2(devices: DevicesClient, id: string, creatorID: string, location: T22LocationInput) {
     const newDevice = buildDevice(id, creatorID, location);
     await devices.create(newDevice);
     return newDevice;
