@@ -7,10 +7,11 @@ import {
 import { DevicesClient } from '../clients/devices-client';
 
 export async function deviceCreated(devices: DevicesClient, input: T22DeviceCreatedInput) {
-    const id = input.device.id;
-    const creatorID = input.device.creatorID;
-    const location = input.device.location;
-    return await deviceCreated2(devices, { id, creatorID, location });
+    return await deviceCreated2(devices, {
+        id: input.device.id,
+        creatorID: input.device.creatorID,
+        location: input.device.location,
+    });
 }
 
 async function deviceCreated2(devices: DevicesClient, input: T22DeviceCreatedInput2) {
