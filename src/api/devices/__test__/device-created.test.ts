@@ -1,4 +1,4 @@
-import { deviceCreated } from '../device-created';
+import { deviceCreated2 } from '../device-created';
 import { rejectingDevicesClient, resolvingDevicesClient } from '../../clients/__mocks__/devices-client';
 
 const mockTimestamp = 1577857100000;
@@ -12,40 +12,40 @@ afterAll(() => {
 });
 
 describe('device created tests', () => {
-    const newDevice = {
-        id: 'i return two devices. first...',
-        createdDate: 1736957513373,
-        lastUpdate: 1736957516684,
-        creatorID: 'i created the first device',
-        location: { lat: 1, lon: 0 },
-        approvals: 3,
-    };
-
     it('should return the created device', async () => {
-        const response = await deviceCreated(resolvingDevicesClient, { device: newDevice });
+        const response = await deviceCreated2(resolvingDevicesClient, {
+            id: 'create me',
+            creatorID: 'i created the device',
+            location: { lat: 1, lon: 0 },
+        });
 
         expect(response).toEqual({
-            id: 'i return two devices. first...',
+            id: 'create me',
             createdDate: 1577857100000,
             lastUpdate: 1577857100000,
-            creatorID: 'i created the first device',
+            creatorID: 'i created the device',
             location: { lat: 1, lon: 0 },
             approvals: 0,
         });
 
         expect(resolvingDevicesClient.create).toHaveBeenCalledTimes(1);
         expect(resolvingDevicesClient.create).toHaveBeenCalledWith({
-            id: 'i return two devices. first...',
+            id: 'create me',
             createdDate: 1577857100000,
             lastUpdate: 1577857100000,
-            creatorID: 'i created the first device',
+            creatorID: 'i created the device',
             location: { lat: 1, lon: 0 },
             approvals: 0,
         });
     });
 
     it('should throw error', async () => {
-        const deviceCreatedCall = async () => await deviceCreated(rejectingDevicesClient, { device: newDevice });
+        const deviceCreatedCall = async () =>
+            await deviceCreated2(rejectingDevicesClient, {
+                id: 'createMe',
+                creatorID: 'i created you',
+                location: { lat: 1, lon: 0 },
+            });
 
         await expect(deviceCreatedCall).rejects.toThrow('Could not create device in DB');
     });
