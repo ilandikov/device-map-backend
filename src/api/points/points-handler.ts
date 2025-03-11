@@ -32,7 +32,7 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
                         await devices.approve(deviceID);
                         break;
                     case DeviceEvent.CREATE: {
-                        await sendT22DeviceCreatedMutation2(
+                        await sendT22DeviceCreatedMutation(
                             { id: deviceID, creatorID: userID, location: deviceEvent.location },
                             fetch,
                         );
@@ -51,7 +51,7 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
     };
 }
 
-async function sendT22DeviceCreatedMutation2(input: T22DeviceCreatedInput, fetch: Fetch) {
+async function sendT22DeviceCreatedMutation(input: T22DeviceCreatedInput, fetch: Fetch) {
     // TODO the endpoint address has to go to the env
     const appSyncEndpoint = 'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql';
     const url = new URL(appSyncEndpoint);
