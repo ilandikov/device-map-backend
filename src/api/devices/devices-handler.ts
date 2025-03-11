@@ -29,7 +29,7 @@ interface DeviceResolvers extends ResolverMap {
     T22CreateDevice: Resolver<T22CreateDeviceInput, T22CreateDeviceResponse>;
     T22DeleteDevice: Resolver<T22DeleteDeviceInput, T22DeleteDeviceResponse>;
     T22ApproveDevice: Resolver<T22ApproveDeviceInput, T22ApproveDeviceResponse>;
-    T22DeviceCreated2: Resolver<T22DeviceCreatedInput, T22Device>;
+    T22DeviceCreated: Resolver<T22DeviceCreatedInput, T22Device>;
 }
 
 export const handler = chainHandlers(
@@ -40,6 +40,6 @@ export const handler = chainHandlers(
         T22CreateDevice: async (input, identity) => await createDevice(eventsClient, input, identity),
         T22DeleteDevice: async (input, identity) => await deleteDevice(eventsClient, input, identity),
         T22ApproveDevice: async (input, identity) => await approveDevice(eventsClient, input, identity),
-        T22DeviceCreated2: async (input) => await deviceCreated2(devicesClient, input),
+        T22DeviceCreated: async (input) => await deviceCreated2(devicesClient, input),
     }),
 );
