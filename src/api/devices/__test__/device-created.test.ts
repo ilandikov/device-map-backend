@@ -1,4 +1,4 @@
-import { deviceCreated2 } from '../device-created';
+import { deviceCreated } from '../device-created';
 import { rejectingDevicesClient, resolvingDevicesClient } from '../../clients/__mocks__/devices-client';
 
 const mockTimestamp = 1577857100000;
@@ -13,7 +13,7 @@ afterAll(() => {
 
 describe('device created tests', () => {
     it('should return the created device', async () => {
-        const response = await deviceCreated2(resolvingDevicesClient, {
+        const response = await deviceCreated(resolvingDevicesClient, {
             id: 'create me',
             creatorID: 'i created the device',
             location: { lat: 1, lon: 0 },
@@ -41,7 +41,7 @@ describe('device created tests', () => {
 
     it('should throw error', async () => {
         const deviceCreatedCall = async () =>
-            await deviceCreated2(rejectingDevicesClient, {
+            await deviceCreated(rejectingDevicesClient, {
                 id: 'createMe',
                 creatorID: 'i created you',
                 location: { lat: 1, lon: 0 },
