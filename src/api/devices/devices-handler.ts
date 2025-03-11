@@ -7,7 +7,7 @@ import {
     T22DeleteDeviceInput,
     T22DeleteDeviceResponse,
     T22Device,
-    T22DeviceCreatedInput2,
+    T22DeviceCreatedInput,
     T22GetDeviceInput,
     T22GetDeviceResponse,
     T22ListDevicesResponse,
@@ -29,7 +29,7 @@ interface DeviceResolvers extends ResolverMap {
     T22CreateDevice: Resolver<T22CreateDeviceInput, T22CreateDeviceResponse>;
     T22DeleteDevice: Resolver<T22DeleteDeviceInput, T22DeleteDeviceResponse>;
     T22ApproveDevice: Resolver<T22ApproveDeviceInput, T22ApproveDeviceResponse>;
-    T22DeviceCreated2: Resolver<T22DeviceCreatedInput2, T22Device>;
+    T22DeviceCreated2: Resolver<T22DeviceCreatedInput, T22Device>;
 }
 
 export const handler = chainHandlers(
