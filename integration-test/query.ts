@@ -16,12 +16,6 @@ export const createDeviceMutation = `mutation ($input: T22CreateDeviceRequestInp
     }
 }`;
 
-export const deviceCreatedMutation = `mutation T22DeviceCreated($input: T22DeviceCreatedInput!) {
-    T22DeviceCreated(input: $input) {
-        ${T22DeviceFields}
-    }
-}`;
-
 export const approveDeviceMutation = `mutation ($input: T22ApproveDeviceInput!) {
     T22ApproveDevice(input: $input) {
         id
