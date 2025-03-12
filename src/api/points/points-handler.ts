@@ -66,8 +66,8 @@ async function sendT22DeviceCreatedMutation(input: T22DeviceCreatedInput, fetch:
         },
         body: JSON.stringify({
             query: `
-mutation T22DeviceCreated($input: T22DeviceCreatedInput!) {
-    T22DeviceCreated(input: $input) {        
+mutation T22CreateDevice($input: T22CreateDeviceInput!) {
+    T22CreateDevice(input: $input) {        
         id
         location {
             lat
