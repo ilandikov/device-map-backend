@@ -48,7 +48,7 @@ describe('approve device - integration', () => {
         const createDeviceResponse = await sendRequestAndExpectValidResponse<T22CreateDeviceRequestResponse>({
             query: createDeviceMutation,
             input: { location: { lat: 12.65432, lon: 8.860304 } },
-            resolver: 'T22CreateDevice',
+            resolver: 'T22CreateDeviceRequest',
             user: testUser,
         });
 

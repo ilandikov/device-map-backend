@@ -3,7 +3,7 @@
 exports[`schema tests should verify mutation operations 1`] = `
 [
   {
-    "name": "T22CreateDevice",
+    "name": "T22CreateDeviceRequest",
   },
   {
     "name": "T22ApproveDevice",
@@ -12,10 +12,7 @@ exports[`schema tests should verify mutation operations 1`] = `
     "name": "T22DeleteDevice",
   },
   {
-    "name": "T22DeviceCreated",
-  },
-  {
-    "name": "T22DeviceCreated2",
+    "name": "T22CreateDevice",
   },
 ]
 `;
@@ -40,10 +37,7 @@ exports[`schema tests should verify query operations 1`] = `
 exports[`schema tests should verify subscription operations 1`] = `
 [
   {
-    "name": "T22OnDeviceCreation",
-  },
-  {
-    "name": "T22OnDeviceCreation2",
+    "name": "T22NotifyDeviceCreation",
   },
 ]
 `;
@@ -156,14 +150,14 @@ exports[`schema tests should verify types 1`] = `
   {
     "fields": [
       {
-        "name": "device",
+        "name": "id",
       },
     ],
-    "name": "T22CreateDeviceResponse",
+    "name": "T22CreateDeviceRequestResponse",
   },
   {
     "fields": null,
-    "name": "T22CreateDeviceInput",
+    "name": "T22CreateDeviceRequestInput",
   },
   {
     "fields": [
@@ -194,15 +188,7 @@ exports[`schema tests should verify types 1`] = `
   },
   {
     "fields": null,
-    "name": "T22DeviceCreatedInput",
-  },
-  {
-    "fields": null,
-    "name": "T22DeviceInput",
-  },
-  {
-    "fields": null,
-    "name": "T22DeviceCreatedInput2",
+    "name": "T22CreateDeviceInput",
   },
 ]
 `;

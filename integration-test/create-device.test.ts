@@ -25,7 +25,7 @@ describe('create device - integration', () => {
         const createDeviceResponse = await sendRequestAndExpectValidResponse<T22CreateDeviceRequestResponse>({
             query: createDeviceMutation,
             input: { location: { lat: 12.65432, lon: 8.860304 } },
-            resolver: 'T22CreateDevice',
+            resolver: 'T22CreateDeviceRequest',
             user: testUser,
         });
 
@@ -49,12 +49,12 @@ describe('create device - integration', () => {
                 user: null,
             },
             {
-                path: ['T22CreateDevice'],
+                path: ['T22CreateDeviceRequest'],
                 data: null,
                 errorType: 'Unauthorized',
                 errorInfo: null,
                 locations: [{ line: 2, column: 5, sourceName: null }],
-                message: 'Not Authorized to access T22CreateDevice on type Mutation',
+                message: 'Not Authorized to access T22CreateDeviceRequest on type Mutation',
             },
         );
     });

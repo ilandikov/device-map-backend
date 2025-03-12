@@ -12,7 +12,6 @@ export async function sendRequestAndExpectValidResponse<TResolverResponse>(reque
         return response.data[request.resolver] as TResolverResponse;
     }
 
-    console.log(JSON.stringify(response));
     expect(response).toEqual(
         'expected to get valid data, but received something else. check resolver and/or the response data. ',
     );
