@@ -1,6 +1,6 @@
 import { T22CreateDeviceRequestResponse } from '@mancho-school-t22/graphql-types';
 import { getUserID } from '../../common/appsync-event-types';
-import { createDevice } from '../create-device';
+import { createDeviceRequest } from '../create-device-request';
 import { rejectingEventsClient, resolvingEventsClient } from '../../clients/__mocks__/events-client';
 import { testIdentity } from './testHelpers';
 
@@ -22,7 +22,7 @@ describe('create device tests', () => {
             location: { lat: 1.864, lon: 9.731 },
         };
 
-        const returnedDevice = await createDevice(resolvingEventsClient, deviceInput, testIdentity);
+        const returnedDevice = await createDeviceRequest(resolvingEventsClient, deviceInput, testIdentity);
 
         expect(returnedDevice).toEqual<T22CreateDeviceRequestResponse>({ id: 'mocked id from uuid.v4()' });
 
@@ -43,7 +43,8 @@ describe('create device tests', () => {
             location: { lat: 0, lon: 0 },
         };
 
-        const createDeviceCall = async () => await createDevice(rejectingEventsClient, deviceInput, testIdentity);
+        const createDeviceCall = async () =>
+            await createDeviceRequest(rejectingEventsClient, deviceInput, testIdentity);
 
         await expect(createDeviceCall).rejects.toThrow('Could not create CREATE DEVICE event');
     });

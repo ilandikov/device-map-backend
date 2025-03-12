@@ -4,7 +4,7 @@ import { AppSyncIdentity } from 'aws-lambda';
 import { getUserID } from '../common/appsync-event-types';
 import { EventsClient } from '../clients/events-client';
 
-export async function createDevice(
+export async function createDeviceRequest(
     events: EventsClient,
     createDeviceInput: T22CreateDeviceRequestInput,
     identity: AppSyncIdentity,

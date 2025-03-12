@@ -9,7 +9,7 @@ describe('create-device', () => {
         // expect.assertions(1);
 
         try {
-            require('../create-device');
+            require('../create-device-request');
         } catch (err: any) {
             expect(err.message).toEqual('DEVICES_TABLE_NAME environment variable must be provided.');
         }
@@ -21,6 +21,6 @@ describe('create-device', () => {
             STAGE: 'STAGE',
         };
 
-        require('../create-device');
+        require('../create-device-request');
     });
 });
