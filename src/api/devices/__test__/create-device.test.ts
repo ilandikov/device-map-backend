@@ -11,7 +11,7 @@ afterAll(() => {
     jest.useRealTimers();
 });
 
-describe('device created tests', () => {
+describe('crete device tests', () => {
     it('should return the created device', async () => {
         const response = await createDevice(resolvingDevicesClient, {
             id: 'create me',
