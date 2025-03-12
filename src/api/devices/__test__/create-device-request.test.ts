@@ -8,7 +8,7 @@ jest.mock('uuid', () => ({
     v4: () => 'mocked id from uuid.v4()',
 }));
 
-describe('create device tests', () => {
+describe('create device request tests', () => {
     beforeAll(() => {
         jest.useFakeTimers().setSystemTime(new Date(1577836800000));
     });
