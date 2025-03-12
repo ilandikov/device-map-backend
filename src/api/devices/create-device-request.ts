@@ -1,8 +1,8 @@
 import { v4 } from 'uuid';
 import { T22CreateDeviceRequestInput, T22CreateDeviceRequestResponse } from '@mancho-school-t22/graphql-types';
 import { AppSyncIdentity } from 'aws-lambda';
-import { getUserID } from '../common/appsync-event-types';
 import { EventsClient } from '../clients/events-client';
+import { getUserID } from '../common/get-user-id';
 
 export async function createDeviceRequest(
     events: EventsClient,
