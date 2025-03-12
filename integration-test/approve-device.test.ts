@@ -1,6 +1,6 @@
 import {
     T22ApproveDeviceResponse,
-    T22CreateDeviceResponse,
+    T22CreateDeviceRequestResponse,
     T22DeleteDeviceResponse,
     T22GetDeviceResponse,
     T22GetUserResponse,
@@ -45,14 +45,14 @@ describe('approve device - integration', () => {
     let createdDeviceId = '';
 
     beforeEach(async () => {
-        const createDeviceResponse = await sendRequestAndExpectValidResponse<T22CreateDeviceResponse>({
+        const createDeviceResponse = await sendRequestAndExpectValidResponse<T22CreateDeviceRequestResponse>({
             query: createDeviceMutation,
             input: { location: { lat: 12.65432, lon: 8.860304 } },
             resolver: 'T22CreateDevice',
             user: testUser,
         });
 
-        createdDeviceId = createDeviceResponse.device.id;
+        createdDeviceId = createDeviceResponse.id;
     });
 
     afterEach(async () => {
