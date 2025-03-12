@@ -7,7 +7,7 @@ export async function deviceCreated(devices: DevicesClient, input: T22CreateDevi
     return newDevice;
 }
 
-export function buildDevice(id: string, creatorID: string, location: T22LocationInput): T22Device {
+function buildDevice(id: string, creatorID: string, location: T22LocationInput): T22Device {
     const createdDate = Date.now();
     return {
         id,
