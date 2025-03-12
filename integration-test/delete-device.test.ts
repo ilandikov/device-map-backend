@@ -1,18 +1,19 @@
-import { T22CreateDeviceResponse, T22DeleteDeviceResponse } from '@mancho-school-t22/graphql-types';
+import { T22DeleteDeviceResponse } from '@mancho-school-t22/graphql-types';
+import { T22CreateDeviceRequestResponse } from '@mancho-school-t22/graphql-types';
 import { createDeviceMutation, deleteDeviceMutation } from './query';
 import { anotherTestUser, testUser } from './cognito-helpers';
 import { sendRequestAndExpectError, sendRequestAndExpectValidResponse } from './test-helpers';
 
 describe('delete device - integration', () => {
     it('should delete a device', async () => {
-        const createDeviceResponse = await sendRequestAndExpectValidResponse<T22CreateDeviceResponse>({
+        const createDeviceResponse = await sendRequestAndExpectValidResponse<T22CreateDeviceRequestResponse>({
             query: createDeviceMutation,
             input: { location: { lat: 12.65432, lon: 8.860304 } },
             resolver: 'T22CreateDevice',
             user: testUser,
         });
 
-        const idToDelete = createDeviceResponse.device.id;
+        const idToDelete = createDeviceResponse.id;
 
         await sendRequestAndExpectError(
             {
