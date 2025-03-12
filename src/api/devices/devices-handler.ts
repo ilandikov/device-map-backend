@@ -21,7 +21,7 @@ import { listDevices } from './list-devices';
 import { deleteDevice } from './delete-device';
 import { approveDevice } from './approve-device';
 import { getDevice } from './get-device';
-import { deviceCreated } from './device-created';
+import { createDevice } from './create-device';
 
 interface DeviceResolvers extends ResolverMap {
     T22ListDevices: Resolver<void, T22ListDevicesResponse>;
@@ -40,6 +40,6 @@ export const handler = chainHandlers(
         T22CreateDeviceRequest: async (input, identity) => await createDeviceRequest(eventsClient, input, identity),
         T22DeleteDevice: async (input, identity) => await deleteDevice(eventsClient, input, identity),
         T22ApproveDevice: async (input, identity) => await approveDevice(eventsClient, input, identity),
-        T22CreateDevice: async (input) => await deviceCreated(devicesClient, input),
+        T22CreateDevice: async (input) => await createDevice(devicesClient, input),
     }),
 );
