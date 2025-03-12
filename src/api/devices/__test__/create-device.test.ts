@@ -1,78 +1,52 @@
-import { T22CreateDeviceRequestResponse } from '@mancho-school-t22/graphql-types';
-import { getUserID } from '../../common/appsync-event-types';
 import { createDevice } from '../create-device';
-import { rejectingEventsClient, resolvingEventsClient } from '../../clients/__mocks__/events-client';
-import { testIdentity } from './testHelpers';
+import { rejectingDevicesClient, resolvingDevicesClient } from '../../clients/__mocks__/devices-client';
 
-jest.mock('uuid', () => ({
-    v4: () => 'mocked id from uuid.v4()',
-}));
+const mockTimestamp = 1577857100000;
 
-describe('create device tests', () => {
-    beforeAll(() => {
-        jest.useFakeTimers().setSystemTime(new Date(1577836800000));
-    });
+beforeAll(() => {
+    jest.useFakeTimers().setSystemTime(new Date(mockTimestamp));
+});
 
-    afterAll(() => {
-        jest.useRealTimers();
-    });
+afterAll(() => {
+    jest.useRealTimers();
+});
 
+describe('crete device tests', () => {
     it('should return the created device', async () => {
-        const deviceInput = {
-            location: { lat: 1.864, lon: 9.731 },
-        };
+        const response = await createDevice(resolvingDevicesClient, {
+            id: 'create me',
+            creatorID: 'i created the device',
+            location: { lat: 1, lon: 0 },
+        });
 
-        const returnedDevice = await createDevice(resolvingEventsClient, deviceInput, testIdentity);
+        expect(response).toEqual({
+            id: 'create me',
+            createdDate: 1577857100000,
+            lastUpdate: 1577857100000,
+            creatorID: 'i created the device',
+            location: { lat: 1, lon: 0 },
+            approvals: 0,
+        });
 
-        expect(returnedDevice).toEqual<T22CreateDeviceRequestResponse>({ id: 'mocked id from uuid.v4()' });
-
-        expect(resolvingEventsClient.createDevice).toHaveBeenCalledTimes(1);
-        expect(resolvingEventsClient.createDevice).toHaveBeenNthCalledWith(
-            1,
-            'mocked id from uuid.v4()',
-            'd63b43e5-b1d7-4574-b612-bb692135b820',
-            {
-                lat: 1.864,
-                lon: 9.731,
-            },
-        );
+        expect(resolvingDevicesClient.create).toHaveBeenCalledTimes(1);
+        expect(resolvingDevicesClient.create).toHaveBeenCalledWith({
+            id: 'create me',
+            createdDate: 1577857100000,
+            lastUpdate: 1577857100000,
+            creatorID: 'i created the device',
+            location: { lat: 1, lon: 0 },
+            approvals: 0,
+        });
     });
 
     it('should throw error', async () => {
-        const deviceInput = {
-            location: { lat: 0, lon: 0 },
-        };
+        const deviceCreatedCall = async () =>
+            await createDevice(rejectingDevicesClient, {
+                id: 'createMe',
+                creatorID: 'i created you',
+                location: { lat: 1, lon: 0 },
+            });
 
-        const createDeviceCall = async () => await createDevice(rejectingEventsClient, deviceInput, testIdentity);
-
-        await expect(createDeviceCall).rejects.toThrow('Could not create CREATE DEVICE event');
-    });
-});
-
-describe('getUserId() tests', () => {
-    it('should throw error when the subscription is undefined', () => {
-        expect(() => getUserID()).toThrow(new Error('Error! Identity object is missing'));
-    });
-
-    it('should throw error for a non IAM identity', () => {
-        const identityWithoutSub = { ...testIdentity } as any;
-        delete identityWithoutSub['cognitoIdentityAuthProvider'];
-
-        expect(() => getUserID(identityWithoutSub)).toThrow(
-            new Error('Error! cognitoIdentityAuthProvider field is missing the sub field!'),
-        );
-    });
-
-    it('should throw error when UUID is missing', () => {
-        const authProviderWithoutUUID = { ...testIdentity, cognitoIdentityAuthProvider: 'no uuid here' } as any;
-
-        expect(() => getUserID(authProviderWithoutUUID)).toThrow(
-            new Error('Error! UUID not found in cognitoIdentityAuthProvider field!'),
-        );
-    });
-
-    it('should provide user id from the event', () => {
-        const userID = getUserID(testIdentity);
-        expect(userID).toEqual('d63b43e5-b1d7-4574-b612-bb692135b820');
+        await expect(deviceCreatedCall).rejects.toThrow('Could not create device in DB');
     });
 });
