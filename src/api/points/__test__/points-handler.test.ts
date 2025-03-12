@@ -2,13 +2,7 @@ import { buildPointsHandler } from '../points-handler';
 import { rejectingPointsClient, resolvingPointsClient } from '../../clients/__mocks__/points-client';
 import { resolvingDevicesClient } from '../../clients/__mocks__/devices-client';
 import { rejectingFetch, resolvingFetch } from '../../clients/__mocks__/fetch';
-import {
-    approveAndDeleteDevice,
-    approveDevice,
-    createDevice,
-    noDetails,
-    twoApproveDevices,
-} from './sqs-event-test-helpers';
+import { approveDevice, createDevice, deleteDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
 
 const mockTimestamp = 1577836800000;
 
@@ -50,6 +44,9 @@ describe('points handler tests', () => {
             'user-id-from-approve-device-event',
             10,
         );
+
+        expect(resolvingDevicesClient.approve).toHaveBeenCalledTimes(1);
+        expect(resolvingDevicesClient.approve).toHaveBeenCalledWith('device-id-from-approve-device-event');
     });
 
     it('should report failed approve device event', async () => {
@@ -96,12 +93,12 @@ describe('points handler tests', () => {
         );
     });
 
-    it('should handle approve device event and skip delete device event', async () => {
+    it('should handle approve device event', async () => {
         const { batchItemFailures } = await buildPointsHandler(
             resolvingPointsClient,
             resolvingDevicesClient,
             resolvingFetch,
-        )(approveAndDeleteDevice);
+        )(approveDevice);
 
         expect(batchItemFailures).toEqual([]);
 
@@ -114,7 +111,20 @@ describe('points handler tests', () => {
         );
     });
 
-    it('should handle create device event, call the device client and send device created mutation', async () => {
+    it('should handle delete device event', async () => {
+        const { batchItemFailures } = await buildPointsHandler(
+            resolvingPointsClient,
+            resolvingDevicesClient,
+            resolvingFetch,
+        )(deleteDevice);
+
+        expect(batchItemFailures).toEqual([]);
+
+        expect(resolvingDevicesClient.delete).toHaveBeenCalledTimes(1);
+        expect(resolvingDevicesClient.delete).toHaveBeenNthCalledWith(1, 'device-id-from-delete-device-event');
+    });
+
+    it('should handle create device event and send device created mutation', async () => {
         const { batchItemFailures } = await buildPointsHandler(
             resolvingPointsClient,
             resolvingDevicesClient,
@@ -122,18 +132,6 @@ describe('points handler tests', () => {
         )(createDevice);
 
         expect(batchItemFailures).toEqual([]);
-
-        const createdDevice = {
-            id: 'device-id-from-create-device-event',
-            creatorID: 'user-id-from-create-device-event',
-            approvals: 0,
-            createdDate: mockTimestamp,
-            lastUpdate: mockTimestamp,
-            location: { lat: 12.65432, lon: 8.860304 },
-        };
-
-        expect(resolvingDevicesClient.create).toHaveBeenCalledTimes(1);
-        expect(resolvingDevicesClient.create).toHaveBeenNthCalledWith(1, createdDevice);
 
         expect(resolvingFetch).toHaveBeenCalledTimes(1);
         expect(resolvingFetch).toHaveBeenNthCalledWith(
@@ -148,7 +146,7 @@ describe('points handler tests', () => {
                     'x-api-key': 'da2-wp6rpppku5djvbs42rdd6rww6a',
                     host: 'pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com',
                 },
-                body: '{"query":"\\nmutation T22DeviceCreated($input: T22DeviceCreatedInput!) {\\n    T22DeviceCreated(input: $input) {        \\n        id\\n        location {\\n            lat\\n            lon\\n        }\\n        createdDate\\n        creatorID\\n        approvals\\n        lastUpdate\\n    }\\n}","variables":{"input":{"device":{"id":"device-id-from-create-device-event","creatorID":"user-id-from-create-device-event","location":{"lon":8.860304,"lat":12.65432},"approvals":0,"createdDate":1577836800000,"lastUpdate":1577836800000}}}}',
+                body: '{"query":"\\nmutation T22CreateDevice($input: T22CreateDeviceInput!) {\\n    T22CreateDevice(input: $input) {        \\n        id\\n        location {\\n            lat\\n            lon\\n        }\\n        createdDate\\n        creatorID\\n        approvals\\n        lastUpdate\\n    }\\n}","variables":{"input":{"id":"device-id-from-create-device-event","creatorID":"user-id-from-create-device-event","location":{"lon":8.860304,"lat":12.65432}}}}',
                 protocol: 'https:',
                 path: '/graphql',
             },

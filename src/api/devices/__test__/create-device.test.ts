@@ -1,4 +1,4 @@
-import { T22CreateDeviceResponse } from '@mancho-school-t22/graphql-types';
+import { T22CreateDeviceRequestResponse } from '@mancho-school-t22/graphql-types';
 import { getUserID } from '../../common/appsync-event-types';
 import { createDevice } from '../create-device';
 import { rejectingEventsClient, resolvingEventsClient } from '../../clients/__mocks__/events-client';
@@ -24,22 +24,18 @@ describe('create device tests', () => {
 
         const returnedDevice = await createDevice(resolvingEventsClient, deviceInput, testIdentity);
 
-        const expectedDevice = {
-            id: 'mocked id from uuid.v4()',
-            location: {
+        expect(returnedDevice).toEqual<T22CreateDeviceRequestResponse>({ id: 'mocked id from uuid.v4()' });
+
+        expect(resolvingEventsClient.createDevice).toHaveBeenCalledTimes(1);
+        expect(resolvingEventsClient.createDevice).toHaveBeenNthCalledWith(
+            1,
+            'mocked id from uuid.v4()',
+            'd63b43e5-b1d7-4574-b612-bb692135b820',
+            {
                 lat: 1.864,
                 lon: 9.731,
             },
-            createdDate: 1577836800000,
-            creatorID: 'd63b43e5-b1d7-4574-b612-bb692135b820',
-            lastUpdate: 1577836800000,
-            approvals: 0,
-        };
-
-        expect(returnedDevice).toEqual<T22CreateDeviceResponse>({ device: expectedDevice });
-
-        expect(resolvingEventsClient.createDevice).toHaveBeenCalledTimes(1);
-        expect(resolvingEventsClient.createDevice).toHaveBeenNthCalledWith(1, expectedDevice);
+        );
     });
 
     it('should throw error', async () => {

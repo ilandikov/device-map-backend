@@ -1,12 +1,12 @@
 import { SQSBatchResponse, SQSEvent } from 'aws-lambda';
 import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { DynamoDB } from 'aws-sdk';
-import { T22Device } from '@mancho-school-t22/graphql-types';
 import { HttpRequest } from '@smithy/protocol-http';
+import { T22CreateDeviceInput } from '@mancho-school-t22/graphql-types';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { DevicesClient, devicesClient } from '../clients/devices-client';
-import { buildDevice } from '../devices/create-device';
 import { PointsClient, pointsClient } from '../clients/points-client';
+import { DeviceEvent } from '../clients/device-event';
 
 export const handler = chainHandlers(defaultHandler, buildPointsHandler(pointsClient, devicesClient, fetch));
 
@@ -27,22 +27,20 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
                 const userID = deviceEvent.userID.split('#')[1];
 
                 switch (deviceEvent.event) {
-                    case 'APPROVE':
+                    case DeviceEvent.APPROVE:
                         await points.forDeviceApproval(deviceID, userID, 10);
+                        await devices.approve(deviceID);
                         break;
-                    case 'CREATE': {
-                        const newDevice = buildDevice(deviceID, userID, deviceEvent.location);
-                        await devices.create(newDevice);
-                        try {
-                            console.log('Sending device created mutation');
-                            await sendT22DeviceCreatedMutation(newDevice, fetch);
-                            console.log('Device created mutation was executed successfully');
-                        } catch (error) {
-                            console.log('Error sending device created mutation:');
-                            console.log(error);
-                        }
+                    case DeviceEvent.CREATE: {
+                        await sendT22DeviceCreatedMutation(
+                            { id: deviceID, creatorID: userID, location: deviceEvent.location },
+                            fetch,
+                        );
                         break;
                     }
+                    case DeviceEvent.DELETE:
+                        await devices.delete(deviceID);
+                        break;
                 }
             } catch (error) {
                 batchItemFailures.push({ itemIdentifier: record.messageId });
@@ -53,7 +51,7 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
     };
 }
 
-async function sendT22DeviceCreatedMutation(newDevice: T22Device, fetch: Fetch) {
+async function sendT22DeviceCreatedMutation(input: T22CreateDeviceInput, fetch: Fetch) {
     // TODO the endpoint address has to go to the env
     const appSyncEndpoint = 'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql';
     const url = new URL(appSyncEndpoint);
@@ -68,8 +66,8 @@ async function sendT22DeviceCreatedMutation(newDevice: T22Device, fetch: Fetch) 
         },
         body: JSON.stringify({
             query: `
-mutation T22DeviceCreated($input: T22DeviceCreatedInput!) {
-    T22DeviceCreated(input: $input) {        
+mutation T22CreateDevice($input: T22CreateDeviceInput!) {
+    T22CreateDevice(input: $input) {        
         id
         location {
             lat
@@ -81,11 +79,18 @@ mutation T22DeviceCreated($input: T22DeviceCreatedInput!) {
         lastUpdate
     }
 }`,
-            variables: { input: { device: newDevice } },
+            variables: { input },
         }),
     });
 
-    const response = await fetch(appSyncEndpoint, httpRequest);
-    const data = await response.json();
-    console.log(JSON.stringify(data));
+    try {
+        console.log('Sending device created mutation:');
+        const response = await fetch(appSyncEndpoint, httpRequest);
+        const data = await response.json();
+        console.log('Device created mutation was executed successfully:');
+        console.log(JSON.stringify(data));
+    } catch (error) {
+        console.log('Error sending device created mutation:');
+        console.log(error);
+    }
 }
