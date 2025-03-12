@@ -22,9 +22,9 @@ describe('create device tests', () => {
             location: { lat: 1.864, lon: 9.731 },
         };
 
-        const returnedDevice = await createDeviceRequest(resolvingEventsClient, deviceInput, testIdentity);
+        const response = await createDeviceRequest(resolvingEventsClient, deviceInput, testIdentity);
 
-        expect(returnedDevice).toEqual<T22CreateDeviceRequestResponse>({ id: 'mocked id from uuid.v4()' });
+        expect(response).toEqual<T22CreateDeviceRequestResponse>({ id: 'mocked id from uuid.v4()' });
 
         expect(resolvingEventsClient.createDevice).toHaveBeenCalledTimes(1);
         expect(resolvingEventsClient.createDevice).toHaveBeenNthCalledWith(
