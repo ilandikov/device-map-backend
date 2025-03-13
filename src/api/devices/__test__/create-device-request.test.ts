@@ -7,21 +7,17 @@ jest.mock('uuid', () => ({
     v4: () => 'mocked id from uuid.v4()',
 }));
 
-describe('create device request tests', () => {
-    beforeAll(() => {
-        jest.useFakeTimers().setSystemTime(new Date(1577836800000));
-    });
+beforeEach(() => {
+    jest.clearAllMocks();
+});
 
-    afterAll(() => {
-        jest.useRealTimers();
-    });
+describe('create device request tests', () => {
+    const createDeviceInput = {
+        location: { lat: 1.864, lon: 9.731 },
+    };
 
     it('should return the created device', async () => {
-        const deviceInput = {
-            location: { lat: 1.864, lon: 9.731 },
-        };
-
-        const response = await createDeviceRequest(resolvingEventsClient, deviceInput, testIdentity);
+        const response = await createDeviceRequest(resolvingEventsClient, createDeviceInput, testIdentity);
 
         expect(response).toEqual<T22CreateDeviceRequestResponse>({ id: 'mocked id from uuid.v4()' });
 
@@ -38,13 +34,8 @@ describe('create device request tests', () => {
     });
 
     it('should throw error', async () => {
-        const deviceInput = {
-            location: { lat: 0, lon: 0 },
-        };
+        const call = async () => await createDeviceRequest(rejectingEventsClient, createDeviceInput, testIdentity);
 
-        const createDeviceCall = async () =>
-            await createDeviceRequest(rejectingEventsClient, deviceInput, testIdentity);
-
-        await expect(createDeviceCall).rejects.toThrow('Could not create CREATE DEVICE event');
+        await expect(call).rejects.toThrow('Could not create CREATE DEVICE event');
     });
 });

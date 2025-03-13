@@ -11,6 +11,10 @@ afterAll(() => {
     jest.useRealTimers();
 });
 
+beforeEach(() => {
+    jest.clearAllMocks();
+});
+
 describe('crete device tests', () => {
     it('should return the created device', async () => {
         const response = await createDevice(resolvingDevicesClient, {

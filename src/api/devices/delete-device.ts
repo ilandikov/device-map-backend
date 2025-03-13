@@ -1,14 +1,12 @@
 import { T22DeleteDeviceInput, T22DeleteDeviceResponse } from '@mancho-school-t22/graphql-types';
-import { AppSyncIdentity } from 'aws-lambda';
-import { EventsClient } from '../clients/events-client';
-import { getUserID } from '../common/get-user-id';
+import { DevicesClient } from '../clients/devices-client';
 
 export async function deleteDevice(
-    events: EventsClient,
-    deleteDeviceInput: T22DeleteDeviceInput,
-    identity: AppSyncIdentity,
+    devices: DevicesClient,
+    input: T22DeleteDeviceInput,
 ): Promise<T22DeleteDeviceResponse> {
-    await events.deleteDevice(deleteDeviceInput.id, getUserID(identity));
+    const deviceID = input.id;
+    await devices.delete(deviceID);
 
-    return { id: deleteDeviceInput.id };
+    return { id: deviceID };
 }
