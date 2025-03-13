@@ -1,29 +1,19 @@
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
 
-validateEnvironmentVariables(['USERS_TABLE_NAME', 'DEVICE_EVENTS_TABLE_NAME']);
+validateEnvironmentVariables(['USERS_TABLE_NAME']);
 
-const { USERS_TABLE_NAME, DEVICE_EVENTS_TABLE_NAME } = process.env;
+const { USERS_TABLE_NAME } = process.env;
 
 export interface PointsClient {
-    forDeviceApproval: (deviceID: string, userID: string, points: number) => Promise<void>;
+    forDeviceApproval: (userID: string, points: number) => Promise<void>;
 }
 
 export const pointsClient: PointsClient = {
-    forDeviceApproval: (deviceID, userID, points) =>
+    forDeviceApproval: (userID, points) =>
         new DocumentClient()
             .transactWrite({
                 TransactItems: [
-                    {
-                        Update: {
-                            TableName: `${DEVICE_EVENTS_TABLE_NAME}`,
-                            Key: { deviceID, userID },
-                            // This restricts event processing more than one time
-                            ConditionExpression: 'attribute_not_exists(processedDate)',
-                            UpdateExpression: 'SET processedDate = :timestamp',
-                            ExpressionAttributeValues: { ':timestamp': Date.now() },
-                        },
-                    },
                     {
                         Update: {
                             TableName: `${USERS_TABLE_NAME}`,

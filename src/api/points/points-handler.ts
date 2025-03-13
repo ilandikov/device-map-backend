@@ -27,7 +27,7 @@ export function buildPointsHandler(points: PointsClient, fetch: Fetch): SQSHandl
 
                 switch (deviceEvent.event) {
                     case DeviceEvent.APPROVE:
-                        await points.forDeviceApproval(deviceID, userID, 10);
+                        await points.forDeviceApproval(userID, 10);
                         await sendInternalMutation<T22ApproveDeviceInput>(
                             approveDeviceMutation,
                             {

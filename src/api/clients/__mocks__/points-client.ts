@@ -1,7 +1,7 @@
 import { PointsClient } from '../points-client';
 
 export const resolvingPointsClient: jest.Mocked<PointsClient> = {
-    forDeviceApproval: jest.fn((_, __, ___) => Promise.resolve()),
+    forDeviceApproval: jest.fn((_, __) => Promise.resolve()),
 };
 
 export const rejectingPointsClient: PointsClient = {
