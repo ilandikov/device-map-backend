@@ -22,5 +22,8 @@ export const pointsClient: PointsClient = {
             })
             .promise()
             // TODO add type guards and check !result.Attributes
-            .then((result) => result.Attributes as T22User),
+            .then((result) => {
+                console.log('from pointsClient.forDeviceApproval():', result);
+                return result.Attributes as T22User;
+            }),
 };
