@@ -203,21 +203,9 @@ mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingFetcher).toHaveBeenCalledTimes(1);
-        expect(resolvingFetcher).toHaveBeenNthCalledWith(
-            1,
-            'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql',
+        testSentMutations([
             {
-                method: 'POST',
-                hostname: 'localhost',
-                query: {},
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-api-key': 'da2-wp6rpppku5djvbs42rdd6rww6a',
-                    host: 'pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com',
-                },
-                body: JSON.stringify({
-                    query: `
+                query: `
 mutation T22CreateDevice($input: T22CreateDeviceInput!) {
     T22CreateDevice(input: $input) {        
         id
@@ -231,18 +219,13 @@ mutation T22CreateDevice($input: T22CreateDeviceInput!) {
         lastUpdate
     }
 }`,
-                    variables: {
-                        input: {
-                            id: 'device-id-from-create-device-event',
-                            creatorID: 'user-id-from-create-device-event',
-                            location: { lon: 8.860304, lat: 12.65432 },
-                        },
-                    },
-                }),
-                protocol: 'https:',
-                path: '/graphql',
+                input: {
+                    id: 'device-id-from-create-device-event',
+                    creatorID: 'user-id-from-create-device-event',
+                    location: { lon: 8.860304, lat: 12.65432 },
+                },
             },
-        );
+        ]);
     });
 
     it('should report event as failed if the mutation was not triggered well', async () => {
