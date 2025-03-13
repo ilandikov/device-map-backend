@@ -77,7 +77,7 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-approve-device-event' }]);
 
-        expect(resolvingFetcher).toHaveBeenCalledTimes(0);
+        testSentMutations([]);
     });
 
     it('should report unknown event', async () => {
@@ -85,7 +85,7 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
 
-        expect(resolvingFetcher).toHaveBeenCalledTimes(0);
+        testSentMutations([]);
     });
 
     it('should handle approve device events', async () => {
