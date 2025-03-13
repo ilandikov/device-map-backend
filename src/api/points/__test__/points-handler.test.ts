@@ -1,6 +1,5 @@
 import { buildPointsHandler } from '../points-handler';
 import { rejectingPointsClient, resolvingPointsClient } from '../../clients/__mocks__/points-client';
-import { resolvingDevicesClient } from '../../clients/__mocks__/devices-client';
 import { rejectingFetch, resolvingFetch } from '../../clients/__mocks__/fetch';
 import { approveDevice, createDevice, deleteDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
 
@@ -44,21 +43,13 @@ describe('points handler tests', () => {
     });
 
     it('should handle event without records', async () => {
-        const { batchItemFailures } = await buildPointsHandler(
-            resolvingPointsClient,
-            resolvingDevicesClient,
-            resolvingFetch,
-        )({ Records: [] });
+        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient, resolvingFetch)({ Records: [] });
 
         expect(batchItemFailures).toEqual([]);
     });
 
     it('should handle one approve device event and add points', async () => {
-        const { batchItemFailures } = await buildPointsHandler(
-            resolvingPointsClient,
-            resolvingDevicesClient,
-            resolvingFetch,
-        )(approveDevice);
+        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient, resolvingFetch)(approveDevice);
 
         expect(batchItemFailures).toEqual([]);
 
@@ -71,21 +62,13 @@ describe('points handler tests', () => {
     });
 
     it('should report failed approve device event', async () => {
-        const { batchItemFailures } = await buildPointsHandler(
-            rejectingPointsClient,
-            resolvingDevicesClient,
-            resolvingFetch,
-        )(approveDevice);
+        const { batchItemFailures } = await buildPointsHandler(rejectingPointsClient, resolvingFetch)(approveDevice);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-approve-device-event' }]);
     });
 
     it('should report unknown event', async () => {
-        const { batchItemFailures } = await buildPointsHandler(
-            resolvingPointsClient,
-            resolvingDevicesClient,
-            resolvingFetch,
-        )(noDetails);
+        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient, resolvingFetch)(noDetails);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
     });
@@ -93,7 +76,6 @@ describe('points handler tests', () => {
     it('should handle approve device events', async () => {
         const { batchItemFailures } = await buildPointsHandler(
             resolvingPointsClient,
-            resolvingDevicesClient,
             resolvingFetch,
         )(twoApproveDevices);
 
@@ -115,11 +97,7 @@ describe('points handler tests', () => {
     });
 
     it('should handle approve device event', async () => {
-        const { batchItemFailures } = await buildPointsHandler(
-            resolvingPointsClient,
-            resolvingDevicesClient,
-            resolvingFetch,
-        )(approveDevice);
+        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient, resolvingFetch)(approveDevice);
 
         expect(batchItemFailures).toEqual([]);
 
@@ -145,11 +123,7 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
     });
 
     it('should handle delete device event', async () => {
-        const { batchItemFailures } = await buildPointsHandler(
-            resolvingPointsClient,
-            resolvingDevicesClient,
-            resolvingFetch,
-        )(deleteDevice);
+        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient, resolvingFetch)(deleteDevice);
 
         expect(batchItemFailures).toEqual([]);
 
@@ -167,11 +141,7 @@ mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
     });
 
     it('should handle create device event and send device created mutation', async () => {
-        const { batchItemFailures } = await buildPointsHandler(
-            resolvingPointsClient,
-            resolvingDevicesClient,
-            resolvingFetch,
-        )(createDevice);
+        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient, resolvingFetch)(createDevice);
 
         expect(batchItemFailures).toEqual([]);
 
@@ -199,11 +169,7 @@ mutation T22CreateDevice($input: T22CreateDeviceInput!) {
     });
 
     it('should not report event as failed if the mutation was not triggered well', async () => {
-        const { batchItemFailures } = await buildPointsHandler(
-            resolvingPointsClient,
-            resolvingDevicesClient,
-            rejectingFetch,
-        )(createDevice);
+        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient, rejectingFetch)(createDevice);
 
         expect(batchItemFailures).toEqual([]);
     });

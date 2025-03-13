@@ -4,17 +4,16 @@ import { DynamoDB } from 'aws-sdk';
 import { HttpRequest } from '@smithy/protocol-http';
 import { T22ApproveDeviceInput, T22CreateDeviceInput, T22DeleteDeviceInput } from '@mancho-school-t22/graphql-types';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
-import { DevicesClient, devicesClient } from '../clients/devices-client';
 import { PointsClient, pointsClient } from '../clients/points-client';
 import { DeviceEvent } from '../clients/device-event';
 
-export const handler = chainHandlers(defaultHandler, buildPointsHandler(pointsClient, devicesClient, fetch));
+export const handler = chainHandlers(defaultHandler, buildPointsHandler(pointsClient, fetch));
 
 type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type Fetch = (input: string, httpRequest: HttpRequest) => Promise<Response>;
 
-export function buildPointsHandler(points: PointsClient, _devices: DevicesClient, fetch: Fetch): SQSHandler {
+export function buildPointsHandler(points: PointsClient, fetch: Fetch): SQSHandler {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
         for (const record of event.Records) {
