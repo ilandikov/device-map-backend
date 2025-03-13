@@ -243,6 +243,6 @@ mutation T22CreateDevice($input: T22CreateDeviceInput!) {
     it('should report event as failed if the mutation was not triggered well', async () => {
         const { batchItemFailures } = await buildPointsHandler(rejectingFetcher)(createDevice);
 
-        expect(batchItemFailures).toEqual([{ itemIdentifier: '7725b0bb-d86a-43c0-8585-5af300a83827' }]);
+        expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-create-device-event' }]);
     });
 });
