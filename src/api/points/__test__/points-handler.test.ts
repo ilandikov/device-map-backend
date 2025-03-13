@@ -1,5 +1,4 @@
 import { buildPointsHandler } from '../points-handler';
-import { rejectingPointsClient, resolvingPointsClient } from '../../clients/__mocks__/points-client';
 import { rejectingFetcher, resolvingFetcher } from '../../clients/__mocks__/fetcher';
 import { approveDevice, createDevice, deleteDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
 
@@ -42,16 +41,13 @@ describe('points handler tests', () => {
     });
 
     it('should handle event without records', async () => {
-        const { batchItemFailures } = await buildPointsHandler(
-            resolvingPointsClient,
-            resolvingFetcher,
-        )({ Records: [] });
+        const { batchItemFailures } = await buildPointsHandler(resolvingFetcher)({ Records: [] });
 
         expect(batchItemFailures).toEqual([]);
     });
 
     it('should handle one approve device event and add points', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient, resolvingFetcher)(approveDevice);
+        const { batchItemFailures } = await buildPointsHandler(resolvingFetcher)(approveDevice);
 
         expect(batchItemFailures).toEqual([]);
 
@@ -85,7 +81,7 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
     });
 
     it('should report failed approve device event', async () => {
-        const { batchItemFailures } = await buildPointsHandler(rejectingPointsClient, rejectingFetcher)(approveDevice);
+        const { batchItemFailures } = await buildPointsHandler(rejectingFetcher)(approveDevice);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-approve-device-event' }]);
 
@@ -93,7 +89,7 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
     });
 
     it('should report unknown event', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient, resolvingFetcher)(noDetails);
+        const { batchItemFailures } = await buildPointsHandler(resolvingFetcher)(noDetails);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
 
@@ -101,10 +97,7 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
     });
 
     it('should handle approve device events', async () => {
-        const { batchItemFailures } = await buildPointsHandler(
-            resolvingPointsClient,
-            resolvingFetcher,
-        )(twoApproveDevices);
+        const { batchItemFailures } = await buildPointsHandler(resolvingFetcher)(twoApproveDevices);
 
         expect(batchItemFailures).toEqual([]);
 
@@ -164,7 +157,7 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
     });
 
     it('should handle approve device event', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient, resolvingFetcher)(approveDevice);
+        const { batchItemFailures } = await buildPointsHandler(resolvingFetcher)(approveDevice);
 
         expect(batchItemFailures).toEqual([]);
 
@@ -198,7 +191,7 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
     });
 
     it('should handle delete device event', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient, resolvingFetcher)(deleteDevice);
+        const { batchItemFailures } = await buildPointsHandler(resolvingFetcher)(deleteDevice);
 
         expect(batchItemFailures).toEqual([]);
 
@@ -218,7 +211,7 @@ mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
     });
 
     it('should handle create device event and send device created mutation', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient, resolvingFetcher)(createDevice);
+        const { batchItemFailures } = await buildPointsHandler(resolvingFetcher)(createDevice);
 
         expect(batchItemFailures).toEqual([]);
 
@@ -248,7 +241,7 @@ mutation T22CreateDevice($input: T22CreateDeviceInput!) {
     });
 
     it('should report event as failed if the mutation was not triggered well', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient, rejectingFetcher)(createDevice);
+        const { batchItemFailures } = await buildPointsHandler(rejectingFetcher)(createDevice);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: '7725b0bb-d86a-43c0-8585-5af300a83827' }]);
     });

@@ -9,12 +9,11 @@ import {
     T22DeleteDeviceInput,
 } from '@mancho-school-t22/graphql-types';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
-import { PointsClient, pointsClient } from '../clients/points-client';
 import { DeviceEvent } from '../clients/device-event';
 
 export const handler = chainHandlers(
     defaultHandler,
-    buildPointsHandler(pointsClient, async (endpoint: string, httpRequest: HttpRequest) => {
+    buildPointsHandler(async (endpoint: string, httpRequest: HttpRequest) => {
         const response = await fetch(endpoint, httpRequest);
         return await response.json();
     }),
@@ -24,7 +23,7 @@ type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
 
-export function buildPointsHandler(_points: PointsClient, dataFetcher: DataFetcher): SQSHandler {
+export function buildPointsHandler(dataFetcher: DataFetcher): SQSHandler {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
         for (const record of event.Records) {
