@@ -5,13 +5,13 @@ import { getUserID } from '../common/get-user-id';
 import { DevicesClient } from '../clients/devices-client';
 
 export async function deleteDevice(
-    _devices: DevicesClient,
+    devices: DevicesClient,
     events: EventsClient,
-    deleteDeviceInput: T22DeleteDeviceInput,
+    input: T22DeleteDeviceInput,
     identity: AppSyncIdentity,
 ): Promise<T22DeleteDeviceResponse> {
-    await events.deleteDevice(deleteDeviceInput.id, getUserID(identity));
-    await _devices.delete(deleteDeviceInput.id);
+    await events.deleteDevice(input.id, getUserID(identity));
+    await devices.delete(input.id);
 
-    return { id: deleteDeviceInput.id };
+    return { id: input.id };
 }

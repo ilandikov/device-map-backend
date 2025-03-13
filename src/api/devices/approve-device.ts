@@ -5,17 +5,17 @@ import { getUserID } from '../common/get-user-id';
 import { DevicesClient } from '../clients/devices-client';
 
 export async function approveDevice(
-    _devices: DevicesClient,
+    devices: DevicesClient,
     events: EventsClient,
-    approveDeviceInput: T22ApproveDeviceInput,
+    input: T22ApproveDeviceInput,
     identity: AppSyncIdentity,
 ): Promise<T22ApproveDeviceResponse> {
     const lastUpdate = Date.now();
     const approverID = getUserID(identity);
-    const deviceID = approveDeviceInput.id;
+    const deviceID = input.id;
 
     await events.approveDevice(deviceID, approverID);
-    await _devices.approve(deviceID);
+    await devices.approve(deviceID);
 
     return { id: deviceID, lastUpdate };
 }
