@@ -3,6 +3,10 @@ import { rejectingEventsClient, resolvingEventsClient } from '../../clients/__mo
 import { deleteDeviceRequest } from '../delete-device-request';
 import { testIdentity } from './testHelpers';
 
+beforeEach(() => {
+    jest.clearAllMocks();
+});
+
 describe('deleteDevice tests', () => {
     it('should report the number of deleted devices', async () => {
         const deleteDeviceInput = { id: 'deleteMe' };
