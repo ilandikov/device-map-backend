@@ -93,127 +93,56 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingFetcher).toHaveBeenCalledTimes(4);
-        expect(resolvingFetcher).toHaveBeenNthCalledWith(
-            1,
-            'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql',
+        testSentMutations([
             {
-                method: 'POST',
-                hostname: 'localhost',
-                query: {},
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-api-key': 'da2-wp6rpppku5djvbs42rdd6rww6a',
-                    host: 'pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com',
-                },
-                body: JSON.stringify({
-                    query: `
+                query: `
 mutation T22AwardPoints($input: T22AwardPointsInput!) {
     T22AwardPoints(input: $input) {        
         id
         points
     }
 }`,
-                    variables: {
-                        input: {
-                            id: 'user-id-from-approve-device-event',
-                            award: 10,
-                        },
-                    },
-                }),
-                protocol: 'https:',
-                path: '/graphql',
-            },
-        );
-        expect(resolvingFetcher).toHaveBeenNthCalledWith(
-            2,
-            'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql',
-            {
-                method: 'POST',
-                hostname: 'localhost',
-                query: {},
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-api-key': 'da2-wp6rpppku5djvbs42rdd6rww6a',
-                    host: 'pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com',
+                input: {
+                    id: 'user-id-from-approve-device-event',
+                    award: 10,
                 },
-                body: JSON.stringify({
-                    query: `
+            },
+            {
+                query: `
 mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
     T22ApproveDevice(input: $input) {        
         id
     }
 }`,
-                    variables: {
-                        input: {
-                            id: 'device-id-from-approve-device-event',
-                        },
-                    },
-                }),
-                protocol: 'https:',
-                path: '/graphql',
-            },
-        );
-        expect(resolvingFetcher).toHaveBeenNthCalledWith(
-            3,
-            'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql',
-            {
-                method: 'POST',
-                hostname: 'localhost',
-                query: {},
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-api-key': 'da2-wp6rpppku5djvbs42rdd6rww6a',
-                    host: 'pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com',
+                input: {
+                    id: 'device-id-from-approve-device-event',
                 },
-                body: JSON.stringify({
-                    query: `
+            },
+            {
+                query: `
 mutation T22AwardPoints($input: T22AwardPointsInput!) {
     T22AwardPoints(input: $input) {        
         id
         points
     }
 }`,
-                    variables: {
-                        input: {
-                            id: 'user-id-from-second-approve-device-event',
-                            award: 10,
-                        },
-                    },
-                }),
-                protocol: 'https:',
-                path: '/graphql',
-            },
-        );
-        expect(resolvingFetcher).toHaveBeenNthCalledWith(
-            4,
-            'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql',
-            {
-                method: 'POST',
-                hostname: 'localhost',
-                query: {},
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-api-key': 'da2-wp6rpppku5djvbs42rdd6rww6a',
-                    host: 'pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com',
+                input: {
+                    id: 'user-id-from-second-approve-device-event',
+                    award: 10,
                 },
-                body: JSON.stringify({
-                    query: `
+            },
+            {
+                query: `
 mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
     T22ApproveDevice(input: $input) {        
         id
     }
 }`,
-                    variables: {
-                        input: {
-                            id: 'device-id-from-second-approve-device-event',
-                        },
-                    },
-                }),
-                protocol: 'https:',
-                path: '/graphql',
+                input: {
+                    id: 'device-id-from-second-approve-device-event',
+                },
             },
-        );
+        ]);
     });
 
     it('should handle approve device event', async () => {
