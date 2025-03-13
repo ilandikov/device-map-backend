@@ -2,6 +2,7 @@ import { SQSBatchResponse, SQSEvent } from 'aws-lambda';
 import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { DynamoDB } from 'aws-sdk';
 import { HttpRequest } from '@smithy/protocol-http';
+import { T22ApproveDeviceInput, T22CreateDeviceInput, T22DeleteDeviceInput } from '@mancho-school-t22/graphql-types';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { PointsClient, pointsClient } from '../clients/points-client';
 import { DeviceEvent } from '../clients/device-event';
@@ -33,8 +34,7 @@ export function buildPointsHandler(points: PointsClient, dataFetcher: DataFetche
                 switch (deviceEvent.event) {
                     case DeviceEvent.APPROVE:
                         await points.forDeviceApproval(userID, 10);
-
-                        await sendInternalMutation(
+                        await sendInternalMutation<T22ApproveDeviceInput>(
                             approveDeviceMutation,
                             {
                                 id: deviceID,
@@ -43,7 +43,7 @@ export function buildPointsHandler(points: PointsClient, dataFetcher: DataFetche
                         );
                         break;
                     case DeviceEvent.CREATE: {
-                        await sendInternalMutation(
+                        await sendInternalMutation<T22CreateDeviceInput>(
                             createDeviceMutation,
                             {
                                 id: deviceID,
@@ -55,7 +55,7 @@ export function buildPointsHandler(points: PointsClient, dataFetcher: DataFetche
                         break;
                     }
                     case DeviceEvent.DELETE:
-                        await sendInternalMutation(
+                        await sendInternalMutation<T22DeleteDeviceInput>(
                             deleteDeviceMutation,
                             {
                                 id: deviceID,
