@@ -36,33 +36,33 @@ afterAll(() => {
 });
 
 function testSentMutations() {
-    expect(resolvingFetcher).toHaveBeenCalledTimes(2);
-    testFetchSentQuery(
-        1,
-        {
+    const scenario1 = {
+        input: {
             id: 'user-id-from-approve-device-event',
             award: 10,
         },
-        `
+        query: `
 mutation T22AwardPoints($input: T22AwardPointsInput!) {
     T22AwardPoints(input: $input) {        
         id
         points
     }
 }`,
-    );
-    testFetchSentQuery(
-        2,
-        {
+    };
+    const scenario2 = {
+        input: {
             id: 'device-id-from-approve-device-event',
         },
-        `
+        query: `
 mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
     T22ApproveDevice(input: $input) {        
         id
     }
 }`,
-    );
+    };
+    expect(resolvingFetcher).toHaveBeenCalledTimes(2);
+    testFetchSentQuery(1, scenario1.input, scenario1.query);
+    testFetchSentQuery(2, scenario2.input, scenario2.query);
 }
 
 describe('points handler tests', () => {
