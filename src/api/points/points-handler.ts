@@ -14,7 +14,7 @@ type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type Fetch = (input: string, httpRequest: HttpRequest) => Promise<Response>;
 
-export function buildPointsHandler(points: PointsClient, devices: DevicesClient, fetch: Fetch): SQSHandler {
+export function buildPointsHandler(points: PointsClient, _devices: DevicesClient, fetch: Fetch): SQSHandler {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
         for (const record of event.Records) {
@@ -29,7 +29,6 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
                 switch (deviceEvent.event) {
                     case DeviceEvent.APPROVE:
                         await points.forDeviceApproval(deviceID, userID, 10);
-                        await devices.approve(deviceID);
                         await sendInternalMutation<T22ApproveDeviceInput>(
                             approveDeviceMutation,
                             {
@@ -51,7 +50,6 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
                         break;
                     }
                     case DeviceEvent.DELETE:
-                        await devices.delete(deviceID);
                         await sendInternalMutation<T22DeleteDeviceInput>(
                             deleteDeviceMutation,
                             {

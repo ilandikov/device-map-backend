@@ -68,9 +68,6 @@ describe('points handler tests', () => {
             'user-id-from-approve-device-event',
             10,
         );
-
-        expect(resolvingDevicesClient.approve).toHaveBeenCalledTimes(1);
-        expect(resolvingDevicesClient.approve).toHaveBeenCalledWith('device-id-from-approve-device-event');
     });
 
     it('should report failed approve device event', async () => {
@@ -155,9 +152,6 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
         )(deleteDevice);
 
         expect(batchItemFailures).toEqual([]);
-
-        expect(resolvingDevicesClient.delete).toHaveBeenCalledTimes(1);
-        expect(resolvingDevicesClient.delete).toHaveBeenNthCalledWith(1, 'device-id-from-delete-device-event');
 
         testFetchSentQuery(
             `
