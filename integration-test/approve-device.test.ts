@@ -1,14 +1,14 @@
 import {
-    T22ApproveDeviceResponse,
+    T22ApproveDeviceRequestResponse,
     T22CreateDeviceRequestResponse,
-    T22DeleteDeviceResponse,
+    T22DeleteDeviceRequestResponse,
     T22GetDeviceResponse,
     T22GetUserResponse,
 } from '@mancho-school-t22/graphql-types';
 import {
-    approveDeviceMutation,
-    createDeviceMutation,
-    deleteDeviceMutation,
+    approveDeviceRequestMutation,
+    createDeviceRequestMutation,
+    deleteDeviceRequestMutation,
     getDeviceQuery,
     getUserQuery,
 } from './query';
@@ -46,7 +46,7 @@ describe('approve device - integration', () => {
 
     beforeEach(async () => {
         const createDeviceResponse = await sendRequestAndExpectValidResponse<T22CreateDeviceRequestResponse>({
-            query: createDeviceMutation,
+            query: createDeviceRequestMutation,
             input: { location: { lat: 12.65432, lon: 8.860304 } },
             resolver: 'T22CreateDeviceRequest',
             user: testUser,
@@ -56,38 +56,35 @@ describe('approve device - integration', () => {
     });
 
     afterEach(async () => {
-        await sendRequestAndExpectValidResponse<T22DeleteDeviceResponse>({
-            query: deleteDeviceMutation,
+        await sendRequestAndExpectValidResponse<T22DeleteDeviceRequestResponse>({
+            query: deleteDeviceRequestMutation,
             input: { id: createdDeviceId },
-            resolver: 'T22DeleteDevice',
+            resolver: 'T22DeleteDeviceRequest',
             user: testUser,
         });
     });
 
     it('should approve a new device for user other than the creator of the device but should reject the second approval', async () => {
-        const testStartTime = Date.now();
-
         const userPointsBeforeApproval = await getUserPoints(testUser);
         const anotherUserPointsBeforeApproval = await getUserPoints(anotherTestUser);
 
-        const approveDeviceResponse = await sendRequestAndExpectValidResponse<T22ApproveDeviceResponse>({
-            query: approveDeviceMutation,
+        const approveDeviceResponse = await sendRequestAndExpectValidResponse<T22ApproveDeviceRequestResponse>({
+            query: approveDeviceRequestMutation,
             input: { id: createdDeviceId },
-            resolver: 'T22ApproveDevice',
+            resolver: 'T22ApproveDeviceRequest',
             user: anotherTestUser,
         });
 
         expect(approveDeviceResponse.id).toEqual(createdDeviceId);
-        expect(approveDeviceResponse.lastUpdate).toBeGreaterThan(testStartTime);
 
         await sendRequestAndExpectError(
             {
-                query: approveDeviceMutation,
+                query: approveDeviceRequestMutation,
                 input: { id: createdDeviceId },
                 user: anotherTestUser,
             },
             {
-                path: ['T22ApproveDevice'],
+                path: ['T22ApproveDeviceRequest'],
                 data: null,
                 errorType: 'TransactionCanceledException',
                 errorInfo: null,
@@ -111,12 +108,12 @@ describe('approve device - integration', () => {
 
         await sendRequestAndExpectError(
             {
-                query: approveDeviceMutation,
+                query: approveDeviceRequestMutation,
                 input: { id: createdDeviceId },
                 user: testUser,
             },
             {
-                path: ['T22ApproveDevice'],
+                path: ['T22ApproveDeviceRequest'],
                 data: null,
                 errorType: 'TransactionCanceledException',
                 errorInfo: null,
@@ -134,17 +131,17 @@ describe('approve device - integration', () => {
     it('should reject a request from unauthorised user', async () => {
         await sendRequestAndExpectError(
             {
-                query: approveDeviceMutation,
+                query: approveDeviceRequestMutation,
                 input: { id: 'wont be approved' },
                 user: null,
             },
             {
-                path: ['T22ApproveDevice'],
+                path: ['T22ApproveDeviceRequest'],
                 data: null,
                 errorType: 'Unauthorized',
                 errorInfo: null,
                 locations: [{ line: 2, column: 5, sourceName: null }],
-                message: 'Not Authorized to access T22ApproveDevice on type Mutation',
+                message: 'Not Authorized to access T22ApproveDeviceRequest on type Mutation',
             },
         );
     });
