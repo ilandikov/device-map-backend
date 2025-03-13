@@ -7,6 +7,10 @@ jest.mock('uuid', () => ({
     v4: () => 'mocked id from uuid.v4()',
 }));
 
+beforeEach(() => {
+    jest.clearAllMocks();
+});
+
 describe('create device request tests', () => {
     const createDeviceInput = {
         location: { lat: 1.864, lon: 9.731 },
