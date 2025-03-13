@@ -16,9 +16,7 @@ export const handler = chainHandlers(
 
 type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
-export type Fetch = (input: string, httpRequest: HttpRequest) => Promise<Response>;
-
-type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
+export type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
 
 export function buildPointsHandler(points: PointsClient, dataFetcher: DataFetcher): SQSHandler {
     return async function (event: SQSEvent) {
