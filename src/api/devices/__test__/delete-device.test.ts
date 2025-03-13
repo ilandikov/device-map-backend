@@ -1,6 +1,6 @@
-import { T22DeleteDeviceResponse } from '@mancho-school-t22/graphql-types';
-import { deleteDevice } from '../delete-device';
+import { T22DeleteDeviceRequestResponse } from '@mancho-school-t22/graphql-types';
 import { rejectingEventsClient, resolvingEventsClient } from '../../clients/__mocks__/events-client';
+import { deleteDeviceRequest } from '../delete-device-request';
 import { testIdentity } from './testHelpers';
 
 describe('deleteDevice tests', () => {
@@ -15,9 +15,9 @@ describe('deleteDevice tests', () => {
     it('should report the number of deleted devices', async () => {
         const deleteDeviceInput = { id: 'deleteMe' };
 
-        const deleteDeviceResult = await deleteDevice(resolvingEventsClient, deleteDeviceInput, testIdentity);
+        const deleteDeviceResult = await deleteDeviceRequest(resolvingEventsClient, deleteDeviceInput, testIdentity);
 
-        expect(deleteDeviceResult).toEqual<T22DeleteDeviceResponse>({ id: 'deleteMe' });
+        expect(deleteDeviceResult).toEqual<T22DeleteDeviceRequestResponse>({ id: 'deleteMe' });
         expect(resolvingEventsClient.deleteDevice).toHaveBeenCalledTimes(1);
         expect(resolvingEventsClient.deleteDevice).toHaveBeenNthCalledWith(
             1,
@@ -29,7 +29,7 @@ describe('deleteDevice tests', () => {
     it('should throw error', async () => {
         const deleteDeviceInput = { id: 'iShouldBeRejected' };
 
-        await expect(deleteDevice(rejectingEventsClient, deleteDeviceInput, testIdentity)).rejects.toThrow(
+        await expect(deleteDeviceRequest(rejectingEventsClient, deleteDeviceInput, testIdentity)).rejects.toThrow(
             new Error('Could not create DELETE DEVICE event'),
         );
     });
