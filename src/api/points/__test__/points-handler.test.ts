@@ -4,7 +4,6 @@ import { rejectingFetch, resolvingFetch } from '../../clients/__mocks__/fetch';
 import { approveDevice, createDevice, deleteDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
 
 function testFetchSentQuery(call: number, input: any, query: string) {
-    expect(resolvingFetch).toHaveBeenCalledTimes(call);
     expect(resolvingFetch).toHaveBeenNthCalledWith(
         call,
         'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql',
@@ -55,18 +54,36 @@ describe('points handler tests', () => {
 
         expect(resolvingPointsClient.forDeviceApproval).toHaveBeenCalledTimes(1);
         expect(resolvingPointsClient.forDeviceApproval).toHaveBeenCalledWith('user-id-from-approve-device-event', 10);
+
+        expect(resolvingFetch).toHaveBeenCalledTimes(1);
+        testFetchSentQuery(
+            1,
+            {
+                id: 'device-id-from-approve-device-event',
+            },
+            `
+mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
+    T22ApproveDevice(input: $input) {        
+        id
+    }
+}`,
+        );
     });
 
     it('should report failed approve device event', async () => {
         const { batchItemFailures } = await buildPointsHandler(rejectingPointsClient, resolvingFetch)(approveDevice);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-approve-device-event' }]);
+
+        expect(resolvingFetch).toHaveBeenCalledTimes(0);
     });
 
     it('should report unknown event', async () => {
         const { batchItemFailures } = await buildPointsHandler(resolvingPointsClient, resolvingFetch)(noDetails);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
+
+        expect(resolvingFetch).toHaveBeenCalledTimes(0);
     });
 
     it('should handle approve device events', async () => {
@@ -88,6 +105,33 @@ describe('points handler tests', () => {
             'user-id-from-second-approve-device-event',
             10,
         );
+
+        expect(resolvingFetch).toHaveBeenCalledTimes(2);
+        testFetchSentQuery(
+            1,
+            {
+                id: 'device-id-from-approve-device-event',
+            },
+            `
+mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
+    T22ApproveDevice(input: $input) {        
+        id
+    }
+}`,
+        );
+
+        testFetchSentQuery(
+            2,
+            {
+                id: 'device-id-from-second-approve-device-event',
+            },
+            `
+mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
+    T22ApproveDevice(input: $input) {        
+        id
+    }
+}`,
+        );
     });
 
     it('should handle approve device event', async () => {
@@ -102,6 +146,7 @@ describe('points handler tests', () => {
             10,
         );
 
+        expect(resolvingFetch).toHaveBeenCalledTimes(1);
         testFetchSentQuery(
             1,
             {
@@ -121,6 +166,7 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
 
         expect(batchItemFailures).toEqual([]);
 
+        expect(resolvingFetch).toHaveBeenCalledTimes(1);
         testFetchSentQuery(
             1,
             {
@@ -140,6 +186,7 @@ mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
 
         expect(batchItemFailures).toEqual([]);
 
+        expect(resolvingFetch).toHaveBeenCalledTimes(1);
         testFetchSentQuery(
             1,
             {
