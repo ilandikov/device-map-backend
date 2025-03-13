@@ -38,10 +38,6 @@ afterAll(() => {
 function testSentMutations() {
     const scenarios = [
         {
-            input: {
-                id: 'user-id-from-approve-device-event',
-                award: 10,
-            },
             query: `
 mutation T22AwardPoints($input: T22AwardPointsInput!) {
     T22AwardPoints(input: $input) {        
@@ -49,17 +45,21 @@ mutation T22AwardPoints($input: T22AwardPointsInput!) {
         points
     }
 }`,
+            input: {
+                id: 'user-id-from-approve-device-event',
+                award: 10,
+            },
         },
         {
-            input: {
-                id: 'device-id-from-approve-device-event',
-            },
             query: `
 mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
     T22ApproveDevice(input: $input) {        
         id
     }
 }`,
+            input: {
+                id: 'device-id-from-approve-device-event',
+            },
         },
     ];
     expect(resolvingFetcher).toHaveBeenCalledTimes(scenarios.length);
