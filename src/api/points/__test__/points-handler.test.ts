@@ -4,6 +4,30 @@ import { resolvingDevicesClient } from '../../clients/__mocks__/devices-client';
 import { rejectingFetch, resolvingFetch } from '../../clients/__mocks__/fetch';
 import { approveDevice, createDevice, deleteDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
 
+function testFetchSentQuery(query: string, input: any) {
+    expect(resolvingFetch).toHaveBeenCalledTimes(1);
+    expect(resolvingFetch).toHaveBeenNthCalledWith(
+        1,
+        'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql',
+        {
+            method: 'POST',
+            hostname: 'localhost',
+            query: {},
+            headers: {
+                'Content-Type': 'application/json',
+                'x-api-key': 'da2-wp6rpppku5djvbs42rdd6rww6a',
+                host: 'pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com',
+            },
+            body: JSON.stringify({
+                query: query,
+                variables: { input },
+            }),
+            protocol: 'https:',
+            path: '/graphql',
+        },
+    );
+}
+
 const mockTimestamp = 1577836800000;
 
 beforeAll(() => {
@@ -133,22 +157,25 @@ describe('points handler tests', () => {
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingFetch).toHaveBeenCalledTimes(1);
-        expect(resolvingFetch).toHaveBeenNthCalledWith(
-            1,
-            'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql',
+        testFetchSentQuery(
+            `
+mutation T22CreateDevice($input: T22CreateDeviceInput!) {
+    T22CreateDevice(input: $input) {        
+        id
+        location {
+            lat
+            lon
+        }
+        createdDate
+        creatorID
+        approvals
+        lastUpdate
+    }
+}`,
             {
-                method: 'POST',
-                hostname: 'localhost',
-                query: {},
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-api-key': 'da2-wp6rpppku5djvbs42rdd6rww6a',
-                    host: 'pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com',
-                },
-                body: '{"query":"\\nmutation T22CreateDevice($input: T22CreateDeviceInput!) {\\n    T22CreateDevice(input: $input) {        \\n        id\\n        location {\\n            lat\\n            lon\\n        }\\n        createdDate\\n        creatorID\\n        approvals\\n        lastUpdate\\n    }\\n}","variables":{"input":{"id":"device-id-from-create-device-event","creatorID":"user-id-from-create-device-event","location":{"lon":8.860304,"lat":12.65432}}}}',
-                protocol: 'https:',
-                path: '/graphql',
+                id: 'device-id-from-create-device-event',
+                creatorID: 'user-id-from-create-device-event',
+                location: { lon: 8.860304, lat: 12.65432 },
             },
         );
     });
