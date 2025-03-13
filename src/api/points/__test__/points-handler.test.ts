@@ -133,6 +133,18 @@ describe('points handler tests', () => {
             'user-id-from-approve-device-event',
             10,
         );
+
+        testFetchSentQuery(
+            `
+mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
+    T22ApproveDevice(input: $input) {        
+        id
+    }
+}`,
+            {
+                id: 'device-id-from-approve-device-event',
+            },
+        );
     });
 
     it('should handle delete device event', async () => {
@@ -146,6 +158,18 @@ describe('points handler tests', () => {
 
         expect(resolvingDevicesClient.delete).toHaveBeenCalledTimes(1);
         expect(resolvingDevicesClient.delete).toHaveBeenNthCalledWith(1, 'device-id-from-delete-device-event');
+
+        testFetchSentQuery(
+            `
+mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
+    T22DeleteDevice(input: $input) {        
+        id
+    }
+}`,
+            {
+                id: 'device-id-from-delete-device-event',
+            },
+        );
     });
 
     it('should handle create device event and send device created mutation', async () => {

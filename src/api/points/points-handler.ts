@@ -2,7 +2,7 @@ import { SQSBatchResponse, SQSEvent } from 'aws-lambda';
 import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { DynamoDB } from 'aws-sdk';
 import { HttpRequest } from '@smithy/protocol-http';
-import { T22CreateDeviceInput } from '@mancho-school-t22/graphql-types';
+import { T22ApproveDeviceInput, T22CreateDeviceInput, T22DeleteDeviceInput } from '@mancho-school-t22/graphql-types';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { DevicesClient, devicesClient } from '../clients/devices-client';
 import { PointsClient, pointsClient } from '../clients/points-client';
@@ -30,6 +30,13 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
                     case DeviceEvent.APPROVE:
                         await points.forDeviceApproval(deviceID, userID, 10);
                         await devices.approve(deviceID);
+                        await sendInternalMutation<T22ApproveDeviceInput>(
+                            approveDeviceMutation,
+                            {
+                                id: deviceID,
+                            },
+                            fetch,
+                        );
                         break;
                     case DeviceEvent.CREATE: {
                         await sendInternalMutation<T22CreateDeviceInput>(
@@ -45,6 +52,13 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
                     }
                     case DeviceEvent.DELETE:
                         await devices.delete(deviceID);
+                        await sendInternalMutation<T22DeleteDeviceInput>(
+                            deleteDeviceMutation,
+                            {
+                                id: deviceID,
+                            },
+                            fetch,
+                        );
                         break;
                 }
             } catch (error) {
@@ -99,5 +113,19 @@ mutation T22CreateDevice($input: T22CreateDeviceInput!) {
         creatorID
         approvals
         lastUpdate
+    }
+}`;
+
+const approveDeviceMutation = `
+mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
+    T22ApproveDevice(input: $input) {        
+        id
+    }
+}`;
+
+const deleteDeviceMutation = `
+mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
+    T22DeleteDevice(input: $input) {        
+        id
     }
 }`;
