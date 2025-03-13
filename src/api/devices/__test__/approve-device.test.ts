@@ -7,12 +7,12 @@ beforeEach(() => {
     jest.clearAllMocks();
 });
 
-describe('approveDevice tests', () => {
+describe('approveDeviceRequest tests', () => {
     const approveDeviceInput = {
         id: 'approve me',
     };
 
-    it('should report approved device id and time', async () => {
+    it('should report approved device id', async () => {
         const result = await approveDeviceRequest(resolvingEventsClient, approveDeviceInput, testIdentity);
 
         expect(result).toEqual<T22ApproveDeviceRequestResponse>({ id: 'approve me' });

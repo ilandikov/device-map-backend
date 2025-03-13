@@ -7,8 +7,8 @@ beforeEach(() => {
     jest.clearAllMocks();
 });
 
-describe('deleteDevice tests', () => {
-    it('should report the number of deleted devices', async () => {
+describe('deleteDeviceRequest tests', () => {
+    it('should report the id of the delete devices', async () => {
         const deleteDeviceInput = { id: 'deleteMe' };
 
         const deleteDeviceResult = await deleteDeviceRequest(resolvingEventsClient, deleteDeviceInput, testIdentity);
