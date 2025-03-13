@@ -8,14 +8,6 @@ jest.mock('uuid', () => ({
 }));
 
 describe('create device request tests', () => {
-    beforeAll(() => {
-        jest.useFakeTimers().setSystemTime(new Date(1577836800000));
-    });
-
-    afterAll(() => {
-        jest.useRealTimers();
-    });
-
     const createDeviceInput = {
         location: { lat: 1.864, lon: 9.731 },
     };
