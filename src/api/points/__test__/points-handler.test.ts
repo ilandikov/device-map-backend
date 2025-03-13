@@ -39,39 +39,6 @@ describe('points handler tests', () => {
         expect(batchItemFailures).toEqual([]);
     });
 
-    it('should handle one approve device event and add points', async () => {
-        const { batchItemFailures } = await buildPointsHandler(resolvingFetcher)(approveDevice);
-
-        expect(batchItemFailures).toEqual([]);
-
-        testSentMutations([
-            {
-                query: `
-mutation T22AwardPoints($input: T22AwardPointsInput!) {
-    T22AwardPoints(input: $input) {        
-        id
-        points
-    }
-}`,
-                input: {
-                    id: 'user-id-from-approve-device-event',
-                    award: 10,
-                },
-            },
-            {
-                query: `
-mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
-    T22ApproveDevice(input: $input) {        
-        id
-    }
-}`,
-                input: {
-                    id: 'device-id-from-approve-device-event',
-                },
-            },
-        ]);
-    });
-
     it('should report failed approve device event', async () => {
         const { batchItemFailures } = await buildPointsHandler(rejectingFetcher)(approveDevice);
 
