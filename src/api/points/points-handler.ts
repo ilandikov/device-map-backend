@@ -2,7 +2,6 @@ import { SQSBatchResponse, SQSEvent } from 'aws-lambda';
 import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { DynamoDB } from 'aws-sdk';
 import { HttpRequest } from '@smithy/protocol-http';
-import { T22ApproveDeviceInput, T22CreateDeviceInput, T22DeleteDeviceInput } from '@mancho-school-t22/graphql-types';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { PointsClient, pointsClient } from '../clients/points-client';
 import { DeviceEvent } from '../clients/device-event';
@@ -30,16 +29,20 @@ export function buildPointsHandler(points: PointsClient, fetch: Fetch): SQSHandl
                 switch (deviceEvent.event) {
                     case DeviceEvent.APPROVE:
                         await points.forDeviceApproval(userID, 10);
-                        await sendInternalMutation<T22ApproveDeviceInput>(
+                        await sendInternalMutation(
                             approveDeviceMutation,
                             {
                                 id: deviceID,
                             },
                             fetch,
+                            async (endpoint: string, httpRequest: HttpRequest) => {
+                                const response = await fetch(endpoint, httpRequest);
+                                return await response.json();
+                            },
                         );
                         break;
                     case DeviceEvent.CREATE: {
-                        await sendInternalMutation<T22CreateDeviceInput>(
+                        await sendInternalMutation(
                             createDeviceMutation,
                             {
                                 id: deviceID,
@@ -47,16 +50,24 @@ export function buildPointsHandler(points: PointsClient, fetch: Fetch): SQSHandl
                                 location: deviceEvent.location,
                             },
                             fetch,
+                            async (endpoint: string, httpRequest: HttpRequest) => {
+                                const response = await fetch(endpoint, httpRequest);
+                                return await response.json();
+                            },
                         );
                         break;
                     }
                     case DeviceEvent.DELETE:
-                        await sendInternalMutation<T22DeleteDeviceInput>(
+                        await sendInternalMutation(
                             deleteDeviceMutation,
                             {
                                 id: deviceID,
                             },
                             fetch,
+                            async (endpoint: string, httpRequest: HttpRequest) => {
+                                const response = await fetch(endpoint, httpRequest);
+                                return await response.json();
+                            },
                         );
                         break;
                 }
@@ -69,7 +80,7 @@ export function buildPointsHandler(points: PointsClient, fetch: Fetch): SQSHandl
     };
 }
 
-async function sendInternalMutation<TInput>(query: string, input: TInput, fetch: Fetch) {
+async function sendInternalMutation<TInput>(query: string, input: TInput, _fetch: Fetch, dataFetcher: DataFetcher) {
     // TODO the endpoint address has to go to the env
     const appSyncEndpoint = 'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql';
     const url = new URL(appSyncEndpoint);
@@ -87,11 +98,6 @@ async function sendInternalMutation<TInput>(query: string, input: TInput, fetch:
             variables: { input },
         }),
     });
-
-    const dataFetcher: DataFetcher = async (endpoint: string, httpRequest: HttpRequest) => {
-        const response = await fetch(endpoint, httpRequest);
-        return await response.json();
-    };
 
     try {
         console.log('Sending device created mutation:');
