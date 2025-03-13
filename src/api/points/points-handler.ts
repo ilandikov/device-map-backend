@@ -33,20 +33,7 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
                         break;
                     case DeviceEvent.CREATE: {
                         await sendT22DeviceCreatedMutation(
-                            `
-mutation T22CreateDevice($input: T22CreateDeviceInput!) {
-    T22CreateDevice(input: $input) {        
-        id
-        location {
-            lat
-            lon
-        }
-        createdDate
-        creatorID
-        approvals
-        lastUpdate
-    }
-}`,
+                            createDeviceMutation,
                             {
                                 id: deviceID,
                                 creatorID: userID,
@@ -99,3 +86,18 @@ async function sendT22DeviceCreatedMutation(query: string, input: T22CreateDevic
         console.log(error);
     }
 }
+
+const createDeviceMutation = `
+mutation T22CreateDevice($input: T22CreateDeviceInput!) {
+    T22CreateDevice(input: $input) {        
+        id
+        location {
+            lat
+            lon
+        }
+        createdDate
+        creatorID
+        approvals
+        lastUpdate
+    }
+}`;
