@@ -102,6 +102,7 @@ async function sendInternalMutation<TInput>(query: string, input: TInput, dataFe
     } catch (error) {
         console.log('Error sending device created mutation:');
         console.log(error);
+        throw error;
     }
 }
 
