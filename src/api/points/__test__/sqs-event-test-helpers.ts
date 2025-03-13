@@ -136,7 +136,7 @@ export const deleteDevice: SQSEvent = {
 export const createDevice: SQSEvent = {
     Records: [
         {
-            messageId: '7725b0bb-d86a-43c0-8585-5af300a83827',
+            messageId: 'record-with-create-device-event',
             receiptHandle:
                 'AQEBTyqtPHsv1107QfjCCaFLVcq3VWCGLpvg0s3Ry7S5Z06qf2oSm69MjDus7ob6ol9MW3m7TJKlEexmsrDGKIWelhweGomc+p429Kohb/ZEzLUzdm5wx9rrpoXMXyYytEtixF6layumiTagh0QXcbZH2xSoubcVKyLzOuLHENznbBVGDVbCWgW31so3M6wygHFRc/OUypqv3fZSQR1TdDBGMsn0n6RBH+rXKxE6a+AyoBg73jNtZ35CCA58zbR8csRXxAqbgBf65GfBgEFh+0lhhmWdEyhp0GNyQ0iNCn7dlpNwbSptIhZCdeF0THGfA4nN9r5RQvZQolwp+WwYxJYnf9mtNXwp//HMjec2/QChT6dKSf3WdLD/Yt1Y1UMt3VFvySMiq+EUPF5ggroA1MGK5MxYDrqg9cx+u3qfTQpnSK4=',
             body: JSON.stringify({

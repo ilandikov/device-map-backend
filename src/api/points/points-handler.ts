@@ -2,14 +2,18 @@ import { SQSBatchResponse, SQSEvent } from 'aws-lambda';
 import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { DynamoDB } from 'aws-sdk';
 import { HttpRequest } from '@smithy/protocol-http';
-import { T22ApproveDeviceInput, T22CreateDeviceInput, T22DeleteDeviceInput } from '@mancho-school-t22/graphql-types';
+import {
+    T22ApproveDeviceInput,
+    T22AwardPointsInput,
+    T22CreateDeviceInput,
+    T22DeleteDeviceInput,
+} from '@mancho-school-t22/graphql-types';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
-import { PointsClient, pointsClient } from '../clients/points-client';
 import { DeviceEvent } from '../clients/device-event';
 
 export const handler = chainHandlers(
     defaultHandler,
-    buildPointsHandler(pointsClient, async (endpoint: string, httpRequest: HttpRequest) => {
+    buildPointsHandler(async (endpoint: string, httpRequest: HttpRequest) => {
         const response = await fetch(endpoint, httpRequest);
         return await response.json();
     }),
@@ -19,7 +23,7 @@ type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
 
-export function buildPointsHandler(points: PointsClient, dataFetcher: DataFetcher): SQSHandler {
+export function buildPointsHandler(dataFetcher: DataFetcher): SQSHandler {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
         for (const record of event.Records) {
@@ -33,7 +37,14 @@ export function buildPointsHandler(points: PointsClient, dataFetcher: DataFetche
 
                 switch (deviceEvent.event) {
                     case DeviceEvent.APPROVE:
-                        await points.forDeviceApproval(userID, 10);
+                        await sendInternalMutation<T22AwardPointsInput>(
+                            awardPointsMutation,
+                            {
+                                id: userID,
+                                award: 10,
+                            },
+                            dataFetcher,
+                        );
                         await sendInternalMutation<T22ApproveDeviceInput>(
                             approveDeviceMutation,
                             {
@@ -130,5 +141,13 @@ const deleteDeviceMutation = `
 mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
     T22DeleteDevice(input: $input) {        
         id
+    }
+}`;
+
+const awardPointsMutation = `
+mutation T22AwardPoints($input: T22AwardPointsInput!) {
+    T22AwardPoints(input: $input) {        
+        id
+        points
     }
 }`;
