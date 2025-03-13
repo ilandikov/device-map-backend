@@ -13,6 +13,8 @@ type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type Fetch = (input: string, httpRequest: HttpRequest) => Promise<Response>;
 
+type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
+
 export function buildPointsHandler(points: PointsClient, fetch: Fetch): SQSHandler {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
@@ -86,7 +88,7 @@ async function sendInternalMutation<TInput>(query: string, input: TInput, fetch:
         }),
     });
 
-    const dataFetcher = async (endpoint: string, httpRequest: HttpRequest) => {
+    const dataFetcher: DataFetcher = async (endpoint: string, httpRequest: HttpRequest) => {
         const response = await fetch(endpoint, httpRequest);
         return await response.json();
     };
