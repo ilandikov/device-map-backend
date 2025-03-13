@@ -20,6 +20,9 @@ exports[`schema tests should verify mutation operations 1`] = `
   {
     "name": "T22DeleteDevice",
   },
+  {
+    "name": "T22AwardPoints",
+  },
 ]
 `;
 
@@ -44,6 +47,9 @@ exports[`schema tests should verify subscription operations 1`] = `
 [
   {
     "name": "T22NotifyDeviceCreation",
+  },
+  {
+    "name": "T22NotifyUserUpdate",
   },
 ]
 `;
@@ -219,6 +225,10 @@ exports[`schema tests should verify types 1`] = `
   {
     "fields": null,
     "name": "T22DeleteDeviceInput",
+  },
+  {
+    "fields": null,
+    "name": "T22AwardPointsInput",
   },
 ]
 `;
