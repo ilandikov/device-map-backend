@@ -8,6 +8,7 @@ describe('awardPoints tests', () => {
     it('should return the user with updated points', async () => {
         const result = await awardPoints(resolvingPointsClient, input);
 
+        // TODO after points client is replaced with users client, make better data in the resolving mock
         expect(result).toEqual<T22User>({ id: 'grant me 12 points', points: 1012 });
 
         expect(resolvingPointsClient.forDeviceApproval).toHaveBeenCalledTimes(1);
