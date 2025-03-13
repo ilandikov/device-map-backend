@@ -1,5 +1,5 @@
 import { T22CreateDeviceRequestResponse, T22Device, T22GetDeviceResponse } from '@mancho-school-t22/graphql-types';
-import { createDeviceMutation, getDeviceQuery } from './query';
+import { createDeviceRequestMutation, getDeviceQuery } from './query';
 import { testUser } from './cognito-helpers';
 import { sendRequestAndExpectError, sendRequestAndExpectValidResponse, waitSeconds } from './test-helpers';
 
@@ -23,7 +23,7 @@ describe('create device - integration', () => {
         const testStartTime = Date.now();
 
         const createDeviceResponse = await sendRequestAndExpectValidResponse<T22CreateDeviceRequestResponse>({
-            query: createDeviceMutation,
+            query: createDeviceRequestMutation,
             input: { location: { lat: 12.65432, lon: 8.860304 } },
             resolver: 'T22CreateDeviceRequest',
             user: testUser,
@@ -44,7 +44,7 @@ describe('create device - integration', () => {
     it('should reject a request from unauthorised user', async () => {
         await sendRequestAndExpectError(
             {
-                query: createDeviceMutation,
+                query: createDeviceRequestMutation,
                 input: { location: { lat: 12.65432, lon: 8.860304 } },
                 user: null,
             },

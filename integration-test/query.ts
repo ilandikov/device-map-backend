@@ -10,21 +10,20 @@ const T22DeviceFields = `
     lastUpdate
 `;
 
-export const createDeviceMutation = `mutation ($input: T22CreateDeviceRequestInput!) {
+export const createDeviceRequestMutation = `mutation ($input: T22CreateDeviceRequestInput!) {
     T22CreateDeviceRequest(input: $input) {
         id
     }
 }`;
 
-export const approveDeviceMutation = `mutation ($input: T22ApproveDeviceInput!) {
-    T22ApproveDevice(input: $input) {
+export const approveDeviceRequestMutation = `mutation ($input: T22ApproveDeviceRequestInput!) {
+    T22ApproveDeviceRequest(input: $input) {
         id
-        lastUpdate
     }
 }`;
 
-export const deleteDeviceMutation = `mutation ($input: T22DeleteDeviceInput!) {
-    T22DeleteDevice(input: $input) {
+export const deleteDeviceRequestMutation = `mutation ($input: T22DeleteDeviceRequestInput!) {
+    T22DeleteDeviceRequest(input: $input) {
         id
     }
 }`;
