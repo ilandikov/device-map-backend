@@ -133,6 +133,25 @@ describe('points handler tests', () => {
 
         expect(batchItemFailures).toEqual([]);
 
+        const query = `
+mutation T22CreateDevice($input: T22CreateDeviceInput!) {
+    T22CreateDevice(input: $input) {        
+        id
+        location {
+            lat
+            lon
+        }
+        createdDate
+        creatorID
+        approvals
+        lastUpdate
+    }
+}`;
+        const input = {
+            id: 'device-id-from-create-device-event',
+            creatorID: 'user-id-from-create-device-event',
+            location: { lon: 8.860304, lat: 12.65432 },
+        };
         expect(resolvingFetch).toHaveBeenCalledTimes(1);
         expect(resolvingFetch).toHaveBeenNthCalledWith(
             1,
@@ -147,27 +166,8 @@ describe('points handler tests', () => {
                     host: 'pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com',
                 },
                 body: JSON.stringify({
-                    query: `
-mutation T22CreateDevice($input: T22CreateDeviceInput!) {
-    T22CreateDevice(input: $input) {        
-        id
-        location {
-            lat
-            lon
-        }
-        createdDate
-        creatorID
-        approvals
-        lastUpdate
-    }
-}`,
-                    variables: {
-                        input: {
-                            id: 'device-id-from-create-device-event',
-                            creatorID: 'user-id-from-create-device-event',
-                            location: { lon: 8.860304, lat: 12.65432 },
-                        },
-                    },
+                    query: query,
+                    variables: { input },
                 }),
                 protocol: 'https:',
                 path: '/graphql',
