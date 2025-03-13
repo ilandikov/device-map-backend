@@ -1,18 +1,7 @@
 import { T22ApproveDeviceRequestResponse } from '@mancho-school-t22/graphql-types';
 import { rejectingEventsClient, resolvingEventsClient } from '../../clients/__mocks__/events-client';
 import { approveDeviceRequest } from '../approve-device-request';
-import { randomTimestamp, testIdentity } from './testHelpers';
-
-const timestampFromBackend = randomTimestamp();
-
-beforeAll(() => {
-    jest.useFakeTimers();
-    jest.setSystemTime(new Date(timestampFromBackend));
-});
-
-afterAll(() => {
-    jest.useRealTimers();
-});
+import { testIdentity } from './testHelpers';
 
 beforeEach(() => {
     jest.clearAllMocks();

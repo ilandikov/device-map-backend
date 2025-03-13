@@ -4,14 +4,6 @@ import { deleteDeviceRequest } from '../delete-device-request';
 import { testIdentity } from './testHelpers';
 
 describe('deleteDevice tests', () => {
-    beforeAll(() => {
-        jest.useFakeTimers().setSystemTime(new Date(15318936795672));
-    });
-
-    afterAll(() => {
-        jest.useRealTimers();
-    });
-
     it('should report the number of deleted devices', async () => {
         const deleteDeviceInput = { id: 'deleteMe' };
 
