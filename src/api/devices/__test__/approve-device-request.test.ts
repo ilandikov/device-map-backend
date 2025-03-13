@@ -26,8 +26,8 @@ describe('approveDeviceRequest tests', () => {
     });
 
     it('should throw error when device table is not available', async () => {
-        const approveDeviceCall = approveDeviceRequest(rejectingEventsClient, approveDeviceInput, testIdentity);
+        const call = approveDeviceRequest(rejectingEventsClient, approveDeviceInput, testIdentity);
 
-        await expect(approveDeviceCall).rejects.toThrow(new Error('Could not create APPROVE DEVICE event'));
+        await expect(call).rejects.toThrow(new Error('Could not create APPROVE DEVICE event'));
     });
 });
