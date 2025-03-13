@@ -11,10 +11,3 @@ export const testIdentity: AppSyncIdentityCognito | AppSyncIdentityIAM = {
     userArn: 'arn:aws:sts::996818757183:assumed-role/betaUser/CognitoIdentityCredentials',
     username: 'AROA6QFYHEY74OZKSOP5O:CognitoIdentityCredentials',
 };
-
-export function randomTimestamp() {
-    const start = new Date('1970-01-01').getTime();
-    const end = new Date().getTime();
-
-    return Math.floor(Math.random() * (end - start + 1) + start);
-}
