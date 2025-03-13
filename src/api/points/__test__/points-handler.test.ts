@@ -55,7 +55,7 @@ describe('points handler tests', () => {
         testSentMutations([]);
     });
 
-    it('should handle approve device events', async () => {
+    it('should send two award points and two approve device mutations', async () => {
         const { batchItemFailures } = await buildPointsHandler(resolvingFetcher)(twoApproveDevices);
 
         expect(batchItemFailures).toEqual([]);
@@ -112,7 +112,7 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
         ]);
     });
 
-    it('should handle approve device event', async () => {
+    it('should send an award points and an approve device mutation', async () => {
         const { batchItemFailures } = await buildPointsHandler(resolvingFetcher)(approveDevice);
 
         expect(batchItemFailures).toEqual([]);
@@ -145,7 +145,7 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
         ]);
     });
 
-    it('should handle delete device event', async () => {
+    it('should send delete device mutation', async () => {
         const { batchItemFailures } = await buildPointsHandler(resolvingFetcher)(deleteDevice);
 
         expect(batchItemFailures).toEqual([]);
@@ -165,7 +165,7 @@ mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
         ]);
     });
 
-    it('should handle create device event and send device created mutation', async () => {
+    it('should send create device mutation', async () => {
         const { batchItemFailures } = await buildPointsHandler(resolvingFetcher)(createDevice);
 
         expect(batchItemFailures).toEqual([]);
