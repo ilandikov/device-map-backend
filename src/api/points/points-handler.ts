@@ -6,7 +6,13 @@ import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { PointsClient, pointsClient } from '../clients/points-client';
 import { DeviceEvent } from '../clients/device-event';
 
-export const handler = chainHandlers(defaultHandler, buildPointsHandler(pointsClient, fetch));
+export const handler = chainHandlers(
+    defaultHandler,
+    buildPointsHandler(pointsClient, fetch, async (endpoint: string, httpRequest: HttpRequest) => {
+        const response = await fetch(endpoint, httpRequest);
+        return await response.json();
+    }),
+);
 
 type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
@@ -14,11 +20,7 @@ export type Fetch = (input: string, httpRequest: HttpRequest) => Promise<Respons
 
 type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
 
-export function buildPointsHandler(points: PointsClient, fetch: Fetch): SQSHandler {
-    const dataFetcher = async (endpoint: string, httpRequest: HttpRequest) => {
-        const response = await fetch(endpoint, httpRequest);
-        return await response.json();
-    };
+export function buildPointsHandler(points: PointsClient, _fetch: Fetch, dataFetcher: DataFetcher): SQSHandler {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
         for (const record of event.Records) {
