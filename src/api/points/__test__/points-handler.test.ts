@@ -3,7 +3,7 @@ import { rejectingPointsClient, resolvingPointsClient } from '../../clients/__mo
 import { rejectingFetch, resolvingFetch } from '../../clients/__mocks__/fetch';
 import { approveDevice, createDevice, deleteDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
 
-function testFetchSentQuery(call: number, query: string, input: any) {
+function testFetchSentQuery(call: number, input: any, query: string) {
     expect(resolvingFetch).toHaveBeenCalledTimes(call);
     expect(resolvingFetch).toHaveBeenNthCalledWith(
         call,
@@ -104,15 +104,15 @@ describe('points handler tests', () => {
 
         testFetchSentQuery(
             1,
+            {
+                id: 'device-id-from-approve-device-event',
+            },
             `
 mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
     T22ApproveDevice(input: $input) {        
         id
     }
 }`,
-            {
-                id: 'device-id-from-approve-device-event',
-            },
         );
     });
 
@@ -123,15 +123,15 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
 
         testFetchSentQuery(
             1,
+            {
+                id: 'device-id-from-delete-device-event',
+            },
             `
 mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
     T22DeleteDevice(input: $input) {        
         id
     }
 }`,
-            {
-                id: 'device-id-from-delete-device-event',
-            },
         );
     });
 
@@ -142,6 +142,11 @@ mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
 
         testFetchSentQuery(
             1,
+            {
+                id: 'device-id-from-create-device-event',
+                creatorID: 'user-id-from-create-device-event',
+                location: { lon: 8.860304, lat: 12.65432 },
+            },
             `
 mutation T22CreateDevice($input: T22CreateDeviceInput!) {
     T22CreateDevice(input: $input) {        
@@ -156,11 +161,6 @@ mutation T22CreateDevice($input: T22CreateDeviceInput!) {
         lastUpdate
     }
 }`,
-            {
-                id: 'device-id-from-create-device-event',
-                creatorID: 'user-id-from-create-device-event',
-                location: { lon: 8.860304, lat: 12.65432 },
-            },
         );
     });
 
