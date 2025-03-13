@@ -3,10 +3,10 @@ import { rejectingPointsClient, resolvingPointsClient } from '../../clients/__mo
 import { rejectingFetch, resolvingFetch } from '../../clients/__mocks__/fetch';
 import { approveDevice, createDevice, deleteDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
 
-function testFetchSentQuery(query: string, input: any) {
-    expect(resolvingFetch).toHaveBeenCalledTimes(1);
+function testFetchSentQuery(call: number, input: any, query: string) {
+    expect(resolvingFetch).toHaveBeenCalledTimes(call);
     expect(resolvingFetch).toHaveBeenNthCalledWith(
-        1,
+        call,
         'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql',
         {
             method: 'POST',
@@ -103,15 +103,16 @@ describe('points handler tests', () => {
         );
 
         testFetchSentQuery(
+            1,
+            {
+                id: 'device-id-from-approve-device-event',
+            },
             `
 mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
     T22ApproveDevice(input: $input) {        
         id
     }
 }`,
-            {
-                id: 'device-id-from-approve-device-event',
-            },
         );
     });
 
@@ -121,15 +122,16 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
         expect(batchItemFailures).toEqual([]);
 
         testFetchSentQuery(
+            1,
+            {
+                id: 'device-id-from-delete-device-event',
+            },
             `
 mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
     T22DeleteDevice(input: $input) {        
         id
     }
 }`,
-            {
-                id: 'device-id-from-delete-device-event',
-            },
         );
     });
 
@@ -139,6 +141,12 @@ mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
         expect(batchItemFailures).toEqual([]);
 
         testFetchSentQuery(
+            1,
+            {
+                id: 'device-id-from-create-device-event',
+                creatorID: 'user-id-from-create-device-event',
+                location: { lon: 8.860304, lat: 12.65432 },
+            },
             `
 mutation T22CreateDevice($input: T22CreateDeviceInput!) {
     T22CreateDevice(input: $input) {        
@@ -153,11 +161,6 @@ mutation T22CreateDevice($input: T22CreateDeviceInput!) {
         lastUpdate
     }
 }`,
-            {
-                id: 'device-id-from-create-device-event',
-                creatorID: 'user-id-from-create-device-event',
-                location: { lon: 8.860304, lat: 12.65432 },
-            },
         );
     });
 
