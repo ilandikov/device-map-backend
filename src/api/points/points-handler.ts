@@ -15,6 +15,10 @@ export type Fetch = (input: string, httpRequest: HttpRequest) => Promise<Respons
 type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
 
 export function buildPointsHandler(points: PointsClient, fetch: Fetch): SQSHandler {
+    const dataFetcher = async (endpoint: string, httpRequest: HttpRequest) => {
+        const response = await fetch(endpoint, httpRequest);
+        return await response.json();
+    };
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
         for (const record of event.Records) {
@@ -29,15 +33,13 @@ export function buildPointsHandler(points: PointsClient, fetch: Fetch): SQSHandl
                 switch (deviceEvent.event) {
                     case DeviceEvent.APPROVE:
                         await points.forDeviceApproval(userID, 10);
+
                         await sendInternalMutation(
                             approveDeviceMutation,
                             {
                                 id: deviceID,
                             },
-                            async (endpoint: string, httpRequest: HttpRequest) => {
-                                const response = await fetch(endpoint, httpRequest);
-                                return await response.json();
-                            },
+                            dataFetcher,
                         );
                         break;
                     case DeviceEvent.CREATE: {
