@@ -28,16 +28,6 @@ function testSentMutations(scenarios: { query: string; input: any }[]) {
     });
 }
 
-const mockTimestamp = 1577836800000;
-
-beforeAll(() => {
-    jest.useFakeTimers().setSystemTime(new Date(mockTimestamp));
-});
-
-afterAll(() => {
-    jest.useRealTimers();
-});
-
 describe('points handler tests', () => {
     beforeEach(() => {
         jest.clearAllMocks();
