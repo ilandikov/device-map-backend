@@ -1,6 +1,6 @@
 import { buildPointsHandler } from '../points-handler';
 import { rejectingPointsClient, resolvingPointsClient } from '../../clients/__mocks__/points-client';
-import { rejectingFetcher, resolvingFetcher } from '../../clients/__mocks__/fetch';
+import { rejectingFetcher, resolvingFetcher } from '../../clients/__mocks__/fetcher';
 import { approveDevice, createDevice, deleteDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
 
 function testFetchSentQuery(call: number, input: any, query: string) {
