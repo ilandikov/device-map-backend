@@ -50,10 +50,7 @@ export function buildPointsHandler(points: PointsClient, fetch: Fetch): SQSHandl
                                 creatorID: userID,
                                 location: deviceEvent.location,
                             },
-                            async (endpoint: string, httpRequest: HttpRequest) => {
-                                const response = await fetch(endpoint, httpRequest);
-                                return await response.json();
-                            },
+                            dataFetcher,
                         );
                         break;
                     }
@@ -63,10 +60,7 @@ export function buildPointsHandler(points: PointsClient, fetch: Fetch): SQSHandl
                             {
                                 id: deviceID,
                             },
-                            async (endpoint: string, httpRequest: HttpRequest) => {
-                                const response = await fetch(endpoint, httpRequest);
-                                return await response.json();
-                            },
+                            dataFetcher,
                         );
                         break;
                 }
