@@ -1,8 +1,6 @@
 import { T22ApproveDeviceResponse } from '@mancho-school-t22/graphql-types';
-import { rejectingEventsClient, resolvingEventsClient } from '../../clients/__mocks__/events-client';
 import { approveDevice } from '../approve-device';
 import { rejectingDevicesClient, resolvingDevicesClient } from '../../clients/__mocks__/devices-client';
-import { testIdentity } from './testHelpers';
 
 beforeEach(() => {
     jest.clearAllMocks();
@@ -24,12 +22,7 @@ describe('approveDevice tests', () => {
     };
 
     it('should report the approved device id', async () => {
-        const result = await approveDevice(
-            resolvingDevicesClient,
-            resolvingEventsClient,
-            approveDeviceInput,
-            testIdentity,
-        );
+        const result = await approveDevice(resolvingDevicesClient, approveDeviceInput);
 
         expect(result).toEqual<T22ApproveDeviceResponse>({ id: 'approve me', lastUpdate: 1577836800000 });
 
@@ -38,7 +31,7 @@ describe('approveDevice tests', () => {
     });
 
     it('should throw error when device table is not available', async () => {
-        const call = approveDevice(rejectingDevicesClient, rejectingEventsClient, approveDeviceInput, testIdentity);
+        const call = approveDevice(rejectingDevicesClient, approveDeviceInput);
 
         await expect(call).rejects.toThrow(new Error('Could not approve device in DB'));
     });
