@@ -33,7 +33,25 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
                         break;
                     case DeviceEvent.CREATE: {
                         await sendT22DeviceCreatedMutation(
-                            { id: deviceID, creatorID: userID, location: deviceEvent.location },
+                            `
+mutation T22CreateDevice($input: T22CreateDeviceInput!) {
+    T22CreateDevice(input: $input) {        
+        id
+        location {
+            lat
+            lon
+        }
+        createdDate
+        creatorID
+        approvals
+        lastUpdate
+    }
+}`,
+                            {
+                                id: deviceID,
+                                creatorID: userID,
+                                location: deviceEvent.location,
+                            },
                             fetch,
                         );
                         break;
@@ -51,7 +69,7 @@ export function buildPointsHandler(points: PointsClient, devices: DevicesClient,
     };
 }
 
-async function sendT22DeviceCreatedMutation(input: T22CreateDeviceInput, fetch: Fetch) {
+async function sendT22DeviceCreatedMutation(query: string, input: T22CreateDeviceInput, fetch: Fetch) {
     // TODO the endpoint address has to go to the env
     const appSyncEndpoint = 'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql';
     const url = new URL(appSyncEndpoint);
@@ -65,20 +83,7 @@ async function sendT22DeviceCreatedMutation(input: T22CreateDeviceInput, fetch: 
             host: url.host,
         },
         body: JSON.stringify({
-            query: `
-mutation T22CreateDevice($input: T22CreateDeviceInput!) {
-    T22CreateDevice(input: $input) {        
-        id
-        location {
-            lat
-            lon
-        }
-        createdDate
-        creatorID
-        approvals
-        lastUpdate
-    }
-}`,
+            query,
             variables: { input },
         }),
     });
