@@ -55,12 +55,23 @@ describe('points handler tests', () => {
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingPointsClient.forDeviceApproval).toHaveBeenCalledTimes(1);
-        expect(resolvingPointsClient.forDeviceApproval).toHaveBeenCalledWith('user-id-from-approve-device-event', 10);
-
-        expect(resolvingFetcher).toHaveBeenCalledTimes(1);
+        expect(resolvingFetcher).toHaveBeenCalledTimes(2);
         testFetchSentQuery(
             1,
+            {
+                id: 'user-id-from-approve-device-event',
+                award: 10,
+            },
+            `
+mutation T22AwardPoints($input: T22AwardPointsInput!) {
+    T22AwardPoints(input: $input) {        
+        id
+        points
+    }
+}`,
+        );
+        testFetchSentQuery(
+            2,
             {
                 id: 'device-id-from-approve-device-event',
             },
@@ -74,7 +85,7 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
     });
 
     it('should report failed approve device event', async () => {
-        const { batchItemFailures } = await buildPointsHandler(rejectingPointsClient, resolvingFetcher)(approveDevice);
+        const { batchItemFailures } = await buildPointsHandler(rejectingPointsClient, rejectingFetcher)(approveDevice);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-approve-device-event' }]);
 
@@ -97,21 +108,23 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingPointsClient.forDeviceApproval).toHaveBeenCalledTimes(2);
-        expect(resolvingPointsClient.forDeviceApproval).toHaveBeenNthCalledWith(
-            1,
-            'user-id-from-approve-device-event',
-            10,
-        );
-        expect(resolvingPointsClient.forDeviceApproval).toHaveBeenNthCalledWith(
-            2,
-            'user-id-from-second-approve-device-event',
-            10,
-        );
-
-        expect(resolvingFetcher).toHaveBeenCalledTimes(2);
+        expect(resolvingFetcher).toHaveBeenCalledTimes(4);
         testFetchSentQuery(
             1,
+            {
+                id: 'user-id-from-approve-device-event',
+                award: 10,
+            },
+            `
+mutation T22AwardPoints($input: T22AwardPointsInput!) {
+    T22AwardPoints(input: $input) {        
+        id
+        points
+    }
+}`,
+        );
+        testFetchSentQuery(
+            2,
             {
                 id: 'device-id-from-approve-device-event',
             },
@@ -122,9 +135,22 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
     }
 }`,
         );
-
         testFetchSentQuery(
-            2,
+            3,
+            {
+                id: 'user-id-from-second-approve-device-event',
+                award: 10,
+            },
+            `
+mutation T22AwardPoints($input: T22AwardPointsInput!) {
+    T22AwardPoints(input: $input) {        
+        id
+        points
+    }
+}`,
+        );
+        testFetchSentQuery(
+            4,
             {
                 id: 'device-id-from-second-approve-device-event',
             },
@@ -142,16 +168,23 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingPointsClient.forDeviceApproval).toHaveBeenCalledTimes(1);
-        expect(resolvingPointsClient.forDeviceApproval).toHaveBeenNthCalledWith(
-            1,
-            'user-id-from-approve-device-event',
-            10,
-        );
-
-        expect(resolvingFetcher).toHaveBeenCalledTimes(1);
+        expect(resolvingFetcher).toHaveBeenCalledTimes(2);
         testFetchSentQuery(
             1,
+            {
+                id: 'user-id-from-approve-device-event',
+                award: 10,
+            },
+            `
+mutation T22AwardPoints($input: T22AwardPointsInput!) {
+    T22AwardPoints(input: $input) {        
+        id
+        points
+    }
+}`,
+        );
+        testFetchSentQuery(
+            2,
             {
                 id: 'device-id-from-approve-device-event',
             },
