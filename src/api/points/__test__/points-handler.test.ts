@@ -35,6 +35,36 @@ afterAll(() => {
     jest.useRealTimers();
 });
 
+function testSentMutations() {
+    expect(resolvingFetcher).toHaveBeenCalledTimes(2);
+    testFetchSentQuery(
+        1,
+        {
+            id: 'user-id-from-approve-device-event',
+            award: 10,
+        },
+        `
+mutation T22AwardPoints($input: T22AwardPointsInput!) {
+    T22AwardPoints(input: $input) {        
+        id
+        points
+    }
+}`,
+    );
+    testFetchSentQuery(
+        2,
+        {
+            id: 'device-id-from-approve-device-event',
+        },
+        `
+mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
+    T22ApproveDevice(input: $input) {        
+        id
+    }
+}`,
+    );
+}
+
 describe('points handler tests', () => {
     beforeEach(() => {
         jest.clearAllMocks();
@@ -51,33 +81,7 @@ describe('points handler tests', () => {
 
         expect(batchItemFailures).toEqual([]);
 
-        expect(resolvingFetcher).toHaveBeenCalledTimes(2);
-        testFetchSentQuery(
-            1,
-            {
-                id: 'user-id-from-approve-device-event',
-                award: 10,
-            },
-            `
-mutation T22AwardPoints($input: T22AwardPointsInput!) {
-    T22AwardPoints(input: $input) {        
-        id
-        points
-    }
-}`,
-        );
-        testFetchSentQuery(
-            2,
-            {
-                id: 'device-id-from-approve-device-event',
-            },
-            `
-mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
-    T22ApproveDevice(input: $input) {        
-        id
-    }
-}`,
-        );
+        testSentMutations();
     });
 
     it('should report failed approve device event', async () => {
