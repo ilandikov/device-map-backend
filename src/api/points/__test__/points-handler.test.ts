@@ -4,10 +4,7 @@ import { resolvingDevicesClient } from '../../clients/__mocks__/devices-client';
 import { rejectingFetch, resolvingFetch } from '../../clients/__mocks__/fetch';
 import { approveDevice, createDevice, deleteDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
 
-function testFetchSentQuery(
-    query: string,
-    input: { id: string; creatorID: string; location: { lon: number; lat: number } },
-) {
+function testFetchSentQuery(query: string, input: any) {
     expect(resolvingFetch).toHaveBeenCalledTimes(1);
     expect(resolvingFetch).toHaveBeenNthCalledWith(
         1,
