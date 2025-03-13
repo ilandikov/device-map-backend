@@ -3,7 +3,7 @@ import { awardPoints } from '../award-points';
 import { rejectingPointsClient, resolvingPointsClient } from '../../clients/__mocks__/points-client';
 
 describe('awardPoints tests', () => {
-    const input = { id: 'grant me 12 points', points: 12 };
+    const input = { id: 'grant me 12 points', award: 12 };
 
     it('should return the user with updated points', async () => {
         const result = await awardPoints(resolvingPointsClient, input);
