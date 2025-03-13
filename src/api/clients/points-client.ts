@@ -12,17 +12,11 @@ export interface PointsClient {
 export const pointsClient: PointsClient = {
     forDeviceApproval: (userID, points) =>
         new DocumentClient()
-            .transactWrite({
-                TransactItems: [
-                    {
-                        Update: {
-                            TableName: `${USERS_TABLE_NAME}`,
-                            Key: { id: userID },
-                            UpdateExpression: 'ADD points :points',
-                            ExpressionAttributeValues: { ':points': points },
-                        },
-                    },
-                ],
+            .update({
+                TableName: `${USERS_TABLE_NAME}`,
+                Key: { id: userID },
+                UpdateExpression: 'ADD points :points',
+                ExpressionAttributeValues: { ':points': points },
             })
             .promise()
             .then(),
