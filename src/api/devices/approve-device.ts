@@ -15,6 +15,7 @@ export async function approveDevice(
     const deviceID = approveDeviceInput.id;
 
     await events.approveDevice(deviceID, approverID);
+    await _devices.approve(deviceID);
 
     return { id: deviceID, lastUpdate };
 }

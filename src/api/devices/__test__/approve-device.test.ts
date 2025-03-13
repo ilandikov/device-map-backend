@@ -39,6 +39,9 @@ describe('approveDevice tests', () => {
             // TODO replace this ID with something better like userIDFromTestIdentity
             'd63b43e5-b1d7-4574-b612-bb692135b820',
         );
+
+        expect(resolvingDevicesClient.approve).toHaveBeenCalledTimes(1);
+        expect(resolvingDevicesClient.approve).toHaveBeenCalledWith('approve me');
     });
 
     it('should throw error when device table is not available', async () => {

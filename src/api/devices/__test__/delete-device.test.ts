@@ -28,6 +28,9 @@ describe('deleteDevice tests', () => {
             'deleteMe',
             'd63b43e5-b1d7-4574-b612-bb692135b820',
         );
+
+        expect(resolvingDevicesClient.delete).toHaveBeenCalledTimes(1);
+        expect(resolvingDevicesClient.delete).toHaveBeenCalledWith('deleteMe');
     });
 
     it('should throw error', async () => {

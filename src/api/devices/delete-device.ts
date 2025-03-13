@@ -11,6 +11,7 @@ export async function deleteDevice(
     identity: AppSyncIdentity,
 ): Promise<T22DeleteDeviceResponse> {
     await events.deleteDevice(deleteDeviceInput.id, getUserID(identity));
+    await _devices.delete(deleteDeviceInput.id);
 
     return { id: deleteDeviceInput.id };
 }
