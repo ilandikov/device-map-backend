@@ -86,10 +86,14 @@ async function sendInternalMutation<TInput>(query: string, input: TInput, fetch:
         }),
     });
 
+    const dataFetcher = async (endpoint: string, httpRequest: HttpRequest) => {
+        const response = await fetch(endpoint, httpRequest);
+        return await response.json();
+    };
+
     try {
         console.log('Sending device created mutation:');
-        const response = await fetch(appSyncEndpoint, httpRequest);
-        const data = await response.json();
+        const data = await dataFetcher(appSyncEndpoint, httpRequest);
         console.log('Device created mutation was executed successfully:');
         console.log(JSON.stringify(data));
     } catch (error) {
