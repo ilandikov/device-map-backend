@@ -8,9 +8,11 @@ beforeEach(() => {
 });
 
 describe('deleteDeviceRequest tests', () => {
-    it('should report the id of the delete devices', async () => {
-        const deleteDeviceInput = { id: 'deleteMe' };
+    const deleteDeviceInput = {
+        id: 'deleteMe',
+    };
 
+    it('should report the id of the delete devices', async () => {
         const deleteDeviceResult = await deleteDeviceRequest(resolvingEventsClient, deleteDeviceInput, testIdentity);
 
         expect(deleteDeviceResult).toEqual<T22DeleteDeviceRequestResponse>({ id: 'deleteMe' });
@@ -23,8 +25,6 @@ describe('deleteDeviceRequest tests', () => {
     });
 
     it('should throw error', async () => {
-        const deleteDeviceInput = { id: 'iShouldBeRejected' };
-
         await expect(deleteDeviceRequest(rejectingEventsClient, deleteDeviceInput, testIdentity)).rejects.toThrow(
             new Error('Could not create DELETE DEVICE event'),
         );
