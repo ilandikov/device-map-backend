@@ -7,13 +7,19 @@ import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { PointsClient, pointsClient } from '../clients/points-client';
 import { DeviceEvent } from '../clients/device-event';
 
-export const handler = chainHandlers(defaultHandler, buildPointsHandler(pointsClient, fetch));
+export const handler = chainHandlers(
+    defaultHandler,
+    buildPointsHandler(pointsClient, async (endpoint: string, httpRequest: HttpRequest) => {
+        const response = await fetch(endpoint, httpRequest);
+        return await response.json();
+    }),
+);
 
 type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
-export type Fetch = (input: string, httpRequest: HttpRequest) => Promise<Response>;
+export type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
 
-export function buildPointsHandler(points: PointsClient, fetch: Fetch): SQSHandler {
+export function buildPointsHandler(points: PointsClient, dataFetcher: DataFetcher): SQSHandler {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
         for (const record of event.Records) {
@@ -33,7 +39,7 @@ export function buildPointsHandler(points: PointsClient, fetch: Fetch): SQSHandl
                             {
                                 id: deviceID,
                             },
-                            fetch,
+                            dataFetcher,
                         );
                         break;
                     case DeviceEvent.CREATE: {
@@ -44,7 +50,7 @@ export function buildPointsHandler(points: PointsClient, fetch: Fetch): SQSHandl
                                 creatorID: userID,
                                 location: deviceEvent.location,
                             },
-                            fetch,
+                            dataFetcher,
                         );
                         break;
                     }
@@ -54,7 +60,7 @@ export function buildPointsHandler(points: PointsClient, fetch: Fetch): SQSHandl
                             {
                                 id: deviceID,
                             },
-                            fetch,
+                            dataFetcher,
                         );
                         break;
                 }
@@ -67,7 +73,7 @@ export function buildPointsHandler(points: PointsClient, fetch: Fetch): SQSHandl
     };
 }
 
-async function sendInternalMutation<TInput>(query: string, input: TInput, fetch: Fetch) {
+async function sendInternalMutation<TInput>(query: string, input: TInput, dataFetcher: DataFetcher) {
     // TODO the endpoint address has to go to the env
     const appSyncEndpoint = 'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql';
     const url = new URL(appSyncEndpoint);
@@ -88,13 +94,13 @@ async function sendInternalMutation<TInput>(query: string, input: TInput, fetch:
 
     try {
         console.log('Sending device created mutation:');
-        const response = await fetch(appSyncEndpoint, httpRequest);
-        const data = await response.json();
+        const data = await dataFetcher(appSyncEndpoint, httpRequest);
         console.log('Device created mutation was executed successfully:');
         console.log(JSON.stringify(data));
     } catch (error) {
         console.log('Error sending device created mutation:');
         console.log(error);
+        throw error;
     }
 }
 
