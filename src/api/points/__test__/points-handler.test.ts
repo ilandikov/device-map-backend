@@ -60,9 +60,11 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
     }
 }`,
     };
-    expect(resolvingFetcher).toHaveBeenCalledTimes(2);
-    testFetchSentQuery(1, scenario1.input, scenario1.query);
-    testFetchSentQuery(2, scenario2.input, scenario2.query);
+    const scenarios = [scenario1, scenario2];
+    expect(resolvingFetcher).toHaveBeenCalledTimes(scenarios.length);
+    scenarios.forEach((scenario, index) => {
+        testFetchSentQuery(index + 1, scenario.input, scenario.query);
+    });
 }
 
 describe('points handler tests', () => {
