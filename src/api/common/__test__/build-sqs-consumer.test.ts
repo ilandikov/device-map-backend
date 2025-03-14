@@ -1,6 +1,6 @@
 import { buildSQSConsumer } from '../../points/points-handler';
 
-const mockProcessor = jest.fn();
+const mockProcessor = jest.fn(() => Promise.resolve());
 const mockMutationSender = jest.fn();
 
 describe('build sqs consumer tests', () => {
@@ -46,7 +46,7 @@ describe('build sqs consumer tests', () => {
         expect(mockProcessor).toHaveBeenNthCalledWith(3, 'three', [], mockMutationSender);
     });
 
-    it.failing('should handle a rejected event', async () => {
+    it('should handle a rejected event', async () => {
         const { batchItemFailures } = await buildSQSConsumer(
             () => Promise.reject(),
             mockMutationSender,

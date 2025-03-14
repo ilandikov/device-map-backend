@@ -27,8 +27,10 @@ export function buildSQSConsumer(recordProcessor: RecordProcessor, mutationSende
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
 
-        const recordProcessingResults = event.Records.map(
-            async (record) => await recordProcessor(record, batchItemFailures, mutationSender),
+        const recordProcessingResults = event.Records.map((record) =>
+            recordProcessor(record, batchItemFailures, mutationSender).catch(() =>
+                batchItemFailures.push({ itemIdentifier: record.messageId }),
+            ),
         );
         await Promise.allSettled(recordProcessingResults);
 
