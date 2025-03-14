@@ -58,7 +58,7 @@ mutation T22AwardPoints($input: T22AwardPointsInput!) {
     }
 }`;
 
-describe('points handler tests', () => {
+describe('device event processor tests', () => {
     const failures: SQSBatchItemFailure[] = [];
 
     beforeEach(() => {
