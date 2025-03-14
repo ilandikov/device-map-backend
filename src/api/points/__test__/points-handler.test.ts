@@ -2,13 +2,7 @@ import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { buildSQSConsumer, deviceEventProcessor, sendInternalMutation } from '../points-handler';
 import { rejectingFetcher, resolvingFetcher } from '../../clients/__mocks__/fetcher';
 import { rejectingMutationSender, resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
-import {
-    approveDevice,
-    approveDeviceRecord,
-    createDevice,
-    deleteDevice,
-    recordWithoutDetails,
-} from './sqs-event-test-helpers';
+import { approveDeviceRecord, createDevice, deleteDevice, recordWithoutDetails } from './sqs-event-test-helpers';
 
 function testSentMutations(mutations: { query: string; input: any }[]) {
     expect(resolvingMutationSender).toHaveBeenCalledTimes(mutations.length);
@@ -84,13 +78,9 @@ describe('points handler tests', () => {
     });
 
     it('should send an award points and an approve device mutation', async () => {
-        const { batchItemFailures } = await buildSQSConsumer(
-            deviceEventProcessor,
-            resolvingFetcher,
-            resolvingMutationSender,
-        )(approveDevice);
+        await deviceEventProcessor(approveDeviceRecord, failures, resolvingFetcher, resolvingMutationSender);
 
-        expect(batchItemFailures).toEqual([]);
+        expect(failures).toEqual([]);
 
         testSentMutations([
             {
