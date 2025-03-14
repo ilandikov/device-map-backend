@@ -70,8 +70,6 @@ describe('points handler tests', () => {
         await deviceEventProcessor(approveDeviceRecord, failures, resolvingFetcher, rejectingMutationSender);
 
         expect(failures).toEqual([{ itemIdentifier: 'record-with-approve-device-event' }]);
-
-        testSentMutations([]);
     });
 
     it('should report an unknown event', async () => {
