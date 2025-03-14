@@ -1,29 +1,17 @@
-import { buildSQSConsumer, deviceEventProcessor, sendInternalMutation } from '../points-handler';
+import { MutationSender, buildSQSConsumer, deviceEventProcessor, sendInternalMutation } from '../points-handler';
 import { rejectingFetcher, resolvingFetcher } from '../../clients/__mocks__/fetcher';
 import { approveDevice, createDevice, deleteDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
 
+const resolvingMutationSender: jest.Mocked<MutationSender> = jest.fn(() => Promise.resolve());
+
 function testSentMutations(mutations: { query: string; input: any }[]) {
-    expect(resolvingFetcher).toHaveBeenCalledTimes(mutations.length);
+    expect(resolvingMutationSender).toHaveBeenCalledTimes(mutations.length);
     mutations.forEach((mutation, index) => {
-        expect(resolvingFetcher).toHaveBeenNthCalledWith(
+        expect(resolvingMutationSender).toHaveBeenNthCalledWith(
             index + 1,
-            'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql',
-            {
-                method: 'POST',
-                hostname: 'localhost',
-                query: {},
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-api-key': 'da2-wp6rpppku5djvbs42rdd6rww6a',
-                    host: 'pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com',
-                },
-                body: JSON.stringify({
-                    query: mutation.query,
-                    variables: { input: mutation.input },
-                }),
-                protocol: 'https:',
-                path: '/graphql',
-            },
+            mutation.query,
+            mutation.input,
+            resolvingFetcher,
         );
     });
 }
@@ -108,7 +96,7 @@ describe('points handler tests', () => {
         const { batchItemFailures } = await buildSQSConsumer(
             deviceEventProcessor,
             resolvingFetcher,
-            sendInternalMutation,
+            resolvingMutationSender,
         )(twoApproveDevices);
 
         expect(batchItemFailures).toEqual([]);
@@ -147,7 +135,7 @@ describe('points handler tests', () => {
         const { batchItemFailures } = await buildSQSConsumer(
             deviceEventProcessor,
             resolvingFetcher,
-            sendInternalMutation,
+            resolvingMutationSender,
         )(approveDevice);
 
         expect(batchItemFailures).toEqual([]);
@@ -173,7 +161,7 @@ describe('points handler tests', () => {
         const { batchItemFailures } = await buildSQSConsumer(
             deviceEventProcessor,
             resolvingFetcher,
-            sendInternalMutation,
+            resolvingMutationSender,
         )(deleteDevice);
 
         expect(batchItemFailures).toEqual([]);
@@ -191,7 +179,7 @@ describe('points handler tests', () => {
         const { batchItemFailures } = await buildSQSConsumer(
             deviceEventProcessor,
             resolvingFetcher,
-            sendInternalMutation,
+            resolvingMutationSender,
         )(createDevice);
 
         expect(batchItemFailures).toEqual([]);
