@@ -1,4 +1,4 @@
-import { buildSQSConsumer } from '../../points/points-handler';
+import { buildSQSConsumer } from '../build-sqs-consumer';
 
 const mockProcessor = jest.fn(() => Promise.resolve());
 const mockMutationSender = jest.fn();

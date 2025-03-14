@@ -1,5 +1,4 @@
-import { SQSBatchResponse, SQSEvent, SQSRecord } from 'aws-lambda';
-import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
+import { SQSRecord } from 'aws-lambda';
 import { DynamoDB } from 'aws-sdk';
 import { HttpRequest } from '@smithy/protocol-http';
 import {
@@ -10,29 +9,9 @@ import {
 } from '@mancho-school-t22/graphql-types';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { DeviceEvent } from '../clients/device-event';
+import { MutationSender, buildSQSConsumer } from '../common/build-sqs-consumer';
 
 export const handler = chainHandlers(defaultHandler, buildSQSConsumer(deviceEventProcessor, sendInternalMutation));
-
-type SQSConsumer = (event: SQSEvent) => Promise<SQSBatchResponse>;
-
-export type MutationSender = <TInput>(query: string, input: TInput) => Promise<void>;
-
-type RecordProcessor = (record: SQSRecord, sendInternalMutation: MutationSender) => Promise<void>;
-
-export function buildSQSConsumer(recordProcessor: RecordProcessor, mutationSender: MutationSender): SQSConsumer {
-    return async function (event: SQSEvent) {
-        const batchItemFailures: SQSBatchItemFailure[] = [];
-
-        const recordProcessingResults = event.Records.map((record) =>
-            recordProcessor(record, mutationSender).catch(() =>
-                batchItemFailures.push({ itemIdentifier: record.messageId }),
-            ),
-        );
-        await Promise.allSettled(recordProcessingResults);
-
-        return { batchItemFailures };
-    };
-}
 
 export async function deviceEventProcessor(record: SQSRecord, mutationSender: MutationSender) {
     const message = JSON.parse(record.body);
