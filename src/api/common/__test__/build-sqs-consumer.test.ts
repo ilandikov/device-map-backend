@@ -46,5 +46,15 @@ describe('build sqs consumer tests', () => {
         expect(mockProcessor).toHaveBeenNthCalledWith(3, 'three', [], mockMutationSender);
     });
 
-    // TODO there should be a test of returning the batch item failures, but the duty to fill it is on the processor, which is incorrect and has to be fixed
+    it.failing('should handle a rejected event', async () => {
+        const { batchItemFailures } = await buildSQSConsumer(
+            () => Promise.reject(),
+            mockMutationSender,
+        )({
+            // @ts-expect-error
+            Records: [{ messageId: 'i should be rejected' }],
+        });
+
+        expect(batchItemFailures).toEqual([{ itemIdentifier: 'i should be rejected' }]);
+    });
 });
