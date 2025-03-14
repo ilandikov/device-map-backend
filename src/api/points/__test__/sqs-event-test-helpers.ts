@@ -184,29 +184,28 @@ export const createDevice: SQSEvent = {
     ],
 };
 
+export const recordWithoutDetails: SQSRecord = {
+    messageId: 'record-with-body-without-detail',
+    receiptHandle: 'xyz-789',
+    body: JSON.stringify({
+        version: '0',
+        id: '47ea6075-b891-a377-391d-4a1c6a79d091',
+        'detail-type': 'Event from aws:dynamodb',
+        source: 'Pipe betaT22FinikMapsDev-7X5tfVLacrrX',
+        account: '996818757183',
+        time: '2025-01-29T14:56:35Z',
+        region: 'us-west-2',
+        resources: [],
+        // This is the important part
+        detail: {},
+    } as any),
+    attributes: {} as any,
+    messageAttributes: {},
+    md5OfBody: '',
+    eventSource: 'aws:sqs',
+    eventSourceARN: 'arn:aws:sqs:us-west-2:123456789012:queue',
+    awsRegion: 'us-west-2',
+};
 export const noDetails: SQSEvent = {
-    Records: [
-        {
-            messageId: 'record-with-body-without-detail',
-            receiptHandle: 'xyz-789',
-            body: JSON.stringify({
-                version: '0',
-                id: '47ea6075-b891-a377-391d-4a1c6a79d091',
-                'detail-type': 'Event from aws:dynamodb',
-                source: 'Pipe betaT22FinikMapsDev-7X5tfVLacrrX',
-                account: '996818757183',
-                time: '2025-01-29T14:56:35Z',
-                region: 'us-west-2',
-                resources: [],
-                // This is the important part
-                detail: {},
-            } as any),
-            attributes: {} as any,
-            messageAttributes: {},
-            md5OfBody: '',
-            eventSource: 'aws:sqs',
-            eventSourceARN: 'arn:aws:sqs:us-west-2:123456789012:queue',
-            awsRegion: 'us-west-2',
-        },
-    ],
+    Records: [recordWithoutDetails],
 };
