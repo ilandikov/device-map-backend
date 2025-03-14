@@ -38,7 +38,7 @@ export function buildPointsHandler(dataFetcher: DataFetcher): SQSHandler {
 
 async function processRecordWithDeviceEvent(
     record: SQSRecord,
-    dataFetcher: (endpoint: string, httpRequest: HttpRequest) => Promise<void>,
+    dataFetcher: DataFetcher,
     batchItemFailures: SQSBatchItemFailure[],
 ) {
     try {
