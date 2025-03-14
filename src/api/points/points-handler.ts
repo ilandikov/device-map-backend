@@ -81,9 +81,8 @@ export function buildPointsHandler(dataFetcher: DataFetcher): SQSHandler {
             }
         }
 
-        for (const record of event.Records) {
-            await processRecord(record);
-        }
+        const promises = event.Records.map(async (record) => await processRecord(record));
+        await Promise.allSettled(promises);
 
         return { batchItemFailures };
     };
