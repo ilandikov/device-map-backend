@@ -1,7 +1,7 @@
 import { T22GetUserResponse } from '@mancho-school-t22/graphql-types';
 import { getUser } from '../get-user';
 import { rejectingUsersClient, resolvingUsersClient } from '../../clients/__mocks__/users-client';
-import { testIdentity } from '../../devices/__test__/testHelpers';
+import { testIdentity } from '../../common/__test__/testHelpers';
 
 describe('getUser tests', () => {
     it('should return something', async () => {
