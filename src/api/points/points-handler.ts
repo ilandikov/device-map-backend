@@ -11,12 +11,12 @@ import {
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { DeviceEvent } from '../clients/device-event';
 
+export const handler = chainHandlers(defaultHandler, buildSQSConsumer(deviceEventProcessor, dataFetcherWithFetch));
+
 async function dataFetcherWithFetch(endpoint: string, httpRequest: HttpRequest) {
     const response = await fetch(endpoint, httpRequest);
     return await response.json();
 }
-
-export const handler = chainHandlers(defaultHandler, buildSQSConsumer(deviceEventProcessor, dataFetcherWithFetch));
 
 type SQSConsumer = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
