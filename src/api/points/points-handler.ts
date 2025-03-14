@@ -13,11 +13,6 @@ import { DeviceEvent } from '../clients/device-event';
 
 export const handler = chainHandlers(defaultHandler, buildSQSConsumer(deviceEventProcessor, sendInternalMutation));
 
-export async function dataFetcherWithFetch(endpoint: string, httpRequest: HttpRequest) {
-    const response = await fetch(endpoint, httpRequest);
-    return await response.json();
-}
-
 type SQSConsumer = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type MutationSender = <TInput>(query: string, input: TInput) => Promise<void>;
@@ -104,7 +99,8 @@ export async function sendInternalMutation<TInput>(query: string, input: TInput)
 
     try {
         console.log('Sending device created mutation:');
-        const data = await dataFetcherWithFetch(appSyncEndpoint, httpRequest);
+        const response = await fetch(appSyncEndpoint, httpRequest);
+        const data = await response.json();
         console.log('Device created mutation was executed successfully:');
         console.log(JSON.stringify(data));
     } catch (error) {
