@@ -90,18 +90,17 @@ function buildSQSRecord(
     };
 }
 
+export const approveDeviceRecord = buildSQSRecord(
+    {
+        messageId: 'record-with-approve-device-event',
+        deviceID: 'device-id-from-approve-device-event',
+        userID: 'APPROVE#user-id-from-approve-device-event',
+        date: '2025-01-29T13:43:24.556',
+    },
+    'APPROVE',
+);
 export const approveDevice: SQSEvent = {
-    Records: [
-        buildSQSRecord(
-            {
-                messageId: 'record-with-approve-device-event',
-                deviceID: 'device-id-from-approve-device-event',
-                userID: 'APPROVE#user-id-from-approve-device-event',
-                date: '2025-01-29T13:43:24.556',
-            },
-            'APPROVE',
-        ),
-    ],
+    Records: [approveDeviceRecord],
 };
 
 export const twoApproveDevices: SQSEvent = {
