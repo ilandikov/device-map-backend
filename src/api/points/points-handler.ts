@@ -11,25 +11,29 @@ import {
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { DeviceEvent } from '../clients/device-event';
 
-export const handler = chainHandlers(
-    defaultHandler,
-    buildPointsHandler(async (endpoint: string, httpRequest: HttpRequest) => {
-        const response = await fetch(endpoint, httpRequest);
-        return await response.json();
-    }),
-);
+export const handler = chainHandlers(defaultHandler, buildSQSConsumer(deviceEventProcessor, dataFetcherWithFetch));
 
-type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
+async function dataFetcherWithFetch(endpoint: string, httpRequest: HttpRequest) {
+    const response = await fetch(endpoint, httpRequest);
+    return await response.json();
+}
+
+type SQSConsumer = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
 
-// TODO there is room for improvement here - this is a generic SQS record handler, need to extract something from here that is easily testable
-export function buildPointsHandler(dataFetcher: DataFetcher): SQSHandler {
+type RecordProcessor = (
+    record: SQSRecord,
+    batchItemFailures: SQSBatchItemFailure[],
+    dataFetcher: DataFetcher,
+) => Promise<void>;
+
+export function buildSQSConsumer(recordProcessor: RecordProcessor, dataFetcher: DataFetcher): SQSConsumer {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
 
         const recordProcessingResults = event.Records.map(
-            async (record) => await processRecordWithDeviceEvent(record, dataFetcher, batchItemFailures),
+            async (record) => await recordProcessor(record, batchItemFailures, dataFetcher),
         );
         await Promise.allSettled(recordProcessingResults);
 
@@ -37,10 +41,10 @@ export function buildPointsHandler(dataFetcher: DataFetcher): SQSHandler {
     };
 }
 
-async function processRecordWithDeviceEvent(
+export async function deviceEventProcessor(
     record: SQSRecord,
-    dataFetcher: DataFetcher,
     batchItemFailures: SQSBatchItemFailure[],
+    dataFetcher: DataFetcher,
 ) {
     try {
         const message = JSON.parse(record.body);
