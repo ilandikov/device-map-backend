@@ -28,7 +28,7 @@ export type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promis
 // TODO there is room for improvement here - this is a generic SQS record handler, need to extract something from here that is easily testable
 export function buildSQSConsumer(
     dataFetcher: DataFetcher,
-    berrySauce: (
+    recordProcessor: (
         record: SQSRecord,
         batchItemFailures: SQSBatchItemFailure[],
         dataFetcher: DataFetcher,
@@ -38,7 +38,7 @@ export function buildSQSConsumer(
         const batchItemFailures: SQSBatchItemFailure[] = [];
 
         const recordProcessingResults = event.Records.map(
-            async (record) => await berrySauce(record, batchItemFailures, dataFetcher),
+            async (record) => await recordProcessor(record, batchItemFailures, dataFetcher),
         );
         await Promise.allSettled(recordProcessingResults);
 
