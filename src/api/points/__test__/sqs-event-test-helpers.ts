@@ -118,18 +118,18 @@ export const twoApproveDevices: SQSEvent = {
     ],
 };
 
+export const deleteDeviceRecord = buildSQSRecord(
+    {
+        messageId: 'record-with-from-delete-device-event',
+        deviceID: 'device-id-from-delete-device-event',
+        userID: 'DELETE#user-id-from-delete-device-event',
+        date: '2025-01-29T14:44:25.556',
+    },
+    'DELETE',
+);
+
 export const deleteDevice: SQSEvent = {
-    Records: [
-        buildSQSRecord(
-            {
-                messageId: 'record-with-from-delete-device-event',
-                deviceID: 'device-id-from-delete-device-event',
-                userID: 'DELETE#user-id-from-delete-device-event',
-                date: '2025-01-29T14:44:25.556',
-            },
-            'DELETE',
-        ),
-    ],
+    Records: [deleteDeviceRecord],
 };
 
 export const createDevice: SQSEvent = {
