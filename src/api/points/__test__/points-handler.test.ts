@@ -28,6 +28,43 @@ function testSentMutations(scenarios: { query: string; input: any }[]) {
     });
 }
 
+const createDeviceMutation = `
+mutation T22CreateDevice($input: T22CreateDeviceInput!) {
+    T22CreateDevice(input: $input) {        
+        id
+        location {
+            lat
+            lon
+        }
+        createdDate
+        creatorID
+        approvals
+        lastUpdate
+    }
+}`;
+
+const approveDeviceMutation = `
+mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
+    T22ApproveDevice(input: $input) {        
+        id
+    }
+}`;
+
+const deleteDeviceMutation = `
+mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
+    T22DeleteDevice(input: $input) {        
+        id
+    }
+}`;
+
+const awardPointsMutation = `
+mutation T22AwardPoints($input: T22AwardPointsInput!) {
+    T22AwardPoints(input: $input) {        
+        id
+        points
+    }
+}`;
+
 describe('points handler tests', () => {
     beforeEach(() => {
         jest.clearAllMocks();
@@ -62,49 +99,27 @@ describe('points handler tests', () => {
 
         testSentMutations([
             {
-                query: `
-mutation T22AwardPoints($input: T22AwardPointsInput!) {
-    T22AwardPoints(input: $input) {        
-        id
-        points
-    }
-}`,
+                query: awardPointsMutation,
                 input: {
                     id: 'user-id-from-approve-device-event',
                     award: 10,
                 },
             },
             {
-                query: `
-mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
-    T22ApproveDevice(input: $input) {        
-        id
-    }
-}`,
+                query: approveDeviceMutation,
                 input: {
                     id: 'device-id-from-approve-device-event',
                 },
             },
             {
-                query: `
-mutation T22AwardPoints($input: T22AwardPointsInput!) {
-    T22AwardPoints(input: $input) {        
-        id
-        points
-    }
-}`,
+                query: awardPointsMutation,
                 input: {
                     id: 'user-id-from-second-approve-device-event',
                     award: 10,
                 },
             },
             {
-                query: `
-mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
-    T22ApproveDevice(input: $input) {        
-        id
-    }
-}`,
+                query: approveDeviceMutation,
                 input: {
                     id: 'device-id-from-second-approve-device-event',
                 },
@@ -119,25 +134,14 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
 
         testSentMutations([
             {
-                query: `
-mutation T22AwardPoints($input: T22AwardPointsInput!) {
-    T22AwardPoints(input: $input) {        
-        id
-        points
-    }
-}`,
+                query: awardPointsMutation,
                 input: {
                     id: 'user-id-from-approve-device-event',
                     award: 10,
                 },
             },
             {
-                query: `
-mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
-    T22ApproveDevice(input: $input) {        
-        id
-    }
-}`,
+                query: approveDeviceMutation,
                 input: {
                     id: 'device-id-from-approve-device-event',
                 },
@@ -149,15 +153,9 @@ mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
         const { batchItemFailures } = await buildPointsHandler(resolvingFetcher)(deleteDevice);
 
         expect(batchItemFailures).toEqual([]);
-
         testSentMutations([
             {
-                query: `
-mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
-    T22DeleteDevice(input: $input) {        
-        id
-    }
-}`,
+                query: deleteDeviceMutation,
                 input: {
                     id: 'device-id-from-delete-device-event',
                 },
@@ -172,20 +170,7 @@ mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
 
         testSentMutations([
             {
-                query: `
-mutation T22CreateDevice($input: T22CreateDeviceInput!) {
-    T22CreateDevice(input: $input) {        
-        id
-        location {
-            lat
-            lon
-        }
-        createdDate
-        creatorID
-        approvals
-        lastUpdate
-    }
-}`,
+                query: createDeviceMutation,
                 input: {
                     id: 'device-id-from-create-device-event',
                     creatorID: 'user-id-from-create-device-event',
