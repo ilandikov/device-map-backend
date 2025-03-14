@@ -1,6 +1,6 @@
 import { AppSyncEvent } from '../appsync-event-types';
 import { Resolver, ResolverMap, buildHandler } from '../build-handler';
-import { testIdentity } from './testHelpers';
+import { testIdentity } from '../__mocks__/app-sync-identity-test-data';
 
 describe('devices handler tests', () => {
     interface MockResolvers extends ResolverMap {

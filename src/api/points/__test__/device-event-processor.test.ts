@@ -1,7 +1,7 @@
 import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { deviceEventProcessor } from '../points-handler';
 import { resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
-import { approveDeviceRecord, createDeviceRecord, deleteDeviceRecord } from './sqs-event-test-helpers';
+import { approveDeviceRecord, createDeviceRecord, deleteDeviceRecord } from '../__mocks__/device-event-test-data';
 
 function testSentMutations(mutations: { query: string; input: any }[]) {
     expect(resolvingMutationSender).toHaveBeenCalledTimes(mutations.length);
