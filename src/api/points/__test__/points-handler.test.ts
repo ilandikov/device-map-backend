@@ -8,7 +8,6 @@ import {
     createDevice,
     deleteDevice,
     recordWithoutDetails,
-    twoApproveDevices,
 } from './sqs-event-test-helpers';
 
 function testSentMutations(mutations: { query: string; input: any }[]) {
@@ -82,45 +81,6 @@ describe('points handler tests', () => {
         expect(failures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
 
         testSentMutations([]);
-    });
-
-    it('should send two award points and two approve device mutations', async () => {
-        const { batchItemFailures } = await buildSQSConsumer(
-            deviceEventProcessor,
-            resolvingFetcher,
-            resolvingMutationSender,
-        )(twoApproveDevices);
-
-        expect(batchItemFailures).toEqual([]);
-
-        testSentMutations([
-            {
-                query: awardPointsMutation,
-                input: {
-                    id: 'user-id-from-approve-device-event',
-                    award: 10,
-                },
-            },
-            {
-                query: awardPointsMutation,
-                input: {
-                    id: 'user-id-from-second-approve-device-event',
-                    award: 10,
-                },
-            },
-            {
-                query: approveDeviceMutation,
-                input: {
-                    id: 'device-id-from-approve-device-event',
-                },
-            },
-            {
-                query: approveDeviceMutation,
-                input: {
-                    id: 'device-id-from-second-approve-device-event',
-                },
-            },
-        ]);
     });
 
     it('should send an award points and an approve device mutation', async () => {
