@@ -9,9 +9,9 @@ import {
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { Resolver, ResolverMap, buildHandler } from '../common/build-handler';
 import { eventsClient } from '../clients/events-client';
-import { createDeviceRequest } from '../devices/create-device-request';
-import { approveDeviceRequest } from '../devices/approve-device-request';
-import { deleteDeviceRequest } from '../devices/delete-device-request';
+import { createDeviceRequest } from './create-device-request';
+import { approveDeviceRequest } from './approve-device-request';
+import { deleteDeviceRequest } from './delete-device-request';
 
 interface EventResolvers extends ResolverMap {
     T22CreateDeviceRequest: Resolver<T22CreateDeviceRequestInput, T22CreateDeviceRequestResponse>;

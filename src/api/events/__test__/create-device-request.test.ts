@@ -1,7 +1,7 @@
 import { T22CreateDeviceRequestResponse } from '@mancho-school-t22/graphql-types';
 import { createDeviceRequest } from '../create-device-request';
 import { rejectingEventsClient, resolvingEventsClient } from '../../clients/__mocks__/events-client';
-import { testIdentity } from './testHelpers';
+import { testIdentity } from '../../devices/__test__/testHelpers';
 
 jest.mock('uuid', () => ({
     v4: () => 'mocked id from uuid.v4()',
