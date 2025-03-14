@@ -57,15 +57,18 @@ mutation T22AwardPoints($input: T22AwardPointsInput!) {
     }
 }`;
 
+const mockDependency = jest.fn();
+
 describe('build sqs consumer tests', () => {
-    it('should handle event without records', async () => {
+    it('should handle event without records and not call dependencies', async () => {
         const { batchItemFailures } = await buildSQSConsumer(
-            deviceEventProcessor,
-            resolvingFetcher,
-            sendInternalMutation,
+            mockDependency,
+            mockDependency,
+            mockDependency,
         )({ Records: [] });
 
         expect(batchItemFailures).toEqual([]);
+        expect(mockDependency).toHaveBeenCalledTimes(0);
     });
 });
 
