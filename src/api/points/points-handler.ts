@@ -1,4 +1,4 @@
-import { SQSBatchResponse, SQSEvent } from 'aws-lambda';
+import { SQSBatchResponse, SQSEvent, SQSRecord } from 'aws-lambda';
 import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { DynamoDB } from 'aws-sdk';
 import { HttpRequest } from '@smithy/protocol-http';
@@ -26,7 +26,8 @@ export type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promis
 export function buildPointsHandler(dataFetcher: DataFetcher): SQSHandler {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
-        for (const record of event.Records) {
+
+        async function processRecord(record: SQSRecord) {
             try {
                 const message = JSON.parse(record.body);
                 const newImage = message.detail.dynamodb.NewImage;
@@ -78,6 +79,10 @@ export function buildPointsHandler(dataFetcher: DataFetcher): SQSHandler {
             } catch (error) {
                 batchItemFailures.push({ itemIdentifier: record.messageId });
             }
+        }
+
+        for (const record of event.Records) {
+            await processRecord(record);
         }
 
         return { batchItemFailures };
