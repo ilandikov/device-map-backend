@@ -25,7 +25,7 @@ type SQSConsumer = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
 
-type MutationSender = <TInput>(query: string, input: TInput, dataFetcher: DataFetcher) => Promise<void>;
+export type MutationSender = <TInput>(query: string, input: TInput, dataFetcher: DataFetcher) => Promise<void>;
 
 type RecordProcessor = (
     record: SQSRecord,
