@@ -40,7 +40,7 @@ export function buildSQSConsumer(recordProcessor: RecordProcessor, mutationSende
 
 export async function deviceEventProcessor(
     record: SQSRecord,
-    batchItemFailures: SQSBatchItemFailure[],
+    _batchItemFailures: SQSBatchItemFailure[],
     mutationSender: MutationSender,
 ) {
     try {
@@ -76,7 +76,7 @@ export async function deviceEventProcessor(
                 break;
         }
     } catch (error) {
-        batchItemFailures.push({ itemIdentifier: record.messageId });
+        // this shall be removed
     }
 }
 

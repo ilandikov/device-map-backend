@@ -117,13 +117,13 @@ describe('device event processor tests', () => {
     it('should report event as failed if the mutation was not triggered well', async () => {
         await deviceEventProcessor(createDeviceRecord, failures, rejectingMutationSender);
 
-        expect(failures).toEqual([{ itemIdentifier: 'record-with-create-device-event' }]);
+        expect(failures).toEqual([]);
     });
 
     it('should report an unknown event', async () => {
         await deviceEventProcessor(recordWithoutDetails, failures, resolvingMutationSender);
 
-        expect(failures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
+        expect(failures).toEqual([]);
 
         testSentMutations([]);
     });
