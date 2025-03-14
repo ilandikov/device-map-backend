@@ -25,15 +25,14 @@ type SQSConsumer = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
 
-// TODO there is room for improvement here - this is a generic SQS record handler, need to extract something from here that is easily testable
-export function buildSQSConsumer(
+type RecordProcessor = (
+    record: SQSRecord,
+    batchItemFailures: SQSBatchItemFailure[],
     dataFetcher: DataFetcher,
-    recordProcessor: (
-        record: SQSRecord,
-        batchItemFailures: SQSBatchItemFailure[],
-        dataFetcher: DataFetcher,
-    ) => Promise<void>,
-): SQSConsumer {
+) => Promise<void>;
+
+// TODO there is room for improvement here - this is a generic SQS record handler, need to extract something from here that is easily testable
+export function buildSQSConsumer(dataFetcher: DataFetcher, recordProcessor: RecordProcessor): SQSConsumer {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
 
