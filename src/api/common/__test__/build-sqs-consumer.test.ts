@@ -42,4 +42,21 @@ describe('build sqs consumer tests', () => {
             mockMutationSender,
         );
     });
+
+    it('should handle three events in order', async () => {
+        const { batchItemFailures } = await buildSQSConsumer(
+            mockProcessor,
+            mockDataFetcher,
+            mockMutationSender,
+        )({
+            // @ts-expect-error
+            Records: ['one', 'two', 'three'],
+        });
+
+        expect(batchItemFailures).toEqual([]);
+        expect(mockProcessor).toHaveBeenCalledTimes(3);
+        expect(mockProcessor).toHaveBeenNthCalledWith(1, 'one', [], mockDataFetcher, mockMutationSender);
+        expect(mockProcessor).toHaveBeenNthCalledWith(2, 'two', [], mockDataFetcher, mockMutationSender);
+        expect(mockProcessor).toHaveBeenNthCalledWith(3, 'three', [], mockDataFetcher, mockMutationSender);
+    });
 });
