@@ -1,12 +1,7 @@
-import { MutationSender, buildSQSConsumer, deviceEventProcessor, sendInternalMutation } from '../points-handler';
+import { buildSQSConsumer, deviceEventProcessor, sendInternalMutation } from '../points-handler';
 import { rejectingFetcher, resolvingFetcher } from '../../clients/__mocks__/fetcher';
+import { rejectingMutationSender, resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
 import { approveDevice, createDevice, deleteDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
-
-const resolvingMutationSender: jest.Mocked<MutationSender> = jest.fn(() => Promise.resolve());
-
-const rejectingMutationSender: jest.Mocked<MutationSender> = jest.fn(() =>
-    Promise.reject(new Error('Could not send mutation')),
-);
 
 function testSentMutations(mutations: { query: string; input: any }[]) {
     expect(resolvingMutationSender).toHaveBeenCalledTimes(mutations.length);
