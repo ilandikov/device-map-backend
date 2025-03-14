@@ -1,5 +1,5 @@
 // The real events the queue contain the eventSourceARN since it is configured in the infrastructure
-import { SQSEvent, SQSRecord } from 'aws-lambda';
+import { SQSRecord } from 'aws-lambda';
 import { EventBridgeEvent } from 'aws-lambda/trigger/eventbridge';
 import { DynamoDBStreams } from 'aws-sdk';
 
@@ -99,24 +99,6 @@ export const approveDeviceRecord = buildSQSRecord(
     },
     'APPROVE',
 );
-export const approveDevice: SQSEvent = {
-    Records: [approveDeviceRecord],
-};
-
-export const twoApproveDevices: SQSEvent = {
-    Records: [
-        ...approveDevice.Records,
-        buildSQSRecord(
-            {
-                messageId: 'record-with-second-approve-device-event',
-                deviceID: 'device-id-from-second-approve-device-event',
-                userID: 'APPROVE#user-id-from-second-approve-device-event',
-                date: '2025-01-29T14:44:25.556',
-            },
-            'APPROVE',
-        ),
-    ],
-};
 
 export const deleteDeviceRecord = buildSQSRecord(
     {
@@ -127,10 +109,6 @@ export const deleteDeviceRecord = buildSQSRecord(
     },
     'DELETE',
 );
-
-export const deleteDevice: SQSEvent = {
-    Records: [deleteDeviceRecord],
-};
 
 export const createDeviceRecord = {
     messageId: 'record-with-create-device-event',
@@ -179,9 +157,6 @@ export const createDeviceRecord = {
     eventSourceARN: 'arn:aws:sqs:us-west-2:996818757183:betaT22DeviceEventsQueue',
     awsRegion: 'us-west-2',
 };
-export const createDevice: SQSEvent = {
-    Records: [createDeviceRecord],
-};
 
 export const recordWithoutDetails: SQSRecord = {
     messageId: 'record-with-body-without-detail',
@@ -204,7 +179,4 @@ export const recordWithoutDetails: SQSRecord = {
     eventSource: 'aws:sqs',
     eventSourceARN: 'arn:aws:sqs:us-west-2:123456789012:queue',
     awsRegion: 'us-west-2',
-};
-export const noDetails: SQSEvent = {
-    Records: [recordWithoutDetails],
 };
