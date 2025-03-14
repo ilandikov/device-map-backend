@@ -55,7 +55,7 @@ export async function deviceEventProcessor(
     record: SQSRecord,
     batchItemFailures: SQSBatchItemFailure[],
     dataFetcher: DataFetcher,
-    mutationSender: <TInput>(query: string, input: TInput, dataFetcher: DataFetcher) => Promise<void>,
+    mutationSender: MutationSender,
 ) {
     try {
         const message = JSON.parse(record.body);
