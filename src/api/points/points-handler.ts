@@ -22,11 +22,13 @@ type SQSConsumer = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
 
+type MutationSender = <TInput>(query: string, input: TInput, dataFetcher: DataFetcher) => Promise<void>;
+
 type RecordProcessor = (
     record: SQSRecord,
     batchItemFailures: SQSBatchItemFailure[],
     dataFetcher: DataFetcher,
-    sendInternalMutation: <TInput>(query: string, input: TInput, dataFetcher: DataFetcher) => Promise<void>,
+    sendInternalMutation: MutationSender,
 ) => Promise<void>;
 
 export function buildSQSConsumer(recordProcessor: RecordProcessor, dataFetcher: DataFetcher): SQSConsumer {
