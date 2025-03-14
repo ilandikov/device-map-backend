@@ -23,65 +23,71 @@ type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
 
+async function processRecordWithDeviceEvent(
+    record: SQSRecord,
+    dataFetcher: (endpoint: string, httpRequest: HttpRequest) => Promise<void>,
+    batchItemFailures: SQSBatchItemFailure[],
+) {
+    try {
+        const message = JSON.parse(record.body);
+        const newImage = message.detail.dynamodb.NewImage;
+        const deviceEvent = DynamoDB.Converter.unmarshall(newImage);
+
+        const deviceID = deviceEvent.deviceID;
+        const userID = deviceEvent.userID.split('#')[1];
+
+        switch (deviceEvent.event) {
+            case DeviceEvent.APPROVE:
+                await sendInternalMutation<T22AwardPointsInput>(
+                    awardPointsMutation,
+                    {
+                        id: userID,
+                        award: 10,
+                    },
+                    dataFetcher,
+                );
+                await sendInternalMutation<T22ApproveDeviceInput>(
+                    approveDeviceMutation,
+                    {
+                        id: deviceID,
+                    },
+                    dataFetcher,
+                );
+                break;
+            case DeviceEvent.CREATE: {
+                await sendInternalMutation<T22CreateDeviceInput>(
+                    createDeviceMutation,
+                    {
+                        id: deviceID,
+                        creatorID: userID,
+                        location: deviceEvent.location,
+                    },
+                    dataFetcher,
+                );
+                break;
+            }
+            case DeviceEvent.DELETE:
+                await sendInternalMutation<T22DeleteDeviceInput>(
+                    deleteDeviceMutation,
+                    {
+                        id: deviceID,
+                    },
+                    dataFetcher,
+                );
+                break;
+        }
+    } catch (error) {
+        batchItemFailures.push({ itemIdentifier: record.messageId });
+    }
+}
+
 export function buildPointsHandler(dataFetcher: DataFetcher): SQSHandler {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
 
-        async function processRecord(record: SQSRecord) {
-            try {
-                const message = JSON.parse(record.body);
-                const newImage = message.detail.dynamodb.NewImage;
-                const deviceEvent = DynamoDB.Converter.unmarshall(newImage);
-
-                const deviceID = deviceEvent.deviceID;
-                const userID = deviceEvent.userID.split('#')[1];
-
-                switch (deviceEvent.event) {
-                    case DeviceEvent.APPROVE:
-                        await sendInternalMutation<T22AwardPointsInput>(
-                            awardPointsMutation,
-                            {
-                                id: userID,
-                                award: 10,
-                            },
-                            dataFetcher,
-                        );
-                        await sendInternalMutation<T22ApproveDeviceInput>(
-                            approveDeviceMutation,
-                            {
-                                id: deviceID,
-                            },
-                            dataFetcher,
-                        );
-                        break;
-                    case DeviceEvent.CREATE: {
-                        await sendInternalMutation<T22CreateDeviceInput>(
-                            createDeviceMutation,
-                            {
-                                id: deviceID,
-                                creatorID: userID,
-                                location: deviceEvent.location,
-                            },
-                            dataFetcher,
-                        );
-                        break;
-                    }
-                    case DeviceEvent.DELETE:
-                        await sendInternalMutation<T22DeleteDeviceInput>(
-                            deleteDeviceMutation,
-                            {
-                                id: deviceID,
-                            },
-                            dataFetcher,
-                        );
-                        break;
-                }
-            } catch (error) {
-                batchItemFailures.push({ itemIdentifier: record.messageId });
-            }
-        }
-
-        const promises = event.Records.map(async (record) => await processRecord(record));
+        const promises = event.Records.map(
+            async (record) => await processRecordWithDeviceEvent(record, dataFetcher, batchItemFailures),
+        );
         await Promise.allSettled(promises);
 
         return { batchItemFailures };
