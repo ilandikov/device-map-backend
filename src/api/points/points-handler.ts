@@ -27,7 +27,6 @@ export type MutationSender = <TInput>(query: string, input: TInput, dataFetcher:
 type RecordProcessor = (
     record: SQSRecord,
     batchItemFailures: SQSBatchItemFailure[],
-    dataFetcher: DataFetcher,
     sendInternalMutation: MutationSender,
 ) => Promise<void>;
 
@@ -36,7 +35,7 @@ export function buildSQSConsumer(recordProcessor: RecordProcessor, mutationSende
         const batchItemFailures: SQSBatchItemFailure[] = [];
 
         const recordProcessingResults = event.Records.map(
-            async (record) => await recordProcessor(record, batchItemFailures, dataFetcherWithFetch, mutationSender),
+            async (record) => await recordProcessor(record, batchItemFailures, mutationSender),
         );
         await Promise.allSettled(recordProcessingResults);
 
@@ -47,7 +46,6 @@ export function buildSQSConsumer(recordProcessor: RecordProcessor, mutationSende
 export async function deviceEventProcessor(
     record: SQSRecord,
     batchItemFailures: SQSBatchItemFailure[],
-    dataFetcher: DataFetcher,
     mutationSender: MutationSender,
 ) {
     try {
@@ -66,14 +64,14 @@ export async function deviceEventProcessor(
                         id: userID,
                         award: 10,
                     },
-                    dataFetcher,
+                    dataFetcherWithFetch,
                 );
                 await mutationSender<T22ApproveDeviceInput>(
                     approveDeviceMutation,
                     {
                         id: deviceID,
                     },
-                    dataFetcher,
+                    dataFetcherWithFetch,
                 );
                 break;
             case DeviceEvent.CREATE: {
@@ -84,7 +82,7 @@ export async function deviceEventProcessor(
                         creatorID: userID,
                         location: deviceEvent.location,
                     },
-                    dataFetcher,
+                    dataFetcherWithFetch,
                 );
                 break;
             }
@@ -94,7 +92,7 @@ export async function deviceEventProcessor(
                     {
                         id: deviceID,
                     },
-                    dataFetcher,
+                    dataFetcherWithFetch,
                 );
                 break;
         }
