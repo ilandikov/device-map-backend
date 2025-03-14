@@ -1,0 +1,136 @@
+import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
+import { deviceEventProcessor } from '../points-handler';
+import { rejectingFetcher, resolvingFetcher } from '../../clients/__mocks__/fetcher';
+import { rejectingMutationSender, resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
+import {
+    approveDeviceRecord,
+    createDeviceRecord,
+    deleteDeviceRecord,
+    recordWithoutDetails,
+} from './sqs-event-test-helpers';
+
+function testSentMutations(mutations: { query: string; input: any }[]) {
+    expect(resolvingMutationSender).toHaveBeenCalledTimes(mutations.length);
+    mutations.forEach((mutation, index) => {
+        expect(resolvingMutationSender).toHaveBeenNthCalledWith(
+            index + 1,
+            mutation.query,
+            mutation.input,
+            resolvingFetcher,
+        );
+    });
+}
+
+const createDeviceMutation = `
+mutation T22CreateDevice($input: T22CreateDeviceInput!) {
+    T22CreateDevice(input: $input) {        
+        id
+        location {
+            lat
+            lon
+        }
+        createdDate
+        creatorID
+        approvals
+        lastUpdate
+    }
+}`;
+
+const approveDeviceMutation = `
+mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
+    T22ApproveDevice(input: $input) {        
+        id
+    }
+}`;
+
+const deleteDeviceMutation = `
+mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
+    T22DeleteDevice(input: $input) {        
+        id
+    }
+}`;
+
+const awardPointsMutation = `
+mutation T22AwardPoints($input: T22AwardPointsInput!) {
+    T22AwardPoints(input: $input) {        
+        id
+        points
+    }
+}`;
+
+describe('device event processor tests', () => {
+    const failures: SQSBatchItemFailure[] = [];
+
+    beforeEach(() => {
+        jest.clearAllMocks();
+        failures.length = 0;
+    });
+
+    it('should send an award points and an approve device mutation', async () => {
+        await deviceEventProcessor(approveDeviceRecord, failures, resolvingFetcher, resolvingMutationSender);
+
+        expect(failures).toEqual([]);
+
+        testSentMutations([
+            {
+                query: awardPointsMutation,
+                input: {
+                    id: 'user-id-from-approve-device-event',
+                    award: 10,
+                },
+            },
+            {
+                query: approveDeviceMutation,
+                input: {
+                    id: 'device-id-from-approve-device-event',
+                },
+            },
+        ]);
+    });
+
+    it('should send delete device mutation', async () => {
+        await deviceEventProcessor(deleteDeviceRecord, failures, resolvingFetcher, resolvingMutationSender);
+
+        expect(failures).toEqual([]);
+
+        testSentMutations([
+            {
+                query: deleteDeviceMutation,
+                input: {
+                    id: 'device-id-from-delete-device-event',
+                },
+            },
+        ]);
+    });
+
+    it('should send create device mutation', async () => {
+        await deviceEventProcessor(createDeviceRecord, failures, resolvingFetcher, resolvingMutationSender);
+
+        expect(failures).toEqual([]);
+
+        testSentMutations([
+            {
+                query: createDeviceMutation,
+                input: {
+                    id: 'device-id-from-create-device-event',
+                    creatorID: 'user-id-from-create-device-event',
+                    location: { lon: 8.860304, lat: 12.65432 },
+                },
+            },
+        ]);
+    });
+
+    it('should report event as failed if the mutation was not triggered well', async () => {
+        await deviceEventProcessor(createDeviceRecord, failures, rejectingFetcher, rejectingMutationSender);
+
+        expect(failures).toEqual([{ itemIdentifier: 'record-with-create-device-event' }]);
+    });
+
+    it('should report an unknown event', async () => {
+        await deviceEventProcessor(recordWithoutDetails, failures, resolvingFetcher, resolvingMutationSender);
+
+        expect(failures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
+
+        testSentMutations([]);
+    });
+});
