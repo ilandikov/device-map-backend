@@ -61,13 +61,14 @@ mutation T22AwardPoints($input: T22AwardPointsInput!) {
 }`;
 
 describe('points handler tests', () => {
+    const failures: SQSBatchItemFailure[] = [];
+
     beforeEach(() => {
         jest.clearAllMocks();
+        failures.length = 0;
     });
 
     it('should report failed approve device event when fetcher is not available', async () => {
-        const failures: SQSBatchItemFailure[] = [];
-
         await deviceEventProcessor(approveDeviceRecord, failures, resolvingFetcher, rejectingMutationSender);
 
         expect(failures).toEqual([{ itemIdentifier: 'record-with-approve-device-event' }]);
@@ -76,8 +77,6 @@ describe('points handler tests', () => {
     });
 
     it('should report an unknown event', async () => {
-        const failures: SQSBatchItemFailure[] = [];
-
         await deviceEventProcessor(recordWithoutDetails, failures, resolvingFetcher, resolvingMutationSender);
 
         expect(failures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
