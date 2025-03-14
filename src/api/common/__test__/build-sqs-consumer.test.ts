@@ -59,4 +59,6 @@ describe('build sqs consumer tests', () => {
         expect(mockProcessor).toHaveBeenNthCalledWith(2, 'two', [], mockDataFetcher, mockMutationSender);
         expect(mockProcessor).toHaveBeenNthCalledWith(3, 'three', [], mockDataFetcher, mockMutationSender);
     });
+
+    // TODO there should be a test of returning the batch item failures, but the duty to fill it is on the processor, which is incorrect and has to be fixed
 });
