@@ -23,6 +23,19 @@ type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
 
+export function buildPointsHandler(dataFetcher: DataFetcher): SQSHandler {
+    return async function (event: SQSEvent) {
+        const batchItemFailures: SQSBatchItemFailure[] = [];
+
+        const promises = event.Records.map(
+            async (record) => await processRecordWithDeviceEvent(record, dataFetcher, batchItemFailures),
+        );
+        await Promise.allSettled(promises);
+
+        return { batchItemFailures };
+    };
+}
+
 async function processRecordWithDeviceEvent(
     record: SQSRecord,
     dataFetcher: (endpoint: string, httpRequest: HttpRequest) => Promise<void>,
@@ -79,19 +92,6 @@ async function processRecordWithDeviceEvent(
     } catch (error) {
         batchItemFailures.push({ itemIdentifier: record.messageId });
     }
-}
-
-export function buildPointsHandler(dataFetcher: DataFetcher): SQSHandler {
-    return async function (event: SQSEvent) {
-        const batchItemFailures: SQSBatchItemFailure[] = [];
-
-        const promises = event.Records.map(
-            async (record) => await processRecordWithDeviceEvent(record, dataFetcher, batchItemFailures),
-        );
-        await Promise.allSettled(promises);
-
-        return { batchItemFailures };
-    };
 }
 
 async function sendInternalMutation<TInput>(query: string, input: TInput, dataFetcher: DataFetcher) {
