@@ -1,4 +1,4 @@
-import { SQSBatchResponse, SQSEvent } from 'aws-lambda';
+import { SQSBatchResponse, SQSEvent, SQSRecord } from 'aws-lambda';
 import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { DynamoDB } from 'aws-sdk';
 import { HttpRequest } from '@smithy/protocol-http';
@@ -23,65 +23,76 @@ type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
 
+// TODO there is room for improvement here - this is a generic SQS record handler, need to extract something from here that is easily testable
 export function buildPointsHandler(dataFetcher: DataFetcher): SQSHandler {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
-        for (const record of event.Records) {
-            try {
-                const message = JSON.parse(record.body);
-                const newImage = message.detail.dynamodb.NewImage;
-                const deviceEvent = DynamoDB.Converter.unmarshall(newImage);
 
-                const deviceID = deviceEvent.deviceID;
-                const userID = deviceEvent.userID.split('#')[1];
-
-                switch (deviceEvent.event) {
-                    case DeviceEvent.APPROVE:
-                        await sendInternalMutation<T22AwardPointsInput>(
-                            awardPointsMutation,
-                            {
-                                id: userID,
-                                award: 10,
-                            },
-                            dataFetcher,
-                        );
-                        await sendInternalMutation<T22ApproveDeviceInput>(
-                            approveDeviceMutation,
-                            {
-                                id: deviceID,
-                            },
-                            dataFetcher,
-                        );
-                        break;
-                    case DeviceEvent.CREATE: {
-                        await sendInternalMutation<T22CreateDeviceInput>(
-                            createDeviceMutation,
-                            {
-                                id: deviceID,
-                                creatorID: userID,
-                                location: deviceEvent.location,
-                            },
-                            dataFetcher,
-                        );
-                        break;
-                    }
-                    case DeviceEvent.DELETE:
-                        await sendInternalMutation<T22DeleteDeviceInput>(
-                            deleteDeviceMutation,
-                            {
-                                id: deviceID,
-                            },
-                            dataFetcher,
-                        );
-                        break;
-                }
-            } catch (error) {
-                batchItemFailures.push({ itemIdentifier: record.messageId });
-            }
-        }
+        const recordProcessingResults = event.Records.map(
+            async (record) => await processRecordWithDeviceEvent(record, dataFetcher, batchItemFailures),
+        );
+        await Promise.allSettled(recordProcessingResults);
 
         return { batchItemFailures };
     };
+}
+
+async function processRecordWithDeviceEvent(
+    record: SQSRecord,
+    dataFetcher: DataFetcher,
+    batchItemFailures: SQSBatchItemFailure[],
+) {
+    try {
+        const message = JSON.parse(record.body);
+        const newImage = message.detail.dynamodb.NewImage;
+        const deviceEvent = DynamoDB.Converter.unmarshall(newImage);
+
+        const deviceID = deviceEvent.deviceID;
+        const userID = deviceEvent.userID.split('#')[1];
+
+        switch (deviceEvent.event) {
+            case DeviceEvent.APPROVE:
+                await sendInternalMutation<T22AwardPointsInput>(
+                    awardPointsMutation,
+                    {
+                        id: userID,
+                        award: 10,
+                    },
+                    dataFetcher,
+                );
+                await sendInternalMutation<T22ApproveDeviceInput>(
+                    approveDeviceMutation,
+                    {
+                        id: deviceID,
+                    },
+                    dataFetcher,
+                );
+                break;
+            case DeviceEvent.CREATE: {
+                await sendInternalMutation<T22CreateDeviceInput>(
+                    createDeviceMutation,
+                    {
+                        id: deviceID,
+                        creatorID: userID,
+                        location: deviceEvent.location,
+                    },
+                    dataFetcher,
+                );
+                break;
+            }
+            case DeviceEvent.DELETE:
+                await sendInternalMutation<T22DeleteDeviceInput>(
+                    deleteDeviceMutation,
+                    {
+                        id: deviceID,
+                    },
+                    dataFetcher,
+                );
+                break;
+        }
+    } catch (error) {
+        batchItemFailures.push({ itemIdentifier: record.messageId });
+    }
 }
 
 async function sendInternalMutation<TInput>(query: string, input: TInput, dataFetcher: DataFetcher) {

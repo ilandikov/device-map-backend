@@ -106,16 +106,16 @@ describe('points handler tests', () => {
                 },
             },
             {
-                query: approveDeviceMutation,
-                input: {
-                    id: 'device-id-from-approve-device-event',
-                },
-            },
-            {
                 query: awardPointsMutation,
                 input: {
                     id: 'user-id-from-second-approve-device-event',
                     award: 10,
+                },
+            },
+            {
+                query: approveDeviceMutation,
+                input: {
+                    id: 'device-id-from-approve-device-event',
                 },
             },
             {
