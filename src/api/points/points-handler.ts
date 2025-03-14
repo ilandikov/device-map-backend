@@ -26,6 +26,7 @@ type RecordProcessor = (
     record: SQSRecord,
     batchItemFailures: SQSBatchItemFailure[],
     dataFetcher: DataFetcher,
+    sendInternalMutation: <TInput>(query: string, input: TInput, dataFetcher: DataFetcher) => Promise<void>,
 ) => Promise<void>;
 
 export function buildSQSConsumer(recordProcessor: RecordProcessor, dataFetcher: DataFetcher): SQSConsumer {
@@ -33,7 +34,7 @@ export function buildSQSConsumer(recordProcessor: RecordProcessor, dataFetcher: 
         const batchItemFailures: SQSBatchItemFailure[] = [];
 
         const recordProcessingResults = event.Records.map(
-            async (record) => await recordProcessor(record, batchItemFailures, dataFetcher),
+            async (record) => await recordProcessor(record, batchItemFailures, dataFetcher, sendInternalMutation),
         );
         await Promise.allSettled(recordProcessingResults);
 
