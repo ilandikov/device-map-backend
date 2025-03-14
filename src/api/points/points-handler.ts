@@ -27,9 +27,8 @@ export function buildSQSConsumer(dataFetcher: DataFetcher): SQSConsumer {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
 
-        function appleSauce(record: SQSRecord, batchItemFailures: SQSBatchItemFailure[], dataFetcher: DataFetcher) {
-            return processRecordWithDeviceEvent(record, batchItemFailures, dataFetcher);
-        }
+        const appleSauce = (record: SQSRecord, batchItemFailures: SQSBatchItemFailure[], dataFetcher: DataFetcher) =>
+            processRecordWithDeviceEvent(record, batchItemFailures, dataFetcher);
 
         const recordProcessingResults = event.Records.map(
             async (record) => await appleSauce(record, batchItemFailures, dataFetcher),
