@@ -1,10 +1,9 @@
 import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
-import { buildSQSConsumer, deviceEventProcessor } from '../points-handler';
+import { deviceEventProcessor } from '../points-handler';
 import { rejectingFetcher, resolvingFetcher } from '../../clients/__mocks__/fetcher';
 import { rejectingMutationSender, resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
 import {
     approveDeviceRecord,
-    createDevice,
     createDeviceRecord,
     deleteDeviceRecord,
     recordWithoutDetails,
@@ -138,12 +137,8 @@ describe('points handler tests', () => {
     });
 
     it('should report event as failed if the mutation was not triggered well', async () => {
-        const { batchItemFailures } = await buildSQSConsumer(
-            deviceEventProcessor,
-            rejectingFetcher,
-            rejectingMutationSender,
-        )(createDevice);
+        await deviceEventProcessor(createDeviceRecord, failures, rejectingFetcher, rejectingMutationSender);
 
-        expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-create-device-event' }]);
+        expect(failures).toEqual([{ itemIdentifier: 'record-with-create-device-event' }]);
     });
 });
