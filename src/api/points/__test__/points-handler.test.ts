@@ -66,20 +66,6 @@ describe('points handler tests', () => {
         failures.length = 0;
     });
 
-    it('should report failed approve device event when mutation sender is not available', async () => {
-        await deviceEventProcessor(approveDeviceRecord, failures, resolvingFetcher, rejectingMutationSender);
-
-        expect(failures).toEqual([{ itemIdentifier: 'record-with-approve-device-event' }]);
-    });
-
-    it('should report an unknown event', async () => {
-        await deviceEventProcessor(recordWithoutDetails, failures, resolvingFetcher, resolvingMutationSender);
-
-        expect(failures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
-
-        testSentMutations([]);
-    });
-
     it('should send an award points and an approve device mutation', async () => {
         await deviceEventProcessor(approveDeviceRecord, failures, resolvingFetcher, resolvingMutationSender);
 
@@ -134,9 +120,23 @@ describe('points handler tests', () => {
         ]);
     });
 
+    it('should report failed approve device event when mutation sender is not available', async () => {
+        await deviceEventProcessor(approveDeviceRecord, failures, resolvingFetcher, rejectingMutationSender);
+
+        expect(failures).toEqual([{ itemIdentifier: 'record-with-approve-device-event' }]);
+    });
+
     it('should report event as failed if the mutation was not triggered well', async () => {
         await deviceEventProcessor(createDeviceRecord, failures, rejectingFetcher, rejectingMutationSender);
 
         expect(failures).toEqual([{ itemIdentifier: 'record-with-create-device-event' }]);
+    });
+
+    it('should report an unknown event', async () => {
+        await deviceEventProcessor(recordWithoutDetails, failures, resolvingFetcher, resolvingMutationSender);
+
+        expect(failures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
+
+        testSentMutations([]);
     });
 });
