@@ -4,6 +4,10 @@ import { approveDevice, createDevice, deleteDevice, noDetails, twoApproveDevices
 
 const resolvingMutationSender: jest.Mocked<MutationSender> = jest.fn(() => Promise.resolve());
 
+const rejectingMutationSender: jest.Mocked<MutationSender> = jest.fn(() =>
+    Promise.reject(new Error('Could not send mutation')),
+);
+
 function testSentMutations(mutations: { query: string; input: any }[]) {
     expect(resolvingMutationSender).toHaveBeenCalledTimes(mutations.length);
     mutations.forEach((mutation, index) => {
@@ -71,8 +75,8 @@ describe('points handler tests', () => {
     it('should report failed approve device event', async () => {
         const { batchItemFailures } = await buildSQSConsumer(
             deviceEventProcessor,
-            rejectingFetcher,
-            sendInternalMutation,
+            resolvingFetcher,
+            rejectingMutationSender,
         )(approveDevice);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-approve-device-event' }]);
