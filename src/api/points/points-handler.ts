@@ -16,10 +16,7 @@ const dataFetcherWithFetch = async (endpoint: string, httpRequest: HttpRequest) 
     return await response.json();
 };
 
-export const handler = chainHandlers(
-    defaultHandler,
-    buildSQSConsumer(dataFetcherWithFetch, processRecordWithDeviceEvent),
-);
+export const handler = chainHandlers(defaultHandler, buildSQSConsumer(dataFetcherWithFetch, deviceEventProcessor));
 
 type SQSConsumer = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
@@ -45,7 +42,7 @@ export function buildSQSConsumer(dataFetcher: DataFetcher, recordProcessor: Reco
     };
 }
 
-export async function processRecordWithDeviceEvent(
+export async function deviceEventProcessor(
     record: SQSRecord,
     batchItemFailures: SQSBatchItemFailure[],
     dataFetcher: DataFetcher,

@@ -1,4 +1,4 @@
-import { buildSQSConsumer, processRecordWithDeviceEvent } from '../points-handler';
+import { buildSQSConsumer, deviceEventProcessor } from '../points-handler';
 import { rejectingFetcher, resolvingFetcher } from '../../clients/__mocks__/fetcher';
 import { approveDevice, createDevice, deleteDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
 
@@ -71,19 +71,13 @@ describe('points handler tests', () => {
     });
 
     it('should handle event without records', async () => {
-        const { batchItemFailures } = await buildSQSConsumer(
-            resolvingFetcher,
-            processRecordWithDeviceEvent,
-        )({ Records: [] });
+        const { batchItemFailures } = await buildSQSConsumer(resolvingFetcher, deviceEventProcessor)({ Records: [] });
 
         expect(batchItemFailures).toEqual([]);
     });
 
     it('should report failed approve device event', async () => {
-        const { batchItemFailures } = await buildSQSConsumer(
-            rejectingFetcher,
-            processRecordWithDeviceEvent,
-        )(approveDevice);
+        const { batchItemFailures } = await buildSQSConsumer(rejectingFetcher, deviceEventProcessor)(approveDevice);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-approve-device-event' }]);
 
@@ -91,7 +85,7 @@ describe('points handler tests', () => {
     });
 
     it('should report unknown event', async () => {
-        const { batchItemFailures } = await buildSQSConsumer(resolvingFetcher, processRecordWithDeviceEvent)(noDetails);
+        const { batchItemFailures } = await buildSQSConsumer(resolvingFetcher, deviceEventProcessor)(noDetails);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
 
@@ -99,10 +93,7 @@ describe('points handler tests', () => {
     });
 
     it('should send two award points and two approve device mutations', async () => {
-        const { batchItemFailures } = await buildSQSConsumer(
-            resolvingFetcher,
-            processRecordWithDeviceEvent,
-        )(twoApproveDevices);
+        const { batchItemFailures } = await buildSQSConsumer(resolvingFetcher, deviceEventProcessor)(twoApproveDevices);
 
         expect(batchItemFailures).toEqual([]);
 
@@ -137,10 +128,7 @@ describe('points handler tests', () => {
     });
 
     it('should send an award points and an approve device mutation', async () => {
-        const { batchItemFailures } = await buildSQSConsumer(
-            resolvingFetcher,
-            processRecordWithDeviceEvent,
-        )(approveDevice);
+        const { batchItemFailures } = await buildSQSConsumer(resolvingFetcher, deviceEventProcessor)(approveDevice);
 
         expect(batchItemFailures).toEqual([]);
 
@@ -162,10 +150,7 @@ describe('points handler tests', () => {
     });
 
     it('should send delete device mutation', async () => {
-        const { batchItemFailures } = await buildSQSConsumer(
-            resolvingFetcher,
-            processRecordWithDeviceEvent,
-        )(deleteDevice);
+        const { batchItemFailures } = await buildSQSConsumer(resolvingFetcher, deviceEventProcessor)(deleteDevice);
 
         expect(batchItemFailures).toEqual([]);
         testSentMutations([
@@ -179,10 +164,7 @@ describe('points handler tests', () => {
     });
 
     it('should send create device mutation', async () => {
-        const { batchItemFailures } = await buildSQSConsumer(
-            resolvingFetcher,
-            processRecordWithDeviceEvent,
-        )(createDevice);
+        const { batchItemFailures } = await buildSQSConsumer(resolvingFetcher, deviceEventProcessor)(createDevice);
 
         expect(batchItemFailures).toEqual([]);
 
@@ -199,10 +181,7 @@ describe('points handler tests', () => {
     });
 
     it('should report event as failed if the mutation was not triggered well', async () => {
-        const { batchItemFailures } = await buildSQSConsumer(
-            rejectingFetcher,
-            processRecordWithDeviceEvent,
-        )(createDevice);
+        const { batchItemFailures } = await buildSQSConsumer(rejectingFetcher, deviceEventProcessor)(createDevice);
 
         expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-create-device-event' }]);
     });
