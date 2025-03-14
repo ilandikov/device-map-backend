@@ -17,18 +17,14 @@ type SQSConsumer = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type MutationSender = <TInput>(query: string, input: TInput) => Promise<void>;
 
-type RecordProcessor = (
-    record: SQSRecord,
-    batchItemFailures: SQSBatchItemFailure[],
-    sendInternalMutation: MutationSender,
-) => Promise<void>;
+type RecordProcessor = (record: SQSRecord, sendInternalMutation: MutationSender) => Promise<void>;
 
 export function buildSQSConsumer(recordProcessor: RecordProcessor, mutationSender: MutationSender): SQSConsumer {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
 
         const recordProcessingResults = event.Records.map((record) =>
-            recordProcessor(record, batchItemFailures, mutationSender).catch(() =>
+            recordProcessor(record, mutationSender).catch(() =>
                 batchItemFailures.push({ itemIdentifier: record.messageId }),
             ),
         );
@@ -38,11 +34,7 @@ export function buildSQSConsumer(recordProcessor: RecordProcessor, mutationSende
     };
 }
 
-export async function deviceEventProcessor(
-    record: SQSRecord,
-    _batchItemFailures: SQSBatchItemFailure[],
-    mutationSender: MutationSender,
-) {
+export async function deviceEventProcessor(record: SQSRecord, mutationSender: MutationSender) {
     const message = JSON.parse(record.body);
     const newImage = message.detail.dynamodb.NewImage;
     const deviceEvent = DynamoDB.Converter.unmarshall(newImage);

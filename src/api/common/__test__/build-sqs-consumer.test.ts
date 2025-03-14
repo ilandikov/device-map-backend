@@ -27,7 +27,7 @@ describe('build sqs consumer tests', () => {
 
         expect(batchItemFailures).toEqual([]);
         expect(mockProcessor).toHaveBeenCalledTimes(1);
-        expect(mockProcessor).toHaveBeenNthCalledWith(1, 'I should be passed to the processor', [], mockMutationSender);
+        expect(mockProcessor).toHaveBeenNthCalledWith(1, 'I should be passed to the processor', mockMutationSender);
     });
 
     it('should handle three events in order', async () => {
@@ -41,9 +41,9 @@ describe('build sqs consumer tests', () => {
 
         expect(batchItemFailures).toEqual([]);
         expect(mockProcessor).toHaveBeenCalledTimes(3);
-        expect(mockProcessor).toHaveBeenNthCalledWith(1, 'one', [], mockMutationSender);
-        expect(mockProcessor).toHaveBeenNthCalledWith(2, 'two', [], mockMutationSender);
-        expect(mockProcessor).toHaveBeenNthCalledWith(3, 'three', [], mockMutationSender);
+        expect(mockProcessor).toHaveBeenNthCalledWith(1, 'one', mockMutationSender);
+        expect(mockProcessor).toHaveBeenNthCalledWith(2, 'two', mockMutationSender);
+        expect(mockProcessor).toHaveBeenNthCalledWith(3, 'three', mockMutationSender);
     });
 
     it('should handle a rejected event', async () => {
