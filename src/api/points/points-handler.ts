@@ -11,7 +11,10 @@ import {
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { DeviceEvent } from '../clients/device-event';
 
-export const handler = chainHandlers(defaultHandler, buildSQSConsumer(deviceEventProcessor, dataFetcherWithFetch));
+export const handler = chainHandlers(
+    defaultHandler,
+    buildSQSConsumer(deviceEventProcessor, dataFetcherWithFetch, sendInternalMutation),
+);
 
 async function dataFetcherWithFetch(endpoint: string, httpRequest: HttpRequest) {
     const response = await fetch(endpoint, httpRequest);
@@ -31,12 +34,16 @@ type RecordProcessor = (
     sendInternalMutation: MutationSender,
 ) => Promise<void>;
 
-export function buildSQSConsumer(recordProcessor: RecordProcessor, dataFetcher: DataFetcher): SQSConsumer {
+export function buildSQSConsumer(
+    recordProcessor: RecordProcessor,
+    dataFetcher: DataFetcher,
+    mutationSender: MutationSender,
+): SQSConsumer {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
 
         const recordProcessingResults = event.Records.map(
-            async (record) => await recordProcessor(record, batchItemFailures, dataFetcher, sendInternalMutation),
+            async (record) => await recordProcessor(record, batchItemFailures, dataFetcher, mutationSender),
         );
         await Promise.allSettled(recordProcessingResults);
 
@@ -102,7 +109,7 @@ export async function deviceEventProcessor(
     }
 }
 
-async function sendInternalMutation<TInput>(query: string, input: TInput, dataFetcher: DataFetcher) {
+export async function sendInternalMutation<TInput>(query: string, input: TInput, dataFetcher: DataFetcher) {
     // TODO the endpoint address has to go to the env
     const appSyncEndpoint = 'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql';
     const url = new URL(appSyncEndpoint);
