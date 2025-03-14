@@ -20,8 +20,6 @@ export async function dataFetcherWithFetch(endpoint: string, httpRequest: HttpRe
 
 type SQSConsumer = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
-export type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
-
 export type MutationSender = <TInput>(query: string, input: TInput) => Promise<void>;
 
 type RecordProcessor = (
