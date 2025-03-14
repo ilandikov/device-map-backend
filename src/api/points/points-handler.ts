@@ -43,40 +43,36 @@ export async function deviceEventProcessor(
     _batchItemFailures: SQSBatchItemFailure[],
     mutationSender: MutationSender,
 ) {
-    try {
-        const message = JSON.parse(record.body);
-        const newImage = message.detail.dynamodb.NewImage;
-        const deviceEvent = DynamoDB.Converter.unmarshall(newImage);
+    const message = JSON.parse(record.body);
+    const newImage = message.detail.dynamodb.NewImage;
+    const deviceEvent = DynamoDB.Converter.unmarshall(newImage);
 
-        const deviceID = deviceEvent.deviceID;
-        const userID = deviceEvent.userID.split('#')[1];
+    const deviceID = deviceEvent.deviceID;
+    const userID = deviceEvent.userID.split('#')[1];
 
-        switch (deviceEvent.event) {
-            case DeviceEvent.APPROVE:
-                await mutationSender<T22AwardPointsInput>(awardPointsMutation, {
-                    id: userID,
-                    award: 10,
-                });
-                await mutationSender<T22ApproveDeviceInput>(approveDeviceMutation, {
-                    id: deviceID,
-                });
-                break;
-            case DeviceEvent.CREATE: {
-                await mutationSender<T22CreateDeviceInput>(createDeviceMutation, {
-                    id: deviceID,
-                    creatorID: userID,
-                    location: deviceEvent.location,
-                });
-                break;
-            }
-            case DeviceEvent.DELETE:
-                await mutationSender<T22DeleteDeviceInput>(deleteDeviceMutation, {
-                    id: deviceID,
-                });
-                break;
+    switch (deviceEvent.event) {
+        case DeviceEvent.APPROVE:
+            await mutationSender<T22AwardPointsInput>(awardPointsMutation, {
+                id: userID,
+                award: 10,
+            });
+            await mutationSender<T22ApproveDeviceInput>(approveDeviceMutation, {
+                id: deviceID,
+            });
+            break;
+        case DeviceEvent.CREATE: {
+            await mutationSender<T22CreateDeviceInput>(createDeviceMutation, {
+                id: deviceID,
+                creatorID: userID,
+                location: deviceEvent.location,
+            });
+            break;
         }
-    } catch (error) {
-        // this shall be removed
+        case DeviceEvent.DELETE:
+            await mutationSender<T22DeleteDeviceInput>(deleteDeviceMutation, {
+                id: deviceID,
+            });
+            break;
     }
 }
 
