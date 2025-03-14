@@ -1,5 +1,5 @@
 import { getUserID } from '../get-user-id';
-import { testIdentity } from './testHelpers';
+import { testIdentity, userIDFromTestIdentity } from './testHelpers';
 
 describe('getUserId() tests', () => {
     it('should throw error when the subscription is undefined', () => {
@@ -25,6 +25,6 @@ describe('getUserId() tests', () => {
 
     it('should provide user id from the event', () => {
         const userID = getUserID(testIdentity);
-        expect(userID).toEqual('d63b43e5-b1d7-4574-b612-bb692135b820');
+        expect(userID).toEqual(userIDFromTestIdentity);
     });
 });
