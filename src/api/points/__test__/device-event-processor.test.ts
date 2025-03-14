@@ -1,5 +1,5 @@
 import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
-import { dataFetcherWithFetch, deviceEventProcessor } from '../points-handler';
+import { deviceEventProcessor } from '../points-handler';
 import { rejectingMutationSender, resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
 import {
     approveDeviceRecord,
@@ -11,12 +11,7 @@ import {
 function testSentMutations(mutations: { query: string; input: any }[]) {
     expect(resolvingMutationSender).toHaveBeenCalledTimes(mutations.length);
     mutations.forEach((mutation, index) => {
-        expect(resolvingMutationSender).toHaveBeenNthCalledWith(
-            index + 1,
-            mutation.query,
-            mutation.input,
-            dataFetcherWithFetch,
-        );
+        expect(resolvingMutationSender).toHaveBeenNthCalledWith(index + 1, mutation.query, mutation.input);
     });
 }
 

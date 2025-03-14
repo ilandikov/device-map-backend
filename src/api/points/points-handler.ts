@@ -22,7 +22,7 @@ type SQSConsumer = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
 
-export type MutationSender = <TInput>(query: string, input: TInput, dataFetcher: DataFetcher) => Promise<void>;
+export type MutationSender = <TInput>(query: string, input: TInput) => Promise<void>;
 
 type RecordProcessor = (
     record: SQSRecord,
@@ -58,42 +58,26 @@ export async function deviceEventProcessor(
 
         switch (deviceEvent.event) {
             case DeviceEvent.APPROVE:
-                await mutationSender<T22AwardPointsInput>(
-                    awardPointsMutation,
-                    {
-                        id: userID,
-                        award: 10,
-                    },
-                    dataFetcherWithFetch,
-                );
-                await mutationSender<T22ApproveDeviceInput>(
-                    approveDeviceMutation,
-                    {
-                        id: deviceID,
-                    },
-                    dataFetcherWithFetch,
-                );
+                await mutationSender<T22AwardPointsInput>(awardPointsMutation, {
+                    id: userID,
+                    award: 10,
+                });
+                await mutationSender<T22ApproveDeviceInput>(approveDeviceMutation, {
+                    id: deviceID,
+                });
                 break;
             case DeviceEvent.CREATE: {
-                await mutationSender<T22CreateDeviceInput>(
-                    createDeviceMutation,
-                    {
-                        id: deviceID,
-                        creatorID: userID,
-                        location: deviceEvent.location,
-                    },
-                    dataFetcherWithFetch,
-                );
+                await mutationSender<T22CreateDeviceInput>(createDeviceMutation, {
+                    id: deviceID,
+                    creatorID: userID,
+                    location: deviceEvent.location,
+                });
                 break;
             }
             case DeviceEvent.DELETE:
-                await mutationSender<T22DeleteDeviceInput>(
-                    deleteDeviceMutation,
-                    {
-                        id: deviceID,
-                    },
-                    dataFetcherWithFetch,
-                );
+                await mutationSender<T22DeleteDeviceInput>(deleteDeviceMutation, {
+                    id: deviceID,
+                });
                 break;
         }
     } catch (error) {
@@ -101,7 +85,7 @@ export async function deviceEventProcessor(
     }
 }
 
-export async function sendInternalMutation<TInput>(query: string, input: TInput, dataFetcher: DataFetcher) {
+export async function sendInternalMutation<TInput>(query: string, input: TInput) {
     // TODO the endpoint address has to go to the env
     const appSyncEndpoint = 'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql';
     const url = new URL(appSyncEndpoint);
@@ -122,7 +106,7 @@ export async function sendInternalMutation<TInput>(query: string, input: TInput,
 
     try {
         console.log('Sending device created mutation:');
-        const data = await dataFetcher(appSyncEndpoint, httpRequest);
+        const data = await dataFetcherWithFetch(appSyncEndpoint, httpRequest);
         console.log('Device created mutation was executed successfully:');
         console.log(JSON.stringify(data));
     } catch (error) {
