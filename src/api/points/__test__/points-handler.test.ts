@@ -7,7 +7,7 @@ import {
     approveDeviceRecord,
     createDevice,
     deleteDevice,
-    noDetails,
+    recordWithoutDetails,
     twoApproveDevices,
 } from './sqs-event-test-helpers';
 
@@ -75,14 +75,12 @@ describe('points handler tests', () => {
         testSentMutations([]);
     });
 
-    it('should report unknown event', async () => {
-        const { batchItemFailures } = await buildSQSConsumer(
-            deviceEventProcessor,
-            resolvingFetcher,
-            sendInternalMutation,
-        )(noDetails);
+    it('should report an unknown event', async () => {
+        const failures: SQSBatchItemFailure[] = [];
 
-        expect(batchItemFailures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
+        await deviceEventProcessor(recordWithoutDetails, failures, resolvingFetcher, resolvingMutationSender);
+
+        expect(failures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
 
         testSentMutations([]);
     });
