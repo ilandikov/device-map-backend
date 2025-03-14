@@ -16,19 +16,29 @@ const dataFetcherWithFetch = async (endpoint: string, httpRequest: HttpRequest) 
     return await response.json();
 };
 
-export const handler = chainHandlers(defaultHandler, buildSQSConsumer(dataFetcherWithFetch));
+export const handler = chainHandlers(
+    defaultHandler,
+    buildSQSConsumer(dataFetcherWithFetch, processRecordWithDeviceEvent),
+);
 
 type SQSConsumer = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
 
 // TODO there is room for improvement here - this is a generic SQS record handler, need to extract something from here that is easily testable
-export function buildSQSConsumer(dataFetcher: DataFetcher): SQSConsumer {
+export function buildSQSConsumer(
+    dataFetcher: DataFetcher,
+    berrySauce: (
+        record: SQSRecord,
+        batchItemFailures: SQSBatchItemFailure[],
+        dataFetcher: DataFetcher,
+    ) => Promise<void>,
+): SQSConsumer {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
 
         const appleSauce = (record: SQSRecord, batchItemFailures: SQSBatchItemFailure[], dataFetcher: DataFetcher) =>
-            processRecordWithDeviceEvent(record, batchItemFailures, dataFetcher);
+            berrySauce(record, batchItemFailures, dataFetcher);
 
         const recordProcessingResults = event.Records.map(
             async (record) => await appleSauce(record, batchItemFailures, dataFetcher),
@@ -39,7 +49,7 @@ export function buildSQSConsumer(dataFetcher: DataFetcher): SQSConsumer {
     };
 }
 
-async function processRecordWithDeviceEvent(
+export async function processRecordWithDeviceEvent(
     record: SQSRecord,
     batchItemFailures: SQSBatchItemFailure[],
     dataFetcher: DataFetcher,
