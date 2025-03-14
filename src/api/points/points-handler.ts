@@ -17,18 +17,16 @@ type SQSConsumer = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type MutationSender = <TInput>(query: string, input: TInput) => Promise<void>;
 
-type RecordProcessor = (
-    record: SQSRecord,
-    batchItemFailures: SQSBatchItemFailure[],
-    sendInternalMutation: MutationSender,
-) => Promise<void>;
+type RecordProcessor = (record: SQSRecord, sendInternalMutation: MutationSender) => Promise<void>;
 
 export function buildSQSConsumer(recordProcessor: RecordProcessor, mutationSender: MutationSender): SQSConsumer {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
 
-        const recordProcessingResults = event.Records.map(
-            async (record) => await recordProcessor(record, batchItemFailures, mutationSender),
+        const recordProcessingResults = event.Records.map((record) =>
+            recordProcessor(record, mutationSender).catch(() =>
+                batchItemFailures.push({ itemIdentifier: record.messageId }),
+            ),
         );
         await Promise.allSettled(recordProcessingResults);
 
@@ -36,45 +34,37 @@ export function buildSQSConsumer(recordProcessor: RecordProcessor, mutationSende
     };
 }
 
-export async function deviceEventProcessor(
-    record: SQSRecord,
-    batchItemFailures: SQSBatchItemFailure[],
-    mutationSender: MutationSender,
-) {
-    try {
-        const message = JSON.parse(record.body);
-        const newImage = message.detail.dynamodb.NewImage;
-        const deviceEvent = DynamoDB.Converter.unmarshall(newImage);
+export async function deviceEventProcessor(record: SQSRecord, mutationSender: MutationSender) {
+    const message = JSON.parse(record.body);
+    const newImage = message.detail.dynamodb.NewImage;
+    const deviceEvent = DynamoDB.Converter.unmarshall(newImage);
 
-        const deviceID = deviceEvent.deviceID;
-        const userID = deviceEvent.userID.split('#')[1];
+    const deviceID = deviceEvent.deviceID;
+    const userID = deviceEvent.userID.split('#')[1];
 
-        switch (deviceEvent.event) {
-            case DeviceEvent.APPROVE:
-                await mutationSender<T22AwardPointsInput>(awardPointsMutation, {
-                    id: userID,
-                    award: 10,
-                });
-                await mutationSender<T22ApproveDeviceInput>(approveDeviceMutation, {
-                    id: deviceID,
-                });
-                break;
-            case DeviceEvent.CREATE: {
-                await mutationSender<T22CreateDeviceInput>(createDeviceMutation, {
-                    id: deviceID,
-                    creatorID: userID,
-                    location: deviceEvent.location,
-                });
-                break;
-            }
-            case DeviceEvent.DELETE:
-                await mutationSender<T22DeleteDeviceInput>(deleteDeviceMutation, {
-                    id: deviceID,
-                });
-                break;
+    switch (deviceEvent.event) {
+        case DeviceEvent.APPROVE:
+            await mutationSender<T22AwardPointsInput>(awardPointsMutation, {
+                id: userID,
+                award: 10,
+            });
+            await mutationSender<T22ApproveDeviceInput>(approveDeviceMutation, {
+                id: deviceID,
+            });
+            break;
+        case DeviceEvent.CREATE: {
+            await mutationSender<T22CreateDeviceInput>(createDeviceMutation, {
+                id: deviceID,
+                creatorID: userID,
+                location: deviceEvent.location,
+            });
+            break;
         }
-    } catch (error) {
-        batchItemFailures.push({ itemIdentifier: record.messageId });
+        case DeviceEvent.DELETE:
+            await mutationSender<T22DeleteDeviceInput>(deleteDeviceMutation, {
+                id: deviceID,
+            });
+            break;
     }
 }
 

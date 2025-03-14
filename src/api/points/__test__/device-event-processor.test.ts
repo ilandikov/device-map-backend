@@ -1,12 +1,7 @@
 import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { deviceEventProcessor } from '../points-handler';
-import { rejectingMutationSender, resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
-import {
-    approveDeviceRecord,
-    createDeviceRecord,
-    deleteDeviceRecord,
-    recordWithoutDetails,
-} from './sqs-event-test-helpers';
+import { resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
+import { approveDeviceRecord, createDeviceRecord, deleteDeviceRecord } from './sqs-event-test-helpers';
 
 function testSentMutations(mutations: { query: string; input: any }[]) {
     expect(resolvingMutationSender).toHaveBeenCalledTimes(mutations.length);
@@ -61,7 +56,7 @@ describe('device event processor tests', () => {
     });
 
     it('should send an award points and an approve device mutation', async () => {
-        await deviceEventProcessor(approveDeviceRecord, failures, resolvingMutationSender);
+        await deviceEventProcessor(approveDeviceRecord, resolvingMutationSender);
 
         expect(failures).toEqual([]);
 
@@ -83,7 +78,7 @@ describe('device event processor tests', () => {
     });
 
     it('should send delete device mutation', async () => {
-        await deviceEventProcessor(deleteDeviceRecord, failures, resolvingMutationSender);
+        await deviceEventProcessor(deleteDeviceRecord, resolvingMutationSender);
 
         expect(failures).toEqual([]);
 
@@ -98,7 +93,7 @@ describe('device event processor tests', () => {
     });
 
     it('should send create device mutation', async () => {
-        await deviceEventProcessor(createDeviceRecord, failures, resolvingMutationSender);
+        await deviceEventProcessor(createDeviceRecord, resolvingMutationSender);
 
         expect(failures).toEqual([]);
 
@@ -112,19 +107,5 @@ describe('device event processor tests', () => {
                 },
             },
         ]);
-    });
-
-    it('should report event as failed if the mutation was not triggered well', async () => {
-        await deviceEventProcessor(createDeviceRecord, failures, rejectingMutationSender);
-
-        expect(failures).toEqual([{ itemIdentifier: 'record-with-create-device-event' }]);
-    });
-
-    it('should report an unknown event', async () => {
-        await deviceEventProcessor(recordWithoutDetails, failures, resolvingMutationSender);
-
-        expect(failures).toEqual([{ itemIdentifier: 'record-with-body-without-detail' }]);
-
-        testSentMutations([]);
     });
 });
