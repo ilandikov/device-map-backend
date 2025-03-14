@@ -55,6 +55,7 @@ export async function deviceEventProcessor(
     record: SQSRecord,
     batchItemFailures: SQSBatchItemFailure[],
     dataFetcher: DataFetcher,
+    mutationSender: <TInput>(query: string, input: TInput, dataFetcher: DataFetcher) => Promise<void>,
 ) {
     try {
         const message = JSON.parse(record.body);
@@ -66,7 +67,7 @@ export async function deviceEventProcessor(
 
         switch (deviceEvent.event) {
             case DeviceEvent.APPROVE:
-                await sendInternalMutation<T22AwardPointsInput>(
+                await mutationSender<T22AwardPointsInput>(
                     awardPointsMutation,
                     {
                         id: userID,
@@ -74,7 +75,7 @@ export async function deviceEventProcessor(
                     },
                     dataFetcher,
                 );
-                await sendInternalMutation<T22ApproveDeviceInput>(
+                await mutationSender<T22ApproveDeviceInput>(
                     approveDeviceMutation,
                     {
                         id: deviceID,
@@ -83,7 +84,7 @@ export async function deviceEventProcessor(
                 );
                 break;
             case DeviceEvent.CREATE: {
-                await sendInternalMutation<T22CreateDeviceInput>(
+                await mutationSender<T22CreateDeviceInput>(
                     createDeviceMutation,
                     {
                         id: deviceID,
@@ -95,7 +96,7 @@ export async function deviceEventProcessor(
                 break;
             }
             case DeviceEvent.DELETE:
-                await sendInternalMutation<T22DeleteDeviceInput>(
+                await mutationSender<T22DeleteDeviceInput>(
                     deleteDeviceMutation,
                     {
                         id: deviceID,
