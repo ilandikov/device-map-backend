@@ -1,7 +1,7 @@
 import { T22CreateDeviceRequestResponse } from '@mancho-school-t22/graphql-types';
 import { createDeviceRequest } from '../create-device-request';
 import { rejectingEventsClient, resolvingEventsClient } from '../../clients/__mocks__/events-client';
-import { testIdentity } from '../../devices/__test__/testHelpers';
+import { testIdentity, userIDFromTestIdentity } from '../../common/__test__/testHelpers';
 
 jest.mock('uuid', () => ({
     v4: () => 'mocked id from uuid.v4()',
@@ -25,7 +25,7 @@ describe('create device request tests', () => {
         expect(resolvingEventsClient.createDevice).toHaveBeenNthCalledWith(
             1,
             'mocked id from uuid.v4()',
-            'd63b43e5-b1d7-4574-b612-bb692135b820',
+            userIDFromTestIdentity,
             {
                 lat: 1.864,
                 lon: 9.731,
