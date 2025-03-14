@@ -1,5 +1,5 @@
 import { getUserID } from '../get-user-id';
-import { testIdentity, userIDFromTestIdentity } from './testHelpers';
+import { testIdentity, userIDFromTestIdentity } from './app-sync-identity-test-data';
 
 describe('getUserId() tests', () => {
     it('should throw error when the subscription is undefined', () => {

@@ -1,7 +1,7 @@
 import { T22DeleteDeviceRequestResponse } from '@mancho-school-t22/graphql-types';
 import { rejectingEventsClient, resolvingEventsClient } from '../../clients/__mocks__/events-client';
 import { deleteDeviceRequest } from '../delete-device-request';
-import { testIdentity, userIDFromTestIdentity } from '../../common/__test__/testHelpers';
+import { testIdentity, userIDFromTestIdentity } from '../../common/__test__/app-sync-identity-test-data';
 
 beforeEach(() => {
     jest.clearAllMocks();
