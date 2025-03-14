@@ -2,9 +2,9 @@ import { buildPointsHandler } from '../points-handler';
 import { rejectingFetcher, resolvingFetcher } from '../../clients/__mocks__/fetcher';
 import { approveDevice, createDevice, deleteDevice, noDetails, twoApproveDevices } from './sqs-event-test-helpers';
 
-function testSentMutations(scenarios: { query: string; input: any }[]) {
-    expect(resolvingFetcher).toHaveBeenCalledTimes(scenarios.length);
-    scenarios.forEach((scenario, index) => {
+function testSentMutations(mutations: { query: string; input: any }[]) {
+    expect(resolvingFetcher).toHaveBeenCalledTimes(mutations.length);
+    mutations.forEach((mutation, index) => {
         expect(resolvingFetcher).toHaveBeenNthCalledWith(
             index + 1,
             'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql',
@@ -18,8 +18,8 @@ function testSentMutations(scenarios: { query: string; input: any }[]) {
                     host: 'pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com',
                 },
                 body: JSON.stringify({
-                    query: scenario.query,
-                    variables: { input: scenario.input },
+                    query: mutation.query,
+                    variables: { input: mutation.input },
                 }),
                 protocol: 'https:',
                 path: '/graphql',
