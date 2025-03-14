@@ -65,7 +65,7 @@ describe('points handler tests', () => {
         jest.clearAllMocks();
     });
 
-    it('should report failed approve device event', async () => {
+    it('should report failed approve device event when fetcher is not available', async () => {
         const failures: SQSBatchItemFailure[] = [];
 
         await deviceEventProcessor(approveDeviceRecord, failures, resolvingFetcher, rejectingMutationSender);
