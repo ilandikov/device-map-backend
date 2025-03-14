@@ -13,18 +13,18 @@ import { DeviceEvent } from '../clients/device-event';
 
 export const handler = chainHandlers(
     defaultHandler,
-    buildPointsHandler(async (endpoint: string, httpRequest: HttpRequest) => {
+    buildSQSConsumer(async (endpoint: string, httpRequest: HttpRequest) => {
         const response = await fetch(endpoint, httpRequest);
         return await response.json();
     }),
 );
 
-type SQSHandler = (event: SQSEvent) => Promise<SQSBatchResponse>;
+type SQSConsumer = (event: SQSEvent) => Promise<SQSBatchResponse>;
 
 export type DataFetcher = (endpoint: string, httpRequest: HttpRequest) => Promise<any>;
 
 // TODO there is room for improvement here - this is a generic SQS record handler, need to extract something from here that is easily testable
-export function buildPointsHandler(dataFetcher: DataFetcher): SQSHandler {
+export function buildSQSConsumer(dataFetcher: DataFetcher): SQSConsumer {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
 
