@@ -11,12 +11,9 @@ import {
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { DeviceEvent } from '../clients/device-event';
 
-export const handler = chainHandlers(
-    defaultHandler,
-    buildSQSConsumer(deviceEventProcessor, dataFetcherWithFetch, sendInternalMutation),
-);
+export const handler = chainHandlers(defaultHandler, buildSQSConsumer(deviceEventProcessor, sendInternalMutation));
 
-async function dataFetcherWithFetch(endpoint: string, httpRequest: HttpRequest) {
+export async function dataFetcherWithFetch(endpoint: string, httpRequest: HttpRequest) {
     const response = await fetch(endpoint, httpRequest);
     return await response.json();
 }
@@ -34,16 +31,12 @@ type RecordProcessor = (
     sendInternalMutation: MutationSender,
 ) => Promise<void>;
 
-export function buildSQSConsumer(
-    recordProcessor: RecordProcessor,
-    dataFetcher: DataFetcher,
-    mutationSender: MutationSender,
-): SQSConsumer {
+export function buildSQSConsumer(recordProcessor: RecordProcessor, mutationSender: MutationSender): SQSConsumer {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
 
         const recordProcessingResults = event.Records.map(
-            async (record) => await recordProcessor(record, batchItemFailures, dataFetcher, mutationSender),
+            async (record) => await recordProcessor(record, batchItemFailures, dataFetcherWithFetch, mutationSender),
         );
         await Promise.allSettled(recordProcessingResults);
 
