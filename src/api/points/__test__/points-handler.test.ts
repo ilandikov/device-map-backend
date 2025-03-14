@@ -57,11 +57,7 @@ mutation T22AwardPoints($input: T22AwardPointsInput!) {
     }
 }`;
 
-describe('points handler tests', () => {
-    beforeEach(() => {
-        jest.clearAllMocks();
-    });
-
+describe('build sqs consumer tests', () => {
     it('should handle event without records', async () => {
         const { batchItemFailures } = await buildSQSConsumer(
             deviceEventProcessor,
@@ -70,6 +66,12 @@ describe('points handler tests', () => {
         )({ Records: [] });
 
         expect(batchItemFailures).toEqual([]);
+    });
+});
+
+describe('points handler tests', () => {
+    beforeEach(() => {
+        jest.clearAllMocks();
     });
 
     it('should report failed approve device event', async () => {
