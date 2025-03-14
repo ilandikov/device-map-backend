@@ -28,10 +28,10 @@ export function buildPointsHandler(dataFetcher: DataFetcher): SQSHandler {
     return async function (event: SQSEvent) {
         const batchItemFailures: SQSBatchItemFailure[] = [];
 
-        const promises = event.Records.map(
+        const recordProcessingResults = event.Records.map(
             async (record) => await processRecordWithDeviceEvent(record, dataFetcher, batchItemFailures),
         );
-        await Promise.allSettled(promises);
+        await Promise.allSettled(recordProcessingResults);
 
         return { batchItemFailures };
     };
