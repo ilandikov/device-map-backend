@@ -1,7 +1,7 @@
 import { T22ApproveDeviceRequestResponse } from '@mancho-school-t22/graphql-types';
 import { rejectingEventsClient, resolvingEventsClient } from '../../clients/__mocks__/events-client';
 import { approveDeviceRequest } from '../approve-device-request';
-import { testIdentity, userIDFromTestIdentity } from '../../common/__test__/app-sync-identity-test-data';
+import { testIdentity, userIDFromTestIdentity } from '../../common/__mocks__/app-sync-identity-test-data';
 
 beforeEach(() => {
     jest.clearAllMocks();
