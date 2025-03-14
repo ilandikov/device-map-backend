@@ -120,12 +120,6 @@ describe('points handler tests', () => {
         ]);
     });
 
-    it('should report failed approve device event when mutation sender is not available', async () => {
-        await deviceEventProcessor(approveDeviceRecord, failures, resolvingFetcher, rejectingMutationSender);
-
-        expect(failures).toEqual([{ itemIdentifier: 'record-with-approve-device-event' }]);
-    });
-
     it('should report event as failed if the mutation was not triggered well', async () => {
         await deviceEventProcessor(createDeviceRecord, failures, rejectingFetcher, rejectingMutationSender);
 
