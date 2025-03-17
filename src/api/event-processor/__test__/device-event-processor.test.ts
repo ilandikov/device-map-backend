@@ -3,7 +3,8 @@ import { deviceEventProcessor } from '../event-processor-handler';
 import { resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
 import { approveDeviceRecord, createDeviceRecord, deleteDeviceRecord } from '../__mocks__/device-event-test-data';
 
-function testSentMutations(mutations: { query: string; input: any }[]) {
+export function testSentMutations(mutations: { query: string; input: any }[]) {
+    // TODO make this function test only one mutation
     expect(resolvingMutationSender).toHaveBeenCalledTimes(mutations.length);
     mutations.forEach((mutation, index) => {
         expect(resolvingMutationSender).toHaveBeenNthCalledWith(index + 1, mutation.query, mutation.input);
@@ -39,14 +40,6 @@ mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
     }
 }`;
 
-const awardPointsMutation = `
-mutation T22AwardPoints($input: T22AwardPointsInput!) {
-    T22AwardPoints(input: $input) {        
-        id
-        points
-    }
-}`;
-
 describe('device event processor tests', () => {
     const failures: SQSBatchItemFailure[] = [];
 
@@ -61,13 +54,6 @@ describe('device event processor tests', () => {
         expect(failures).toEqual([]);
 
         testSentMutations([
-            {
-                query: awardPointsMutation,
-                input: {
-                    id: 'user-id-from-approve-device-event',
-                    award: 10,
-                },
-            },
             {
                 query: approveDeviceMutation,
                 input: {
