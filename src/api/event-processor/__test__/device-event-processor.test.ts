@@ -50,16 +50,12 @@ describe('device event processor tests', () => {
 
         expect(failures).toEqual([]);
 
-        testSentMutation(
-            [
-                {
-                    query: approveDeviceMutation,
-                    input: {
-                        id: 'device-id-from-approve-device-event',
-                    },
-                },
-            ][0],
-        );
+        testSentMutation({
+            query: approveDeviceMutation,
+            input: {
+                id: 'device-id-from-approve-device-event',
+            },
+        });
     });
 
     it('should send delete device mutation', async () => {
@@ -67,16 +63,12 @@ describe('device event processor tests', () => {
 
         expect(failures).toEqual([]);
 
-        testSentMutation(
-            [
-                {
-                    query: deleteDeviceMutation,
-                    input: {
-                        id: 'device-id-from-delete-device-event',
-                    },
-                },
-            ][0],
-        );
+        testSentMutation({
+            query: deleteDeviceMutation,
+            input: {
+                id: 'device-id-from-delete-device-event',
+            },
+        });
     });
 
     it('should send create device mutation', async () => {
@@ -84,17 +76,13 @@ describe('device event processor tests', () => {
 
         expect(failures).toEqual([]);
 
-        testSentMutation(
-            [
-                {
-                    query: createDeviceMutation,
-                    input: {
-                        id: 'device-id-from-create-device-event',
-                        creatorID: 'user-id-from-create-device-event',
-                        location: { lon: 8.860304, lat: 12.65432 },
-                    },
-                },
-            ][0],
-        );
+        testSentMutation({
+            query: createDeviceMutation,
+            input: {
+                id: 'device-id-from-create-device-event',
+                creatorID: 'user-id-from-create-device-event',
+                location: { lon: 8.860304, lat: 12.65432 },
+            },
+        });
     });
 });

@@ -25,16 +25,12 @@ describe('device event processor tests', () => {
 
         expect(failures).toEqual([]);
 
-        testSentMutation(
-            [
-                {
-                    query: awardPointsMutation,
-                    input: {
-                        id: 'user-id-from-approve-device-event',
-                        award: 10,
-                    },
-                },
-            ][0],
-        );
+        testSentMutation({
+            query: awardPointsMutation,
+            input: {
+                id: 'user-id-from-approve-device-event',
+                award: 10,
+            },
+        });
     });
 });
