@@ -5,10 +5,8 @@ import { approveDeviceRecord, createDeviceRecord, deleteDeviceRecord } from '../
 
 export function testSentMutations(mutations: { query: string; input: any }[]) {
     // TODO make this function test only one mutation
-    mutations.forEach((mutation) => {
-        expect(resolvingMutationSender).toHaveBeenCalledTimes(1);
-        expect(resolvingMutationSender).toHaveBeenNthCalledWith(1, mutation.query, mutation.input);
-    });
+    expect(resolvingMutationSender).toHaveBeenCalledTimes(1);
+    expect(resolvingMutationSender).toHaveBeenNthCalledWith(1, mutations[0].query, mutations[0].input);
 }
 
 const createDeviceMutation = `
