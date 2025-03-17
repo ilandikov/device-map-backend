@@ -1,5 +1,5 @@
 import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
-import { deviceEventProcessor } from '../points-handler';
+import { deviceEventProcessor } from '../event-processor';
 import { resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
 import { approveDeviceRecord, createDeviceRecord, deleteDeviceRecord } from '../__mocks__/device-event-test-data';
 
