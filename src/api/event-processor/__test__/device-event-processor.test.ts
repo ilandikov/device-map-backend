@@ -9,9 +9,7 @@ function testSentMutation(mutation: { query: string; input: any }) {
 }
 
 export function testSentMutations(mutations: { query: string; input: any }[]) {
-    // TODO make this function test only one mutation
-    const mutation = mutations[0];
-    testSentMutation(mutation);
+    testSentMutation(mutations[0]);
 }
 
 const createDeviceMutation = `
