@@ -3,10 +3,15 @@ import { deviceEventProcessor } from '../event-processor-handler';
 import { resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
 import { approveDeviceRecord, createDeviceRecord, deleteDeviceRecord } from '../__mocks__/device-event-test-data';
 
+function testSentMutation(mutation: { query: string; input: any }) {
+    expect(resolvingMutationSender).toHaveBeenCalledTimes(1);
+    expect(resolvingMutationSender).toHaveBeenNthCalledWith(1, mutation.query, mutation.input);
+}
+
 export function testSentMutations(mutations: { query: string; input: any }[]) {
     // TODO make this function test only one mutation
-    expect(resolvingMutationSender).toHaveBeenCalledTimes(1);
-    expect(resolvingMutationSender).toHaveBeenNthCalledWith(1, mutations[0].query, mutations[0].input);
+    const mutation = mutations[0];
+    testSentMutation(mutation);
 }
 
 const createDeviceMutation = `
