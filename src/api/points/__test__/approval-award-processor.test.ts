@@ -2,7 +2,7 @@ import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { approveDeviceRecord } from '../../event-processor/__mocks__/device-event-test-data';
 import { resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
 import { approvalAwardProcessor } from '../points-handler';
-import { testSentMutation } from '../../event-processor/__test__/device-event-processor.test';
+import { testSentMutation } from '../../common/__test__/test-sent-mutation';
 
 const awardPointsMutation = `
 mutation T22AwardPoints($input: T22AwardPointsInput!) {

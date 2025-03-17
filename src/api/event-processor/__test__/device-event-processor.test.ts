@@ -2,11 +2,7 @@ import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { deviceEventProcessor } from '../event-processor-handler';
 import { resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
 import { approveDeviceRecord, createDeviceRecord, deleteDeviceRecord } from '../__mocks__/device-event-test-data';
-
-export function testSentMutation(mutation: { query: string; input: any }) {
-    expect(resolvingMutationSender).toHaveBeenCalledTimes(1);
-    expect(resolvingMutationSender).toHaveBeenNthCalledWith(1, mutation.query, mutation.input);
-}
+import { testSentMutation } from '../../common/__test__/test-sent-mutation';
 
 const createDeviceMutation = `
 mutation T22CreateDevice($input: T22CreateDeviceInput!) {
