@@ -1,12 +1,7 @@
 import { SQSRecord } from 'aws-lambda';
 import { DynamoDB } from 'aws-sdk';
 import { HttpRequest } from '@smithy/protocol-http';
-import {
-    T22ApproveDeviceInput,
-    T22AwardPointsInput,
-    T22CreateDeviceInput,
-    T22DeleteDeviceInput,
-} from '@mancho-school-t22/graphql-types';
+import { T22ApproveDeviceInput, T22CreateDeviceInput, T22DeleteDeviceInput } from '@mancho-school-t22/graphql-types';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { DeviceEvent } from '../clients/device-event';
 import { MutationSender, buildSQSConsumer } from '../common/build-sqs-consumer';
@@ -23,10 +18,6 @@ export async function deviceEventProcessor(record: SQSRecord, mutationSender: Mu
 
     switch (deviceEvent.event) {
         case DeviceEvent.APPROVE:
-            await mutationSender<T22AwardPointsInput>(awardPointsMutation, {
-                id: userID,
-                award: 10,
-            });
             await mutationSender<T22ApproveDeviceInput>(approveDeviceMutation, {
                 id: deviceID,
             });
@@ -105,13 +96,5 @@ const deleteDeviceMutation = `
 mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
     T22DeleteDevice(input: $input) {        
         id
-    }
-}`;
-
-const awardPointsMutation = `
-mutation T22AwardPoints($input: T22AwardPointsInput!) {
-    T22AwardPoints(input: $input) {        
-        id
-        points
     }
 }`;
