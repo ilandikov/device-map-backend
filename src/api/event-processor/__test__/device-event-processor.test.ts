@@ -3,13 +3,9 @@ import { deviceEventProcessor } from '../event-processor-handler';
 import { resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
 import { approveDeviceRecord, createDeviceRecord, deleteDeviceRecord } from '../__mocks__/device-event-test-data';
 
-function testSentMutation(mutation: { query: string; input: any }) {
+export function testSentMutation(mutation: { query: string; input: any }) {
     expect(resolvingMutationSender).toHaveBeenCalledTimes(1);
     expect(resolvingMutationSender).toHaveBeenNthCalledWith(1, mutation.query, mutation.input);
-}
-
-export function testSentMutations(mutations: { query: string; input: any }[]) {
-    testSentMutation(mutations[0]);
 }
 
 const createDeviceMutation = `
@@ -54,14 +50,16 @@ describe('device event processor tests', () => {
 
         expect(failures).toEqual([]);
 
-        testSentMutations([
-            {
-                query: approveDeviceMutation,
-                input: {
-                    id: 'device-id-from-approve-device-event',
+        testSentMutation(
+            [
+                {
+                    query: approveDeviceMutation,
+                    input: {
+                        id: 'device-id-from-approve-device-event',
+                    },
                 },
-            },
-        ]);
+            ][0],
+        );
     });
 
     it('should send delete device mutation', async () => {
@@ -69,14 +67,16 @@ describe('device event processor tests', () => {
 
         expect(failures).toEqual([]);
 
-        testSentMutations([
-            {
-                query: deleteDeviceMutation,
-                input: {
-                    id: 'device-id-from-delete-device-event',
+        testSentMutation(
+            [
+                {
+                    query: deleteDeviceMutation,
+                    input: {
+                        id: 'device-id-from-delete-device-event',
+                    },
                 },
-            },
-        ]);
+            ][0],
+        );
     });
 
     it('should send create device mutation', async () => {
@@ -84,15 +84,17 @@ describe('device event processor tests', () => {
 
         expect(failures).toEqual([]);
 
-        testSentMutations([
-            {
-                query: createDeviceMutation,
-                input: {
-                    id: 'device-id-from-create-device-event',
-                    creatorID: 'user-id-from-create-device-event',
-                    location: { lon: 8.860304, lat: 12.65432 },
+        testSentMutation(
+            [
+                {
+                    query: createDeviceMutation,
+                    input: {
+                        id: 'device-id-from-create-device-event',
+                        creatorID: 'user-id-from-create-device-event',
+                        location: { lon: 8.860304, lat: 12.65432 },
+                    },
                 },
-            },
-        ]);
+            ][0],
+        );
     });
 });

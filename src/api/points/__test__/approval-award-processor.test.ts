@@ -1,8 +1,8 @@
 import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { approveDeviceRecord } from '../../event-processor/__mocks__/device-event-test-data';
 import { resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
-import { testSentMutations } from '../../event-processor/__test__/device-event-processor.test';
 import { approvalAwardProcessor } from '../points-handler';
+import { testSentMutation } from '../../event-processor/__test__/device-event-processor.test';
 
 const awardPointsMutation = `
 mutation T22AwardPoints($input: T22AwardPointsInput!) {
@@ -25,14 +25,16 @@ describe('device event processor tests', () => {
 
         expect(failures).toEqual([]);
 
-        testSentMutations([
-            {
-                query: awardPointsMutation,
-                input: {
-                    id: 'user-id-from-approve-device-event',
-                    award: 10,
+        testSentMutation(
+            [
+                {
+                    query: awardPointsMutation,
+                    input: {
+                        id: 'user-id-from-approve-device-event',
+                        award: 10,
+                    },
                 },
-            },
-        ]);
+            ][0],
+        );
     });
 });
