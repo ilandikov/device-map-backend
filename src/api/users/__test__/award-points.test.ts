@@ -1,6 +1,5 @@
 import { T22User } from '@mancho-school-t22/graphql-types';
 import { awardPoints } from '../award-points';
-import { resolvingPointsClient } from '../../clients/__mocks__/points-client';
 import { rejectingUsersClient, resolvingUsersClient } from '../../clients/__mocks__/users-client';
 
 describe('awardPoints tests', () => {
@@ -12,8 +11,8 @@ describe('awardPoints tests', () => {
         // TODO after points client is replaced with users client, make better data in the resolving mock
         expect(result).toEqual<T22User>({ id: 'grant me 12 points', points: 1012 });
 
-        expect(resolvingPointsClient.forDeviceApproval).toHaveBeenCalledTimes(1);
-        expect(resolvingPointsClient.forDeviceApproval).toHaveBeenNthCalledWith(1, 'grant me 12 points', 12);
+        expect(resolvingUsersClient.forDeviceApproval).toHaveBeenCalledTimes(1);
+        expect(resolvingUsersClient.forDeviceApproval).toHaveBeenNthCalledWith(1, 'grant me 12 points', 12);
     });
 
     it('should throw an error', async () => {
