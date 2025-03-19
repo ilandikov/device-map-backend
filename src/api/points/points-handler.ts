@@ -10,6 +10,11 @@ export const handler = chainHandlers(defaultHandler, buildSQSConsumer(approvalAw
 
 export async function approvalAwardProcessor(record: SQSRecord, mutationSender: MutationSender) {
     const message = JSON.parse(record.body);
+
+    if (message.detail.eventName !== 'INSERT') {
+        return;
+    }
+
     const newImage = message.detail.dynamodb.NewImage;
     const deviceEvent = DynamoDB.Converter.unmarshall(newImage);
     const userID = deviceEvent.userID.split('#')[1];
