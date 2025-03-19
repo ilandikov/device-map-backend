@@ -1,4 +1,7 @@
 import { HttpRequest } from '@smithy/protocol-http';
+import { validateEnvironmentVariables } from '@mancho.devs/validations';
+
+validateEnvironmentVariables(['X_API_KEY']);
 
 const { X_API_KEY } = process.env;
 
