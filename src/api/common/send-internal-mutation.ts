@@ -1,14 +1,12 @@
 import { HttpRequest } from '@smithy/protocol-http';
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
 
-validateEnvironmentVariables(['X_API_KEY']);
+validateEnvironmentVariables(['X_API_KEY', 'APPSYNC_ENDPOINT']);
 
-const { X_API_KEY } = process.env;
+const { X_API_KEY, APPSYNC_ENDPOINT } = process.env;
 
 export async function sendInternalMutation<TInput>(query: string, input: TInput) {
-    // TODO the endpoint address has to go to the env
-    const appSyncEndpoint = 'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql';
-    const url = new URL(appSyncEndpoint);
+    const url = new URL(`${APPSYNC_ENDPOINT}`);
 
     const httpRequest = new HttpRequest({
         path: url.pathname,
@@ -25,7 +23,7 @@ export async function sendInternalMutation<TInput>(query: string, input: TInput)
     });
 
     try {
-        const response = await fetch(appSyncEndpoint, httpRequest);
+        const response = await fetch(`${APPSYNC_ENDPOINT}`, httpRequest);
         const data = await response.json();
         console.log('Successfully executed mutation, answer: ', JSON.stringify(data));
     } catch (error) {
