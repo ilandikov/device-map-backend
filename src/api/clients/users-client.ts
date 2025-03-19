@@ -1,7 +1,7 @@
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 import { T22User } from '@mancho-school-t22/graphql-types';
-import { pointsClient } from './points-client';
+import { usersTableName } from './points-client';
 
 validateEnvironmentVariables(['USERS_TABLE_NAME']);
 
@@ -21,5 +21,19 @@ export const usersClient: UsersClient = {
                 id,
                 points: output.Item?.points ?? 0,
             })),
-    forDeviceApproval: pointsClient['forDeviceApproval'],
+    forDeviceApproval: (userID, points) =>
+        new DocumentClient()
+            .update({
+                TableName: usersTableName,
+                Key: { id: userID },
+                UpdateExpression: 'ADD points :points',
+                ExpressionAttributeValues: { ':points': points },
+                ReturnValues: 'ALL_NEW',
+            })
+            .promise()
+            // TODO add type guards and check !result.Attributes
+            .then((result) => {
+                console.log('from pointsClient.forDeviceApproval():', result);
+                return result.Attributes as T22User;
+            }),
 };
