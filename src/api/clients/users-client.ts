@@ -8,7 +8,7 @@ const { USERS_TABLE_NAME } = process.env;
 
 export interface UsersClient {
     getUser: (id: string) => Promise<T22User>;
-    forDeviceApproval: (userID: string, points: number) => Promise<T22User>;
+    awardsPoints: (userID: string, points: number) => Promise<T22User>;
 }
 
 export const usersClient: UsersClient = {
@@ -20,7 +20,7 @@ export const usersClient: UsersClient = {
                 id,
                 points: output.Item?.points ?? 0,
             })),
-    forDeviceApproval: (userID, points) =>
+    awardsPoints: (userID, points) =>
         new DocumentClient()
             .update({
                 TableName: `${USERS_TABLE_NAME}`,
