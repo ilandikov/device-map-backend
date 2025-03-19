@@ -1,7 +1,6 @@
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
 import { DocumentClient } from 'aws-sdk/clients/dynamodb';
 import { T22User } from '@mancho-school-t22/graphql-types';
-import { usersTableName } from './points-client';
 
 validateEnvironmentVariables(['USERS_TABLE_NAME']);
 
@@ -24,7 +23,7 @@ export const usersClient: UsersClient = {
     forDeviceApproval: (userID, points) =>
         new DocumentClient()
             .update({
-                TableName: usersTableName,
+                TableName: `${USERS_TABLE_NAME}`,
                 Key: { id: userID },
                 UpdateExpression: 'ADD points :points',
                 ExpressionAttributeValues: { ':points': points },
