@@ -10,11 +10,13 @@ export interface PointsClient {
     forDeviceApproval: (userID: string, points: number) => Promise<T22User>;
 }
 
+const usersTableName = `${USERS_TABLE_NAME}`;
+
 export const pointsClient: PointsClient = {
     forDeviceApproval: (userID, points) =>
         new DocumentClient()
             .update({
-                TableName: `${USERS_TABLE_NAME}`,
+                TableName: usersTableName,
                 Key: { id: userID },
                 UpdateExpression: 'ADD points :points',
                 ExpressionAttributeValues: { ':points': points },
