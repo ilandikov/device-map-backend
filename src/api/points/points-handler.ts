@@ -4,7 +4,7 @@ import { T22AwardPointsInput } from '@mancho-school-t22/graphql-types';
 import { chainHandlers, defaultHandler } from '../middlewares/index';
 import { MutationSender, buildSQSConsumer } from '../common/build-sqs-consumer';
 import { DeviceEvent } from '../clients/device-event';
-import { sendInternalMutation } from '../event-processor/event-processor-handler';
+import { sendInternalMutation } from '../common/send-internal-mutation';
 
 export const handler = chainHandlers(defaultHandler, buildSQSConsumer(approvalAwardProcessor, sendInternalMutation));
 
