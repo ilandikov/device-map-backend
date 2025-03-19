@@ -15,6 +15,6 @@ export const handler = chainHandlers(
     defaultHandler,
     buildHandler<UserResolvers>({
         T22GetUser: (_, identity) => getUser(usersClient, identity),
-        T22AwardPoints: (input) => awardPoints(pointsClient, input),
+        T22AwardPoints: (input) => awardPoints(usersClient, pointsClient, input),
     }),
 );
