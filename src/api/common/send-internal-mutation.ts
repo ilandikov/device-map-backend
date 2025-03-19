@@ -1,13 +1,12 @@
 import { HttpRequest } from '@smithy/protocol-http';
 import { validateEnvironmentVariables } from '@mancho.devs/validations';
 
-validateEnvironmentVariables(['X_API_KEY']);
+validateEnvironmentVariables(['X_API_KEY', 'APPSYNC_ENDPOINT']);
 
-const { X_API_KEY } = process.env;
+const { X_API_KEY, APPSYNC_ENDPOINT } = process.env;
 
 export async function sendInternalMutation<TInput>(query: string, input: TInput) {
-    // TODO the endpoint address has to go to the env
-    const appSyncEndpoint = 'https://pbnielyuqffgfdujfk3233kyjq.appsync-api.us-west-2.amazonaws.com/graphql';
+    const appSyncEndpoint = `${APPSYNC_ENDPOINT}`;
     const url = new URL(appSyncEndpoint);
 
     const httpRequest = new HttpRequest({
