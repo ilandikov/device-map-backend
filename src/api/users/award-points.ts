@@ -3,9 +3,9 @@ import { PointsClient } from '../clients/points-client';
 import { UsersClient } from '../clients/users-client';
 
 export async function awardPoints(
-    _users: UsersClient,
+    users: UsersClient,
     _points: PointsClient,
     input: T22AwardPointsInput,
 ): Promise<T22User> {
-    return await _users.forDeviceApproval(input.id, input.award);
+    return await users.forDeviceApproval(input.id, input.award);
 }
