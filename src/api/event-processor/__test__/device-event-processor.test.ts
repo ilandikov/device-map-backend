@@ -2,14 +2,7 @@ import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { deviceEventProcessor } from '../event-processor-handler';
 import { resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
 import { approveDeviceRecord, createDeviceRecord, deleteDeviceRecord } from '../__mocks__/device-event-test-data';
-
-export function testSentMutations(mutations: { query: string; input: any }[]) {
-    // TODO make this function test only one mutation
-    expect(resolvingMutationSender).toHaveBeenCalledTimes(mutations.length);
-    mutations.forEach((mutation, index) => {
-        expect(resolvingMutationSender).toHaveBeenNthCalledWith(index + 1, mutation.query, mutation.input);
-    });
-}
+import { testSentMutation } from '../../common/__test__/test-sent-mutation';
 
 const createDeviceMutation = `
 mutation T22CreateDevice($input: T22CreateDeviceInput!) {
@@ -53,14 +46,12 @@ describe('device event processor tests', () => {
 
         expect(failures).toEqual([]);
 
-        testSentMutations([
-            {
-                query: approveDeviceMutation,
-                input: {
-                    id: 'device-id-from-approve-device-event',
-                },
+        testSentMutation({
+            query: approveDeviceMutation,
+            input: {
+                id: 'device-id-from-approve-device-event',
             },
-        ]);
+        });
     });
 
     it('should send delete device mutation', async () => {
@@ -68,14 +59,12 @@ describe('device event processor tests', () => {
 
         expect(failures).toEqual([]);
 
-        testSentMutations([
-            {
-                query: deleteDeviceMutation,
-                input: {
-                    id: 'device-id-from-delete-device-event',
-                },
+        testSentMutation({
+            query: deleteDeviceMutation,
+            input: {
+                id: 'device-id-from-delete-device-event',
             },
-        ]);
+        });
     });
 
     it('should send create device mutation', async () => {
@@ -83,15 +72,13 @@ describe('device event processor tests', () => {
 
         expect(failures).toEqual([]);
 
-        testSentMutations([
-            {
-                query: createDeviceMutation,
-                input: {
-                    id: 'device-id-from-create-device-event',
-                    creatorID: 'user-id-from-create-device-event',
-                    location: { lon: 8.860304, lat: 12.65432 },
-                },
+        testSentMutation({
+            query: createDeviceMutation,
+            input: {
+                id: 'device-id-from-create-device-event',
+                creatorID: 'user-id-from-create-device-event',
+                location: { lon: 8.860304, lat: 12.65432 },
             },
-        ]);
+        });
     });
 });
