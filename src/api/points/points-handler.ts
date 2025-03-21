@@ -12,6 +12,8 @@ export async function approvalAwardProcessor(record: SQSRecord, mutationSender: 
     const message = JSON.parse(record.body);
 
     if (message.detail.eventName !== 'INSERT') {
+        console.log('skipping event');
+        console.log(JSON.stringify(message));
         return;
     }
 
