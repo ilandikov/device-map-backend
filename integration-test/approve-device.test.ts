@@ -12,7 +12,7 @@ import {
     getDeviceQuery,
     getUserQuery,
 } from './query';
-import { User, anotherTestUser, testUser } from './cognito-helpers';
+import { User, anotherTestUser, testUser, thirdTestUser } from './cognito-helpers';
 import { sendRequestAndExpectError, sendRequestAndExpectValidResponse, waitSeconds } from './test-helpers';
 
 async function getUserPoints(user: User) {
@@ -67,6 +67,7 @@ describe('approve device - integration', () => {
     it('should approve a new device for user other than the creator of the device but should reject the second approval', async () => {
         const userPointsBeforeApproval = await getUserPoints(testUser);
         const anotherUserPointsBeforeApproval = await getUserPoints(anotherTestUser);
+        const thirdUserPointsBeforeApproval = await getUserPoints(thirdTestUser);
 
         const approveDeviceResponse = await sendRequestAndExpectValidResponse<T22ApproveDeviceRequestResponse>({
             query: approveDeviceRequestMutation,
@@ -99,8 +100,25 @@ describe('approve device - integration', () => {
         await testDeviceApprovals(createdDeviceId, 1);
 
         await testUserPointsIncrease(testUser, userPointsBeforeApproval, 0);
-
         await testUserPointsIncrease(anotherTestUser, anotherUserPointsBeforeApproval, 10);
+        await testUserPointsIncrease(thirdTestUser, thirdUserPointsBeforeApproval, 0);
+
+        const secondApproveDeviceResponse = await sendRequestAndExpectValidResponse<T22ApproveDeviceRequestResponse>({
+            query: approveDeviceRequestMutation,
+            input: { id: createdDeviceId },
+            resolver: 'T22ApproveDeviceRequest',
+            user: thirdTestUser,
+        });
+
+        expect(secondApproveDeviceResponse.id).toEqual(createdDeviceId);
+
+        await waitSeconds(5);
+
+        await testDeviceApprovals(createdDeviceId, 2);
+
+        await testUserPointsIncrease(testUser, userPointsBeforeApproval, 0);
+        await testUserPointsIncrease(anotherTestUser, anotherUserPointsBeforeApproval, 10);
+        await testUserPointsIncrease(thirdTestUser, thirdUserPointsBeforeApproval, 10);
     });
 
     it('should reject approval by same user as the creator of the device', async () => {

@@ -19,6 +19,11 @@ export const anotherTestUser: User = {
     password: 'Qwer123$$#!',
 };
 
+export const thirdTestUser: User = {
+    username: 'real.pike.tlje@flashpost.net',
+    password: 'Qwer123$$#',
+};
+
 function getCognitoUser(username: string) {
     const cognitoUserPool = new CognitoUserPool({
         UserPoolId: process.env.USER_POOL_ID!,
