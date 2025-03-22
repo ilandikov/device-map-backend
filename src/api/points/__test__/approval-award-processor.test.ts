@@ -20,7 +20,7 @@ describe('device event processor tests', () => {
         failures.length = 0;
     });
 
-    it('should send an award points and an approve device mutation', async () => {
+    it('should send an award points mutation for 10 points for device approval', async () => {
         await approvalAwardProcessor(approveDeviceRecord, resolvingMutationSender);
 
         expect(failures).toEqual([]);
