@@ -1,7 +1,6 @@
 import { deviceEventProcessor } from '../event-processor-handler';
-import { resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
+import { resolvingMutationSender, testSentMutation } from '../../common/__mocks__/mutation-sender';
 import { approveDeviceRecord, createDeviceRecord, deleteDeviceRecord } from '../__mocks__/device-event-test-data';
-import { testSentMutation } from '../../common/__test__/test-sent-mutation';
 
 beforeEach(() => {
     jest.clearAllMocks();

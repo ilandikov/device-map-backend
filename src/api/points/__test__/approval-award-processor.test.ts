@@ -1,7 +1,6 @@
 import { approveDeviceRecord } from '../../event-processor/__mocks__/device-event-test-data';
-import { resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
+import { resolvingMutationSender, testSentMutation } from '../../common/__mocks__/mutation-sender';
 import { approvalAwardProcessor } from '../points-handler';
-import { testSentMutation } from '../../common/__test__/test-sent-mutation';
 import { secondDeviceApprovalRecord } from '../__mocks__/device-approval-test-data';
 
 beforeEach(() => {
