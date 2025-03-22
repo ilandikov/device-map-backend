@@ -1,4 +1,3 @@
-import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { deviceEventProcessor } from '../event-processor-handler';
 import { resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
 import { approveDeviceRecord, createDeviceRecord, deleteDeviceRecord } from '../__mocks__/device-event-test-data';
@@ -34,17 +33,12 @@ mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
 }`;
 
 describe('device event processor tests', () => {
-    const failures: SQSBatchItemFailure[] = [];
-
     beforeEach(() => {
         jest.clearAllMocks();
-        failures.length = 0;
     });
 
     it('should send an award points and an approve device mutation', async () => {
         await deviceEventProcessor(approveDeviceRecord, resolvingMutationSender);
-
-        expect(failures).toEqual([]);
 
         testSentMutation({
             query: approveDeviceMutation,
@@ -57,8 +51,6 @@ describe('device event processor tests', () => {
     it('should send delete device mutation', async () => {
         await deviceEventProcessor(deleteDeviceRecord, resolvingMutationSender);
 
-        expect(failures).toEqual([]);
-
         testSentMutation({
             query: deleteDeviceMutation,
             input: {
@@ -69,8 +61,6 @@ describe('device event processor tests', () => {
 
     it('should send create device mutation', async () => {
         await deviceEventProcessor(createDeviceRecord, resolvingMutationSender);
-
-        expect(failures).toEqual([]);
 
         testSentMutation({
             query: createDeviceMutation,
