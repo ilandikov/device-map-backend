@@ -12,8 +12,14 @@ export async function approvalAwardProcessor(record: SQSRecord, mutationSender: 
     const message = JSON.parse(record.body);
 
     if (message.detail.eventName !== 'INSERT') {
-        console.log('skipping event');
-        console.log(JSON.stringify(message));
+        const newImage = message.detail.dynamodb.NewImage;
+        const device = DynamoDB.Converter.unmarshall(newImage);
+
+        await mutationSender<T22AwardPointsInput>(awardPointsMutation, {
+            id: device.creatorID,
+            award: 5,
+        });
+
         return;
     }
 
