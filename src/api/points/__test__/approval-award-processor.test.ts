@@ -4,14 +4,6 @@ import { approvalAwardProcessor } from '../points-handler';
 import { testSentMutation } from '../../common/__test__/test-sent-mutation';
 import { secondDeviceApprovalRecord } from '../__mocks__/device-approval-test-data';
 
-const awardPointsMutation = `
-mutation T22AwardPoints($input: T22AwardPointsInput!) {
-    T22AwardPoints(input: $input) {        
-        id
-        points
-    }
-}`;
-
 beforeEach(() => {
     jest.clearAllMocks();
 });
@@ -21,7 +13,13 @@ describe('device event processor tests', () => {
         await approvalAwardProcessor(approveDeviceRecord, resolvingMutationSender);
 
         testSentMutation({
-            query: awardPointsMutation,
+            query: `
+mutation T22AwardPoints($input: T22AwardPointsInput!) {
+    T22AwardPoints(input: $input) {        
+        id
+        points
+    }
+}`,
             input: {
                 id: 'user-id-from-approve-device-event',
                 award: 10,
@@ -33,7 +31,13 @@ describe('device event processor tests', () => {
         await approvalAwardProcessor(secondDeviceApprovalRecord, resolvingMutationSender);
 
         testSentMutation({
-            query: awardPointsMutation,
+            query: `
+mutation T22AwardPoints($input: T22AwardPointsInput!) {
+    T22AwardPoints(input: $input) {        
+        id
+        points
+    }
+}`,
             input: {
                 id: '6c79b870-dda5-4fbf-95c8-51b900a39f28',
                 award: 5,
