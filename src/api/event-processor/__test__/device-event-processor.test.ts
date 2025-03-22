@@ -32,11 +32,11 @@ mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
     }
 }`;
 
-describe('device event processor tests', () => {
-    beforeEach(() => {
-        jest.clearAllMocks();
-    });
+beforeEach(() => {
+    jest.clearAllMocks();
+});
 
+describe('device event processor tests', () => {
     it('should send an award points and an approve device mutation', async () => {
         await deviceEventProcessor(approveDeviceRecord, resolvingMutationSender);
 

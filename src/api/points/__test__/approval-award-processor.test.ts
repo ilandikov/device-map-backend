@@ -12,11 +12,11 @@ mutation T22AwardPoints($input: T22AwardPointsInput!) {
     }
 }`;
 
-describe('device event processor tests', () => {
-    beforeEach(() => {
-        jest.clearAllMocks();
-    });
+beforeEach(() => {
+    jest.clearAllMocks();
+});
 
+describe('device event processor tests', () => {
     it('should send an award points mutation for 10 points for device approval', async () => {
         await approvalAwardProcessor(approveDeviceRecord, resolvingMutationSender);
 
