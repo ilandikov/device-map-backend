@@ -3,6 +3,7 @@ import { approveDeviceRecord } from '../../event-processor/__mocks__/device-even
 import { resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
 import { approvalAwardProcessor } from '../points-handler';
 import { testSentMutation } from '../../common/__test__/test-sent-mutation';
+import { secondDeviceApprovalRecord } from '../__mocks__/device-approval-test-data';
 
 const awardPointsMutation = `
 mutation T22AwardPoints($input: T22AwardPointsInput!) {
@@ -20,7 +21,7 @@ describe('device event processor tests', () => {
         failures.length = 0;
     });
 
-    it('should send an award points and an approve device mutation', async () => {
+    it('should send an award points mutation for 10 points for device approval', async () => {
         await approvalAwardProcessor(approveDeviceRecord, resolvingMutationSender);
 
         expect(failures).toEqual([]);
@@ -30,6 +31,20 @@ describe('device event processor tests', () => {
             input: {
                 id: 'user-id-from-approve-device-event',
                 award: 10,
+            },
+        });
+    });
+
+    it('should send an award points mutation for 5 points for device creation', async () => {
+        await approvalAwardProcessor(secondDeviceApprovalRecord, resolvingMutationSender);
+
+        expect(failures).toEqual([]);
+
+        testSentMutation({
+            query: awardPointsMutation,
+            input: {
+                id: '6c79b870-dda5-4fbf-95c8-51b900a39f28',
+                award: 5,
             },
         });
     });
