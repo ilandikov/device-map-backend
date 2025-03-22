@@ -1,10 +1,49 @@
-import { SQSBatchItemFailure } from 'aws-lambda/trigger/sqs';
 import { deviceEventProcessor } from '../event-processor-handler';
-import { resolvingMutationSender } from '../../common/__mocks__/mutation-sender';
+import { resolvingMutationSender, testSentMutation } from '../../common/__mocks__/mutation-sender';
 import { approveDeviceRecord, createDeviceRecord, deleteDeviceRecord } from '../__mocks__/device-event-test-data';
-import { testSentMutation } from '../../common/__test__/test-sent-mutation';
 
-const createDeviceMutation = `
+beforeEach(() => {
+    jest.clearAllMocks();
+});
+
+describe('device event processor tests', () => {
+    it('should send an award points and an approve device mutation', async () => {
+        await deviceEventProcessor(approveDeviceRecord, resolvingMutationSender);
+
+        testSentMutation({
+            query: `
+mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
+    T22ApproveDevice(input: $input) {        
+        id
+    }
+}`,
+            input: {
+                id: 'device-id-from-approve-device-event',
+            },
+        });
+    });
+
+    it('should send delete device mutation', async () => {
+        await deviceEventProcessor(deleteDeviceRecord, resolvingMutationSender);
+
+        testSentMutation({
+            query: `
+mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
+    T22DeleteDevice(input: $input) {        
+        id
+    }
+}`,
+            input: {
+                id: 'device-id-from-delete-device-event',
+            },
+        });
+    });
+
+    it('should send create device mutation', async () => {
+        await deviceEventProcessor(createDeviceRecord, resolvingMutationSender);
+
+        testSentMutation({
+            query: `
 mutation T22CreateDevice($input: T22CreateDeviceInput!) {
     T22CreateDevice(input: $input) {        
         id
@@ -17,63 +56,7 @@ mutation T22CreateDevice($input: T22CreateDeviceInput!) {
         approvals
         lastUpdate
     }
-}`;
-
-const approveDeviceMutation = `
-mutation T22ApproveDevice($input: T22ApproveDeviceInput!) {
-    T22ApproveDevice(input: $input) {        
-        id
-    }
-}`;
-
-const deleteDeviceMutation = `
-mutation T22DeleteDevice($input: T22DeleteDeviceInput!) {
-    T22DeleteDevice(input: $input) {        
-        id
-    }
-}`;
-
-describe('device event processor tests', () => {
-    const failures: SQSBatchItemFailure[] = [];
-
-    beforeEach(() => {
-        jest.clearAllMocks();
-        failures.length = 0;
-    });
-
-    it('should send an award points and an approve device mutation', async () => {
-        await deviceEventProcessor(approveDeviceRecord, resolvingMutationSender);
-
-        expect(failures).toEqual([]);
-
-        testSentMutation({
-            query: approveDeviceMutation,
-            input: {
-                id: 'device-id-from-approve-device-event',
-            },
-        });
-    });
-
-    it('should send delete device mutation', async () => {
-        await deviceEventProcessor(deleteDeviceRecord, resolvingMutationSender);
-
-        expect(failures).toEqual([]);
-
-        testSentMutation({
-            query: deleteDeviceMutation,
-            input: {
-                id: 'device-id-from-delete-device-event',
-            },
-        });
-    });
-
-    it('should send create device mutation', async () => {
-        await deviceEventProcessor(createDeviceRecord, resolvingMutationSender);
-
-        expect(failures).toEqual([]);
-
-        testSentMutation({
-            query: createDeviceMutation,
+}`,
             input: {
                 id: 'device-id-from-create-device-event',
                 creatorID: 'user-id-from-create-device-event',

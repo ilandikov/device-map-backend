@@ -1,4 +1,4 @@
-// The real events the queue contain the eventSourceARN since it is configured in the infrastructure
+import { SQSRecordAttributes } from 'aws-lambda/trigger/sqs';
 import { buildSQSRecord } from '../../common/__mocks__/sqs-record';
 
 export const approveDeviceRecord = buildSQSRecord(
@@ -61,7 +61,7 @@ export const createDeviceRecord = {
                 'arn:aws:dynamodb:us-west-2:996818757183:table/betaT22FinikMapsDeviceEvents/stream/2025-01-29T13:43:24.556',
         },
     }),
-    attributes: {} as any,
+    attributes: {} as SQSRecordAttributes,
     messageAttributes: {},
     md5OfBody: '550c15211697899bc0181185517e6654',
     eventSource: 'aws:sqs',
