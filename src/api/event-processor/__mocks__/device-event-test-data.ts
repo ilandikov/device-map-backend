@@ -1,4 +1,3 @@
-// The real events the queue contain the eventSourceARN since it is configured in the infrastructure
 import { SQSRecordAttributes } from 'aws-lambda/trigger/sqs';
 import { buildSQSRecord } from '../../common/__mocks__/sqs-record';
 
