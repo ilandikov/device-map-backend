@@ -116,7 +116,7 @@ describe('approve device - integration', () => {
 
         await testDeviceApprovals(createdDeviceId, 2);
 
-        await testUserPointsIncrease(testUser, userPointsBeforeApproval, 0);
+        await testUserPointsIncrease(testUser, userPointsBeforeApproval, 5);
         await testUserPointsIncrease(anotherTestUser, anotherUserPointsBeforeApproval, 10);
         await testUserPointsIncrease(thirdTestUser, thirdUserPointsBeforeApproval, 10);
     });
