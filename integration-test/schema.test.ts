@@ -35,7 +35,6 @@ describe('schema tests', () => {
         expect(schema).toBeTruthy();
 
         const typeFields = schema.types;
-        const T22Types = typeFields.filter(T22).sort(byName);
-        expect(T22Types).toMatchSnapshot();
+        testSchemaFields(typeFields);
     });
 });
