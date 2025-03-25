@@ -5,6 +5,11 @@ describe('schema tests', () => {
     const T22 = (field: any) => field.name.startsWith('T22');
     const byName = (field: any) => field.name;
 
+    function testSchemaFields(schemaFields: any) {
+        const sortedSchemaFields = schemaFields.filter(T22).sort(byName);
+        expect(sortedSchemaFields).toMatchSnapshot();
+    }
+
     it.each(['query', 'mutation', 'subscription'])('should verify %s operations', async (operation) => {
         const response = await sendAppSyncRequest({
             query: introspectOperations,
@@ -15,8 +20,7 @@ describe('schema tests', () => {
         const schema = response.data.__schema;
         expect(schema).toBeTruthy();
 
-        const T22Queries = schema[`${operation}Type`].fields.filter(T22).sort(byName);
-        expect(T22Queries).toMatchSnapshot();
+        testSchemaFields(schema[`${operation}Type`].fields);
     });
 
     it('should verify types', async () => {
