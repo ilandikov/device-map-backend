@@ -20,7 +20,8 @@ describe('schema tests', () => {
         const schema = response.data.__schema;
         expect(schema).toBeTruthy();
 
-        testSchemaFields(schema[`${operation}Type`].fields);
+        const operationFields = schema[`${operation}Type`].fields;
+        testSchemaFields(operationFields);
     });
 
     it('should verify types', async () => {
