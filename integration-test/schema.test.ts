@@ -13,7 +13,6 @@ describe('schema tests', () => {
         });
 
         const schema = response.data.__schema;
-
         expect(schema).toBeTruthy();
 
         const T22Queries = schema[`${operation}Type`].fields.filter(T22).sort(byName);
@@ -28,7 +27,6 @@ describe('schema tests', () => {
         });
 
         const schema = response.data.__schema;
-
         expect(schema).toBeTruthy();
 
         const T22Types = schema.types.filter(T22).sort(byName);
